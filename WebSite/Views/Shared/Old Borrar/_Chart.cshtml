@@ -1,0 +1,250 @@
+﻿@{
+    SelectList LstReaders = new SelectList(ViewBag.Readers, "Key", "Value");
+}
+
+
+<h2>@ViewBag.Title</h2>
+<script src="~/Scripts/dk-utils.js"></script>
+<script src="~/Scripts/Chart.js"></script>
+<script src="~/Scripts/Chart.bundle.js"></script>
+
+<div class="row col-md-12">
+    <div class="col-md-9">
+        <canvas id="myChart"></canvas>
+    </div>
+    <div class="col-md-3">
+        <label class="control-label" for="StartDate">Fecha de inicio</label>
+        <input id="StartDate" type="date" data-date-format="dd-mm-yyyy" class="form-control datepicker-space">
+        <label class="control-label" for="EndDate">Fecha de término</label>
+        <input id="EndDate" type="date" data-date-format="dd-mm-yyyy" class="form-control">
+
+        <label class="control-label" for="Readers">Reader</label>
+        @Html.DropDownList("Readers", LstReaders, "Todos", new { @class = "form-control" })
+        <label class="control-label" for="Antennas">Antena</label>
+        <select id="Antennas" class="form-control">
+            <option value="">Todas</option>
+        </select>
+
+
+        @*@Html.DropDownList("Antennas", LstAntennas, "Todas", new { @class = "form-control" })*@
+
+        <label class="control-label" for="ChartType">Tipo de gráfico</label>
+        <select id="ChartType" class="form-control">
+            <option value="line">Línea</option>
+            <option value="bar">Barra</option>
+        </select>
+
+        <button id="BtnChart" type="button" class="btn btn-secondary top-control-space">Aceptar</button>
+        <button id="BtnCompareChart" type="button" class="btn btn-secondary top-control-space">Comparar</button>
+    </div>
+</div>
+<script>
+    var ChartTypeGraph;
+    $(document).ready(function () {
+        //Funciona ok pero se cambia por facilidad de testeo de la data
+        //$("#StartDate").val(GetDate());
+        //$("#EndDate").val(GetDate());
+        $("#StartDate").val('2018-04-12');
+        $("#EndDate").val('2018-05-10');
+        ChartTypeGraph = 'line';
+        GetGraphData(false, true);
+    });
+
+
+    $("#BtnChart").click(function () {
+        GetGraphData(false, false);
+    });
+
+    $("#BtnCompareChart").click(function () {
+        GetGraphData(true, false);
+    });
+
+
+    $("#Readers").change(function () {
+
+        var ReaderVal = $("#Readers").val();
+        if (ReaderVal == '')
+        {
+            $("#Antennas option").remove();
+            $('#Antennas').append($('<option></option>').attr('Value', '').text('Todas'));
+            return;
+        }
+
+        $.ajax({
+            type: "POST",
+            dataType: "JSON",
+            async: true,
+            url: "@Url.Action("GetAntennas", "Graphics")",
+            data: JSON.parse('{ "Reader":"' + $("#Readers").val() + '"}'),
+            success: function (data) {
+                $("#Antennas option").remove();
+                $('#Antennas').append($('<option></option>').attr('Value', '').text('Todas'));
+                $.each(data, function (key, entry) {
+                    $('#Antennas').append($('<option></option>').attr('Value', entry.Key).text(entry.Value));
+                })
+            },
+            error: function (error)
+            {
+                
+                alert("Error");
+            }
+        });
+    });
+
+
+    function GetGraphData(Superimpose, OnStart)
+    {
+        var LabelName;
+        if ($("#Readers").val() == '') {
+            LabelName = 'Total';
+        }
+        else if ($("#Readers").val() != '' && $("#Antennas").val() == '')
+        {
+            LabelName = $("#Readers").val();
+        }
+        else if ($("#Readers").val() != '' && $("#Antennas").val() != '') {
+            LabelName = $("#Readers").val() + '[' + $("#Antennas").val()+']';
+        }
+
+        //var TmpChart = $("#ChartType option:selected").val();
+        //if (OnStart == false && ChartTypeGraph != TmpChart)
+        //{
+        //    ChartTypeGraph = TmpChart;
+        //    configMyChart = getStandarConfig();
+        //    configMyChart.type = TmpChart;
+        //    myChart = new Chart(ctx, configMyChart);
+        //}
+
+
+        $.ajax({
+            type: "POST",
+            dataType: "JSON",
+            async: true,
+            url: "@Url.Action(ViewBag.GetData, "Graphics")",
+            data: JSON.parse('{ "StartDate":"' + $("#StartDate").val() + '", "EndDate":"' + $("#EndDate").val() + '", "Reader":"' + $("#Readers").val() + '", "Antenna":"' + $("#Antennas").val() + '"}'),
+            success: function (data) {
+
+                var TmpChart = $("#ChartType option:selected").val();
+                var Dataset =
+                    [{
+                            label: LabelName,
+                            data: data.Data,
+                            borderColor: GetRandomRGB(),
+                            backgroundColor: GetRandomRGB(),
+                            borderWidth: 1,
+                            fill: false,
+                        }];
+
+                if (Superimpose == false) {
+
+                    if (OnStart == false && ChartTypeGraph != TmpChart) {
+                        ChartTypeGraph = TmpChart;
+                        configMyChart = getStandarConfig();
+                        configMyChart.type = TmpChart;
+
+                        configMyChart.data.labels = data.Labels;
+                        configMyChart.data.datasets = Dataset;
+
+                        $("#myChart").empty();
+                        myChart.destroy();
+                        ctx = document.getElementById("myChart");
+                        myChart = new Chart(ctx, configMyChart);
+                    } else
+                    {
+                        configMyChart.data.labels = data.Labels;
+                        configMyChart.data.datasets = Dataset;
+                        //configMyChart.type = $("#ChartType option:selected").val();
+                        myChart.update();
+                    }
+                    
+                } else
+                {
+                    if (OnStart == false && ChartTypeGraph != TmpChart) {
+                        ChartTypeGraph = TmpChart;
+                        configMyChart = getStandarConfig();
+                        configMyChart.type = TmpChart;
+
+                        configMyChart.data.datasets.push(Dataset[0]);
+                        configMyChart.data.labels = data.Labels;//******
+                        $("#myChart").empty();
+                        myChart.destroy();
+                        ctx = document.getElementById("myChart");
+                        myChart = new Chart(ctx, configMyChart);
+                    } else
+                    {
+                        configMyChart.data.datasets.push(Dataset[0]);
+                        configMyChart.data.labels = data.Labels;//******
+                        //configMyChart.type = $("#ChartType option:selected").val();
+                        myChart.update();
+
+                    }
+                }
+
+            },
+            error: function (error)
+            {
+                alert("Error");
+            }
+        });
+
+    }
+
+
+
+
+
+    var ctx = document.getElementById("myChart");
+    var configMyChart = {
+        type: 'line',
+        data: {
+            //labels: @Html.Raw(Json.Encode(ViewBag.Labels)),
+            datasets: [{
+                //label: 'Lecturas',
+                //data: @Html.Raw(Json.Encode(ViewBag.Data)),
+                //backgroundColor: window.chartColors.red,
+                //borderColor: window.chartColors.red,
+                borderColor: GetRandomRGB(),
+                backgroundColor: GetRandomRGB(),
+                borderWidth: 1,
+                fill: false,
+            }]
+        },
+        options: {
+            responsive: true,
+            //scales: {
+            //    yAxes: [{
+            //        ticks: {
+            //            beginAtZero: false
+            //        }
+            //    }]
+            //}
+        }
+    };
+
+
+
+    function getStandarConfig()
+    {
+        var config = {
+            data: {
+                datasets: [{
+                    borderColor: GetRandomRGB(),
+                    backgroundColor: GetRandomRGB(),
+                    borderWidth: 1,
+                    fill: false,
+                }]
+            },
+            options: {
+                responsive: true
+            }
+        }
+        return config;
+
+    }
+    
+
+    var myChart = new Chart(ctx, configMyChart);
+
+</script>
+
+

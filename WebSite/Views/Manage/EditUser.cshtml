@@ -1,0 +1,95 @@
+﻿@model Reports.Models.EditUserViewModel
+
+@{
+    ViewBag.Title = "Editar usuario";
+
+
+    var LstRoles = new SelectList(ViewBag.Roles, "Id", "Alias");
+
+    var LstBoolean = new List<SelectListItem>();
+    LstBoolean.Add(new SelectListItem { Text = "Si", Value = "true" });
+    LstBoolean.Add(new SelectListItem { Text = "No", Value = "false"});
+
+}
+
+<h2>@ViewBag.Title</h2>
+
+
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+
+    <div class="form-horizontal">
+        @*<h4>EditUserViewModel</h4>*@
+        <hr />
+        @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+        @Html.HiddenFor(model => model.User_Id)
+        @Html.HiddenFor(model => model.Role_Name)
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.User_Name, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.EditorFor(model => model.User_Name, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(model => model.User_Name, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.User_FullName, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.EditorFor(model => model.User_FullName, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(model => model.User_FullName, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.Role_Id, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.DropDownList("Role_Id", LstRoles, new { @class = "form-control" })
+                @Html.ValidationMessageFor(model => model.Role_Id, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+
+        @*<div class="form-group">
+                <div class="col-md-10">
+                    @Html.ActionLink("Cambiar contraseña nn", "ChangePassword", null, new { @class = "btn btn-success col-md-3" })
+                </div>
+            </div>*@
+
+
+
+        @*<div class="form-group">
+                @Html.LabelFor(m => m.NewPassword, new { @class = "col-md-2 control-label" })
+                <div class="col-md-10">
+                    @Html.PasswordFor(m => m.NewPassword, new { @class = "form-control" })
+                </div>
+            </div>
+            <div class="form-group">
+                @Html.LabelFor(m => m.ConfirmPassword, new { @class = "col-md-2 control-label" })
+                <div class="col-md-10">
+                    @Html.PasswordFor(m => m.ConfirmPassword, new { @class = "form-control" })
+                </div>
+            </div>*@
+
+        <div class="form-group">
+            @Html.LabelFor(m => m.User_IsEnable, new { @class = "col-md-2 control-label" })
+            <div class="col-md-10">
+                @*@Html.CheckBoxFor(m => m.User_IsEnable, new { @class = "form-control col-md-1" })*@
+                @Html.DropDownListFor(model => model.User_IsEnable, LstBoolean, new { @class = "form-control" })
+            </div>
+        </div>
+
+
+        <div class="form-group">
+            <div class="col-md-offset-2 col-md-10">
+                <input type="submit" value="Guardar" class="btn btn-default" />
+                @Html.ActionLink("Establecer contraseña", "SetPassword", new { User_Id = Model.User_Id }, new { @class = "btn btn-secondary" })
+            </div>
+        </div>
+    </div>
+}
+
+<div>
+    @Html.ActionLink("Volver a la lista", "Index")
+</div>

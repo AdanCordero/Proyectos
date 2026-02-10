@@ -1,0 +1,91 @@
+﻿@using Reports.Models
+@{
+    ViewBag.Title = "Resultados de Importación";
+    int CantInventario = ViewBag.cantInventario;
+    List<VM_InventoryBadResults> Results = ViewBag.Results;
+}
+
+
+<h2 id="PageTitle">@ViewBag.Title</h2>
+<hr />
+
+
+@Styles.Render("~/Content/MvcGrid/mvc-grid.css")
+
+<div class="col-12 d-flex justify-content-center">
+    <h4>Listado de tags no cargados</h4>
+    @*<a type="button" class="btn btn-primary ExportButton" href="@Url.Action("Resultss_CSV", "Sync", Results )"><i class="fa fa-download mr-2"></i>Descargar Reporte</a>*@
+</div>
+<br />
+
+<div class="d-flex justify-content-between align-items-center">
+    <div class="col-md-3">
+        @if (ViewBag.Enrolados == 0)
+        {
+            <h6>Total de Tags inventariados: <strong style="color: #ff0000;">@CantInventario</strong></h6>
+        }
+        else
+        {
+            <h6>Total de Tags inventariados: <strong style="color: #00ad16;">@CantInventario</strong></h6>
+        }
+    </div>
+
+    <div class="col-md-6 d-flex justify-content-center">
+        <a type="button" class="btn btn-primary ExportButton mb-0 mt-0" href="@Url.Action("InventoryToCSV", "Sync")"><i class="fa fa-download mr-2"></i>Descargar Reporte</a>
+        @*<h4>Listado de tags no cargados</h4>*@
+    </div>
+
+    <div class="col-md-3">
+
+        @if (Results.Count() == 0)
+        {
+            <h6>Total de Tags no inventariados: <strong style="color: #00ad16;">@Results.Count()</strong></h6>
+        }
+        else
+        {
+            <h6>Total de Tags no inventariados: <strong style="color: #ff0000;">@Results.Count()</strong></h6>
+        }
+    </div>
+</div>
+
+
+
+@(Html.Grid(Results).Build(columns =>
+{
+    columns.Add(x => x.ID).Titled("ID");
+    columns.Add(x => x.EPC).Titled("EPC");
+})
+
+                    .Empty("Sin información")
+                    .Filterable()
+                    .Sortable()
+                    .Pageable(
+                    pager =>
+                    {
+                        pager.ShowPageSizes = false;
+                        //pager.PagesToDisplay = 3;
+                        //pager.CurrentPage = 2;
+                        pager.RowsPerPage = 20;
+                    })//.AppendCss("CustomMvcGrid.css")
+)
+
+
+
+
+
+
+
+
+
+@section Scripts
+{
+    @Scripts.Render("~/Scripts/MvcGrid/mvc-grid.js")
+    <script>
+        [].forEach.call(document.getElementsByClassName('mvc-grid'), function (element) {
+            new MvcGrid(element);
+        });
+    </script>
+
+    @Scripts.Render("~/Scripts/MvcGridLangES/MvcGrid.lang.es.js")
+}
+

@@ -1,0 +1,148 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Table class="oracle.dbtools.crest.model.design.relational.Table" directorySegmentName="seg_0" id="0ECA0322-C9E7-6E15-7F61-1CA8A051AFD5" name="Users">
+<createdBy>desarrolloproyecto</createdBy>
+<createdTime>2024-04-24 15:50:13 UTC</createdTime>
+<generatorID>E7A180CE-5ABF-4028-3DA4-37432B15DD06</generatorID>
+<ownerDesignName>RFID Core</ownerDesignName>
+<allowColumnReorder>false</allowColumnReorder>
+<existDependencyGenerateInDDl>true</existDependencyGenerateInDDl>
+<parsed>true</parsed>
+<columns itemClass="oracle.dbtools.crest.model.design.relational.Column">
+<Column name="Id" id="3AC0E3F0-9CAC-3D5B-11AF-1CC5334AE2BB">
+<createdBy>desarrolloproyecto</createdBy>
+<createdTime>2024-04-24 15:50:13 UTC</createdTime>
+<generatorID>779D3DE7-8145-A2C9-7098-E91614F0A4FF</generatorID>
+<ownerDesignName>RFID Core</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT011</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="Role_Id" id="82967953-D26C-1446-3AEE-EFAB75DB8C1B">
+<createdBy>desarrolloproyecto</createdBy>
+<createdTime>2024-04-24 15:50:13 UTC</createdTime>
+<generatorID>4AEAA27F-F2E9-21B9-9576-F1D288E583B1</generatorID>
+<ownerDesignName>RFID Core</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT011</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<previousColumn>false</previousColumn>
+<autoIncrementCycle>false</autoIncrementCycle>
+<associations>
+<colAssociation fkAssociation="43870F2A-61C4-8467-ABC8-17C24DDEB65F" referredColumn="83F8D807-EFC2-61AE-3CA3-2A42E7CB90AE"/>
+</associations>
+</Column>
+<Column name="UserName" id="88FE64FA-6BD1-DF29-E980-208EA1E8226C">
+<createdBy>desarrolloproyecto</createdBy>
+<createdTime>2024-04-24 15:50:13 UTC</createdTime>
+<generatorID>8D060B72-4B3A-D2AD-0D68-E0B8DA797489</generatorID>
+<ownerDesignName>RFID Core</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>1024</dataTypeSize>
+<ownDataTypeParameters>1024,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="FirstName" id="4BBF0629-458B-96A9-0FAA-7F11C18CA0FE">
+<createdBy>desarrolloproyecto</createdBy>
+<createdTime>2024-04-24 15:50:13 UTC</createdTime>
+<generatorID>FBA0F772-A87B-B177-F83E-FC442959A3E4</generatorID>
+<ownerDesignName>RFID Core</ownerDesignName>
+<nullsAllowed>true</nullsAllowed>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>1024</dataTypeSize>
+<ownDataTypeParameters>1024,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="LastName" id="5EC3A671-7CAD-8AF2-E0D1-034C235FDC08">
+<createdBy>desarrolloproyecto</createdBy>
+<createdTime>2024-04-24 15:50:13 UTC</createdTime>
+<generatorID>B6BE8D6B-44C8-FF7F-8481-1AAC6FA95B60</generatorID>
+<ownerDesignName>RFID Core</ownerDesignName>
+<nullsAllowed>true</nullsAllowed>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>1024</dataTypeSize>
+<ownDataTypeParameters>1024,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="PasswordHash" id="3590E7D4-2652-ACE1-C6D8-2EF415282100">
+<createdBy>desarrolloproyecto</createdBy>
+<createdTime>2024-04-24 15:50:13 UTC</createdTime>
+<generatorID>D2048002-065F-867A-804E-C4A6E8696CBD</generatorID>
+<ownerDesignName>RFID Core</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>4000</dataTypeSize>
+<ownDataTypeParameters>4000,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="Salt" id="24A17351-1F4B-D10C-AEF3-91E536EF8CE9">
+<createdBy>desarrolloproyecto</createdBy>
+<createdTime>2024-04-24 15:50:13 UTC</createdTime>
+<generatorID>6EDE0B31-A273-78EF-0C77-33ED6EC14039</generatorID>
+<ownerDesignName>RFID Core</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>4000</dataTypeSize>
+<ownDataTypeParameters>4000,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="SystemCreationDate" id="D94F2574-6EAF-CB42-E5C4-E3E5FBC4507E">
+<createdBy>desarrolloproyecto</createdBy>
+<createdTime>2024-04-24 15:50:13 UTC</createdTime>
+<generatorID>0240A40B-DAED-0E46-44DA-927A5C10A570</generatorID>
+<ownerDesignName>RFID Core</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT008</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="IsEnable" id="7B17F838-C0AB-000A-B1E9-BEAD09324AE1">
+<createdBy>desarrolloproyecto</createdBy>
+<createdTime>2024-04-24 15:50:13 UTC</createdTime>
+<generatorID>CE280A11-0B97-0E31-5345-D43B317A96B2</generatorID>
+<ownerDesignName>RFID Core</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT034</logicalDatatype>
+<dataTypeSize>1</dataTypeSize>
+<ownDataTypeParameters>1,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+</columns>
+<indexes itemClass="oracle.dbtools.crest.model.design.relational.Index">
+<ind_PK_UK id="3582EA34-CB96-BD92-DBE1-4E1145E3D5F2" name="Users_PK">
+<createdBy>desarrolloproyecto</createdBy>
+<createdTime>2024-04-24 15:50:13 UTC</createdTime>
+<generatorID>79EE763A-43C3-27D5-8FB0-D14FB4A9B7AC</generatorID>
+<ownerDesignName>RFID Core</ownerDesignName>
+<pk>true</pk>
+<indexState>Primary Constraint</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="3AC0E3F0-9CAC-3D5B-11AF-1CC5334AE2BB"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="220ACEDE-8870-7742-34A2-39F30D46D005" name="Users_Roles_FK">
+<createdBy>desarrolloproyecto</createdBy>
+<createdTime>2024-04-24 15:50:13 UTC</createdTime>
+<generatorID>B71331B4-807A-5C6E-3105-EBBA5E0FD601</generatorID>
+<ownerDesignName>RFID Core</ownerDesignName>
+<indexState>Foreign Key</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="82967953-D26C-1446-3AEE-EFAB75DB8C1B"/>
+</indexColumnUsage>
+</ind_PK_UK>
+</indexes>
+</Table>

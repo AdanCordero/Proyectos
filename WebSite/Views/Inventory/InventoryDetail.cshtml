@@ -1,0 +1,112 @@
+﻿@model IEnumerable<WebSite.Models.Inventory.VM_InventoryDetail>
+@using WebSite.Models
+@{
+    ViewBag.Title = "Lecturas de inventario: ";
+    List<VM_Field> Fields = ViewBag.Fields;
+    List<VM_Field> orderedFields = new List<VM_Field>();
+
+    orderedFields.AddRange(Fields.Where(w => w.Id.Contains("String")));
+    orderedFields.AddRange(Fields.Where(w => w.Id.Contains("Int")));
+    orderedFields.AddRange(Fields.Where(w => w.Id.Contains("Decimal")));
+    orderedFields.AddRange(Fields.Where(w => w.Id.Contains("DateTime")));
+    orderedFields.AddRange(Fields.Where(w => w.Id.Contains("Bool")));
+}
+
+<h2 id="PageTitle">@ViewBag.Title<strong>@ViewBag.InventoryName</strong></h2>
+<hr />
+
+<div class="col-12 d-flex justify-content-center">
+    <a class="btn btn-primary ExportButton" href="@Url.Action("DownloadInventoryDetails", "Inventory", new { inventoryID = ViewBag.InventoryID })" type="button"><i class="fa fa-download mr-2"></i>Descargar</a>
+</div>
+
+
+
+
+@Styles.Render("~/Content/MvcGrid/mvc-grid.css")
+
+
+
+
+
+@(Html.Grid(Model).Build(columns =>
+{
+    columns.Add(o => o.ID).Titled("ID");
+    columns.Add(o => o.EPC).Titled("EPC");
+    columns.Add(o => o.inventoryLocation).Titled("Ubicación inventario");
+    columns.Add(o => o.currentLocation).Titled("Ubicación actual");
+
+    foreach (VM_Field F in orderedFields)
+    {
+        if (F.Id.Equals("FieldString01")) columns.Add(o => o.FieldString01).Titled(F.Name);
+        else if (F.Id.Equals("FieldString02")) columns.Add(o => o.FieldString02).Titled(F.Name);
+        else if (F.Id.Equals("FieldString03")) columns.Add(o => o.FieldString03).Titled(F.Name);
+        else if (F.Id.Equals("FieldString04")) columns.Add(o => o.FieldString04).Titled(F.Name);
+        else if (F.Id.Equals("FieldString05")) columns.Add(o => o.FieldString05).Titled(F.Name);
+        else if (F.Id.Equals("FieldString06")) columns.Add(o => o.FieldString06).Titled(F.Name);
+        else if (F.Id.Equals("FieldString07")) columns.Add(o => o.FieldString07).Titled(F.Name);
+        else if (F.Id.Equals("FieldString08")) columns.Add(o => o.FieldString08).Titled(F.Name);
+        else if (F.Id.Equals("FieldString09")) columns.Add(o => o.FieldString09).Titled(F.Name);
+        else if (F.Id.Equals("FieldString10")) columns.Add(o => o.FieldString10).Titled(F.Name);
+        else if (F.Id.Equals("FieldString11")) columns.Add(o => o.FieldString11).Titled(F.Name);
+        else if (F.Id.Equals("FieldString12")) columns.Add(o => o.FieldString12).Titled(F.Name);
+        else if (F.Id.Equals("FieldString13")) columns.Add(o => o.FieldString13).Titled(F.Name);
+        else if (F.Id.Equals("FieldString14")) columns.Add(o => o.FieldString14).Titled(F.Name);
+        else if (F.Id.Equals("FieldString15")) columns.Add(o => o.FieldString15).Titled(F.Name);
+        else if (F.Id.Equals("FieldString16")) columns.Add(o => o.FieldString16).Titled(F.Name);
+        else if (F.Id.Equals("FieldString17")) columns.Add(o => o.FieldString17).Titled(F.Name);
+        else if (F.Id.Equals("FieldString18")) columns.Add(o => o.FieldString18).Titled(F.Name);
+        else if (F.Id.Equals("FieldString19")) columns.Add(o => o.FieldString19).Titled(F.Name);
+        else if (F.Id.Equals("FieldString20")) columns.Add(o => o.FieldString20).Titled(F.Name);
+
+        else if (F.Id.Equals("FieldInt01")) columns.Add(o => o.FieldInt01).Titled(F.Name);
+        else if (F.Id.Equals("FieldInt02")) columns.Add(o => o.FieldInt02).Titled(F.Name);
+        else if (F.Id.Equals("FieldInt03")) columns.Add(o => o.FieldInt03).Titled(F.Name);
+        else if (F.Id.Equals("FieldInt04")) columns.Add(o => o.FieldInt04).Titled(F.Name);
+        else if (F.Id.Equals("FieldInt05")) columns.Add(o => o.FieldInt05).Titled(F.Name);
+
+        else if (F.Id.Equals("FieldDecimal01")) columns.Add(o => o.FieldDecimal01).Titled(F.Name);
+        else if (F.Id.Equals("FieldDecimal02")) columns.Add(o => o.FieldDecimal02).Titled(F.Name);
+        else if (F.Id.Equals("FieldDecimal03")) columns.Add(o => o.FieldDecimal03).Titled(F.Name);
+        else if (F.Id.Equals("FieldDecimal04")) columns.Add(o => o.FieldDecimal04).Titled(F.Name);
+        else if (F.Id.Equals("FieldDecimal05")) columns.Add(o => o.FieldDecimal05).Titled(F.Name);
+
+        else if (F.Id.Equals("FieldDateTime01")) columns.Add(o => o.FieldDateTime01).Titled(F.Name);
+        else if (F.Id.Equals("FieldDateTime02")) columns.Add(o => o.FieldDateTime02).Titled(F.Name);
+        else if (F.Id.Equals("FieldDateTime03")) columns.Add(o => o.FieldDateTime03).Titled(F.Name);
+        else if (F.Id.Equals("FieldDateTime04")) columns.Add(o => o.FieldDateTime04).Titled(F.Name);
+        else if (F.Id.Equals("FieldDateTime05")) columns.Add(o => o.FieldDateTime05).Titled(F.Name);
+
+        else if (F.Id.Equals("FieldBool01")) columns.Add(o => o.FieldBool01).Titled(F.Name);
+        else if (F.Id.Equals("FieldBool02")) columns.Add(o => o.FieldBool02).Titled(F.Name);
+        else if (F.Id.Equals("FieldBool03")) columns.Add(o => o.FieldBool03).Titled(F.Name);
+        else if (F.Id.Equals("FieldBool04")) columns.Add(o => o.FieldBool04).Titled(F.Name);
+        else if (F.Id.Equals("FieldBool05")) columns.Add(o => o.FieldBool05).Titled(F.Name);
+    }
+})
+    .Empty("Información no encontrada")
+    .Filterable()
+    .Sortable()
+    .Pageable(
+    pager =>
+    {
+        pager.ShowPageSizes = true;
+        //pager.PagesToDisplay = 3;
+        //pager.CurrentPage = 2;
+        pager.RowsPerPage = 10;
+    })
+)
+
+
+
+
+@section Scripts
+{
+    @Scripts.Render("~/Scripts/MvcGrid/mvc-grid.js")
+    <script>
+        [].forEach.call(document.getElementsByClassName('mvc-grid'), function (element) {
+            new MvcGrid(element);
+        });
+    </script>
+
+    @Scripts.Render("~/Scripts/MvcGridLangES/MvcGrid.lang.es.js")
+}

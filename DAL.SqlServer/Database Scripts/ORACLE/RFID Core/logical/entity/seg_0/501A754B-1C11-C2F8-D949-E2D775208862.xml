@@ -1,0 +1,124 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Entity class="oracle.dbtools.crest.model.design.logical.Entity" directorySegmentName="seg_0" id="501A754B-1C11-C2F8-D949-E2D775208862" name="Products">
+<createdBy>desarrolloproyecto</createdBy>
+<createdTime>2024-04-12 19:18:44 UTC</createdTime>
+<ownerDesignName>RFID Core</ownerDesignName>
+<engineerTo>
+<item key="15F4252B-1205-9BCD-4033-E0B35682845E" value="true"/>
+</engineerTo>
+<adequatelyNormalized>NO</adequatelyNormalized>
+<expectedVolumes>0</expectedVolumes>
+<fwdEngineeringStrategyName>Single Table</fwdEngineeringStrategyName>
+<growthPercent>0</growthPercent>
+<growthType>Year</growthType>
+<maxVolumes>9999999</maxVolumes>
+<minVolumes>0</minVolumes>
+<normalForm>Third</normalForm>
+<attributes itemClass="oracle.dbtools.crest.model.design.logical.Attribute">
+<Attribute name="Id" id="BD17220E-AD62-5FE7-59BE-3163ECBB15BD">
+<createdBy>desarrolloproyecto</createdBy>
+<createdTime>2024-04-12 19:18:53 UTC</createdTime>
+<ownerDesignName>RFID Core</ownerDesignName>
+<engineerTo>
+<item key="15F4252B-1205-9BCD-4033-E0B35682845E" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT011</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="Code" id="B3B4DCD5-9BFB-649E-9994-206201373914">
+<createdBy>desarrolloproyecto</createdBy>
+<createdTime>2024-04-12 19:19:32 UTC</createdTime>
+<ownerDesignName>RFID Core</ownerDesignName>
+<engineerTo>
+<item key="15F4252B-1205-9BCD-4033-E0B35682845E" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>1024</dataTypeSize>
+<ownDataTypeParameters>1024,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="Name" id="67AC9A24-1EA3-E4C7-16E8-FE6DC108DBF1">
+<createdBy>desarrolloproyecto</createdBy>
+<createdTime>2024-04-12 19:19:51 UTC</createdTime>
+<ownerDesignName>RFID Core</ownerDesignName>
+<engineerTo>
+<item key="15F4252B-1205-9BCD-4033-E0B35682845E" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>1024</dataTypeSize>
+<ownDataTypeParameters>1024,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="ReferentialCode" id="9F9A2561-0660-DF22-9334-69120A381BB2">
+<createdBy>desarrolloproyecto</createdBy>
+<createdTime>2024-04-12 19:20:03 UTC</createdTime>
+<ownerDesignName>RFID Core</ownerDesignName>
+<engineerTo>
+<item key="15F4252B-1205-9BCD-4033-E0B35682845E" value="true"/>
+</engineerTo>
+<nullsAllowed>true</nullsAllowed>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>1024</dataTypeSize>
+<ownDataTypeParameters>1024,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="SystemCreationDate" id="C466474B-ED00-C9FE-B73A-30FEC41F0386">
+<createdBy>desarrolloproyecto</createdBy>
+<createdTime>2024-04-12 19:20:28 UTC</createdTime>
+<ownerDesignName>RFID Core</ownerDesignName>
+<engineerTo>
+<item key="15F4252B-1205-9BCD-4033-E0B35682845E" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT008</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="Metadata" id="9F474C14-169F-A9B3-D7D8-9550537D44AB">
+<createdBy>desarrolloproyecto</createdBy>
+<createdTime>2024-04-12 19:20:46 UTC</createdTime>
+<ownerDesignName>RFID Core</ownerDesignName>
+<engineerTo>
+<item key="15F4252B-1205-9BCD-4033-E0B35682845E" value="true"/>
+</engineerTo>
+<nullsAllowed>true</nullsAllowed>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>1024</dataTypeSize>
+<ownDataTypeParameters>1024,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="IsEnable" id="3AAA5B3A-5D25-1B98-6216-CDC2A9EFD59B">
+<createdBy>desarrolloproyecto</createdBy>
+<createdTime>2024-04-12 19:20:57 UTC</createdTime>
+<ownerDesignName>RFID Core</ownerDesignName>
+<engineerTo>
+<item key="15F4252B-1205-9BCD-4033-E0B35682845E" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT034</logicalDatatype>
+<dataTypeSize>1</dataTypeSize>
+<ownDataTypeParameters>1,,</ownDataTypeParameters>
+</Attribute>
+</attributes>
+<identifiers itemClass="oracle.dbtools.crest.model.design.logical.CandidateKey">
+<identifier id="FC641175-1A57-DDDF-F504-CFA2BC4BBB99" name="Product PK">
+<createdBy>desarrolloproyecto</createdBy>
+<createdTime>2024-04-12 19:19:31 UTC</createdTime>
+<ownerDesignName>RFID Core</ownerDesignName>
+<engineerTo>
+<item key="15F4252B-1205-9BCD-4033-E0B35682845E" value="true"/>
+</engineerTo>
+<pk>true</pk>
+<usedAttributes>
+<attributeRef>BD17220E-AD62-5FE7-59BE-3163ECBB15BD</attributeRef>
+</usedAttributes>
+</identifier>
+</identifiers>
+</Entity>

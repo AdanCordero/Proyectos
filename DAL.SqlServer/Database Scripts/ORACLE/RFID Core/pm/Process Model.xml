@@ -1,0 +1,7 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<ProcessModel class="oracle.dbtools.crest.model.design.process.ProcessModel" name="Process Model" id="AD634F3D-F690-8055-E13C-3619956B9D1F">
+<createdBy>desarrolloproyecto</createdBy>
+<createdTime>2024-04-12 19:06:57 UTC</createdTime>
+<ownerDesignName>RFID Core</ownerDesignName>
+<shouldBeOpen>false</shouldBeOpen>
+</ProcessModel>

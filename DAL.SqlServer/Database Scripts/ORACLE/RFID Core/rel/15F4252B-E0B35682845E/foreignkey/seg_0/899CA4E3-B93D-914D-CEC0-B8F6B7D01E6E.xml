@@ -1,0 +1,17 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<FKIndexAssociation class="oracle.dbtools.crest.model.design.relational.FKIndexAssociation" directorySegmentName="seg_0" id="899CA4E3-B93D-914D-CEC0-B8F6B7D01E6E" containerWithKeyObject="67E9BBD0-C922-E46D-DAA0-D15DF32EDB5D" localFKIndex="CA4CAFE3-D604-011C-0629-0E5DC15ADA53" name="UniqueCodes_Products_FK">
+<createdBy>desarrolloproyecto</createdBy>
+<createdTime>2024-04-24 15:50:13 UTC</createdTime>
+<generatorID>139741D0-B5D0-6862-4403-000FAF09CA18</generatorID>
+<ownerDesignName>RFID Core</ownerDesignName>
+<referredTableLongName>Products</referredTableLongName>
+<deleteRule>NO ACTION</deleteRule>
+<referredTableID>E325B0A7-9721-0B43-401C-6D864F295F36</referredTableID>
+<keyObject>7429BB85-5796-12C3-7F2F-99A93C8257A0</keyObject>
+<referredKeyID>7429BB85-5796-12C3-7F2F-99A93C8257A0</referredKeyID>
+<mandatory>true</mandatory>
+<refColNames>Id</refColNames>
+<transferable>true</transferable>
+<rely>false</rely>
+<columnDependencyConstraintGenerateInDDL>true</columnDependencyConstraintGenerateInDDL>
+</FKIndexAssociation>

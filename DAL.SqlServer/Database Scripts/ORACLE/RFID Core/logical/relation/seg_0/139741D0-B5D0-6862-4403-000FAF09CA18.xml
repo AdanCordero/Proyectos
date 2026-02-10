@@ -1,0 +1,20 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Relation class="oracle.dbtools.crest.model.design.logical.Relation" name="Relation_2" directorySegmentName="seg_0" id="139741D0-B5D0-6862-4403-000FAF09CA18">
+<createdBy>desarrolloproyecto</createdBy>
+<createdTime>2024-04-12 19:31:29 UTC</createdTime>
+<ownerDesignName>RFID Core</ownerDesignName>
+<engineerTo>
+<item key="15F4252B-1205-9BCD-4033-E0B35682845E" value="true"/>
+</engineerTo>
+<sourcePk>FC641175-1A57-DDDF-F504-CFA2BC4BBB99</sourcePk>
+<identifying>false</identifying>
+<nameOnTarget>Product_Id</nameOnTarget>
+<optionalSource>true</optionalSource>
+<optionalTarget>false</optionalTarget>
+<sourceCardinality>1</sourceCardinality>
+<sourceEntity>501A754B-1C11-C2F8-D949-E2D775208862</sourceEntity>
+<targetCardinalityString>*</targetCardinalityString>
+<targetEntity>C443EE9A-4898-89C9-C0FA-F2FD0F0518DE</targetEntity>
+<transferable>true</transferable>
+<deleteRule>NO ACTION</deleteRule>
+</Relation>

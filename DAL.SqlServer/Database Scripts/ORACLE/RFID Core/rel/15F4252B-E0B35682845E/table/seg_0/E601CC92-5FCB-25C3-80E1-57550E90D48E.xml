@@ -1,0 +1,239 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Table class="oracle.dbtools.crest.model.design.relational.Table" directorySegmentName="seg_0" id="E601CC92-5FCB-25C3-80E1-57550E90D48E" name="Logs">
+<createdBy>desarrolloproyecto</createdBy>
+<createdTime>2024-04-24 15:50:12 UTC</createdTime>
+<generatorID>7DA8CCC3-3322-CF7C-1F3A-DBD5CBE791E4</generatorID>
+<ownerDesignName>RFID Core</ownerDesignName>
+<allowColumnReorder>false</allowColumnReorder>
+<existDependencyGenerateInDDl>true</existDependencyGenerateInDDl>
+<parsed>true</parsed>
+<columns itemClass="oracle.dbtools.crest.model.design.relational.Column">
+<Column name="Id" id="EDAB570D-753A-D69D-7E72-031B96D32984">
+<createdBy>desarrolloproyecto</createdBy>
+<createdTime>2024-04-24 15:50:13 UTC</createdTime>
+<generatorID>23DFB894-86D7-5D58-C9AD-419DF7DE4547</generatorID>
+<ownerDesignName>RFID Core</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT011</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="EPC" id="A7815F8A-3539-B870-8EFF-0F4281408DE4">
+<createdBy>desarrolloproyecto</createdBy>
+<createdTime>2024-04-24 15:50:13 UTC</createdTime>
+<generatorID>E2C22868-4888-8510-06BB-81EB963E5337</generatorID>
+<ownerDesignName>RFID Core</ownerDesignName>
+<nullsAllowed>true</nullsAllowed>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>1024</dataTypeSize>
+<ownDataTypeParameters>1024,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="ReaderName" id="6C11AE64-6204-E397-CA2C-DB350EB14CBC">
+<createdBy>desarrolloproyecto</createdBy>
+<createdTime>2024-04-24 15:50:13 UTC</createdTime>
+<generatorID>8D6F450B-52B8-1978-852D-2BBA34D32C59</generatorID>
+<ownerDesignName>RFID Core</ownerDesignName>
+<nullsAllowed>true</nullsAllowed>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>1024</dataTypeSize>
+<ownDataTypeParameters>1024,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="ReaderHost" id="6935CEB1-A9E9-29AB-B03F-C57DC081417C">
+<createdBy>desarrolloproyecto</createdBy>
+<createdTime>2024-04-24 15:50:13 UTC</createdTime>
+<generatorID>5626AD82-7AAF-353D-AFA0-57F7410E11FF</generatorID>
+<ownerDesignName>RFID Core</ownerDesignName>
+<nullsAllowed>true</nullsAllowed>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>1024</dataTypeSize>
+<ownDataTypeParameters>1024,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="ReaderPort" id="E6009B98-B7DE-2AF9-CB16-214858E60C47">
+<createdBy>desarrolloproyecto</createdBy>
+<createdTime>2024-04-24 15:50:13 UTC</createdTime>
+<generatorID>020C674A-668A-46E0-5BB6-9E004FA95700</generatorID>
+<ownerDesignName>RFID Core</ownerDesignName>
+<nullsAllowed>true</nullsAllowed>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT011</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="ReaderAntenna" id="CC221FBE-C1B0-E6C3-CB4F-7CB2B0798F2A">
+<createdBy>desarrolloproyecto</createdBy>
+<createdTime>2024-04-24 15:50:13 UTC</createdTime>
+<generatorID>E3F2B340-5D39-022A-3473-EA41E6DBAE17</generatorID>
+<ownerDesignName>RFID Core</ownerDesignName>
+<nullsAllowed>true</nullsAllowed>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>1024</dataTypeSize>
+<ownDataTypeParameters>1024,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="InventoryName" id="B348EA10-545B-F106-70CA-0CF29E5D7486">
+<createdBy>desarrolloproyecto</createdBy>
+<createdTime>2024-04-24 15:50:13 UTC</createdTime>
+<generatorID>71C525AD-5EF8-A12A-7491-25A110440D88</generatorID>
+<ownerDesignName>RFID Core</ownerDesignName>
+<nullsAllowed>true</nullsAllowed>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>1024</dataTypeSize>
+<ownDataTypeParameters>1024,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="RSSI" id="C4F5FEDD-1DF3-33BC-672D-54571F17F549">
+<createdBy>desarrolloproyecto</createdBy>
+<createdTime>2024-04-24 15:50:13 UTC</createdTime>
+<generatorID>527875CE-A56A-E163-9762-E44C36A601A1</generatorID>
+<ownerDesignName>RFID Core</ownerDesignName>
+<nullsAllowed>true</nullsAllowed>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT011</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="Sense" id="BCBCD4EC-854F-8320-9000-5CCCF0988724">
+<createdBy>desarrolloproyecto</createdBy>
+<createdTime>2024-04-24 15:50:13 UTC</createdTime>
+<generatorID>A4F760E3-F59C-E4EE-BD27-BDD6C9443F80</generatorID>
+<ownerDesignName>RFID Core</ownerDesignName>
+<nullsAllowed>true</nullsAllowed>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>1024</dataTypeSize>
+<ownDataTypeParameters>1024,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="Location" id="92413060-5679-A00F-6412-301796AB19A0">
+<createdBy>desarrolloproyecto</createdBy>
+<createdTime>2024-04-24 15:50:13 UTC</createdTime>
+<generatorID>C6B29890-E334-FDD0-3286-835053143AA1</generatorID>
+<ownerDesignName>RFID Core</ownerDesignName>
+<nullsAllowed>true</nullsAllowed>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>1024</dataTypeSize>
+<ownDataTypeParameters>1024,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="Observations" id="9811C6F6-3AC2-701A-6C38-76BDA97FCFB4">
+<createdBy>desarrolloproyecto</createdBy>
+<createdTime>2024-04-24 15:50:13 UTC</createdTime>
+<generatorID>7E9D3EC5-312E-4A17-1E02-36B2EF6CFA26</generatorID>
+<ownerDesignName>RFID Core</ownerDesignName>
+<nullsAllowed>true</nullsAllowed>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>1024</dataTypeSize>
+<ownDataTypeParameters>1024,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="SystemObservations" id="D29AEC82-B645-6E04-993D-2F1970FAC417">
+<createdBy>desarrolloproyecto</createdBy>
+<createdTime>2024-04-24 15:50:13 UTC</createdTime>
+<generatorID>5A9D8E91-F589-1AF3-0A5A-FA370A7A0CA0</generatorID>
+<ownerDesignName>RFID Core</ownerDesignName>
+<nullsAllowed>true</nullsAllowed>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>1024</dataTypeSize>
+<ownDataTypeParameters>1024,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="GroupKey" id="89E17D29-677E-18FC-001A-D56243C420C2">
+<createdBy>desarrolloproyecto</createdBy>
+<createdTime>2024-04-24 15:50:13 UTC</createdTime>
+<generatorID>38E2CFDA-4455-2E1D-F0F7-25C396DAAD3A</generatorID>
+<ownerDesignName>RFID Core</ownerDesignName>
+<nullsAllowed>true</nullsAllowed>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>1024</dataTypeSize>
+<ownDataTypeParameters>1024,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="SystemCreationDate" id="D98ADF57-14AF-93D6-C99B-04AD522B2BF3">
+<createdBy>desarrolloproyecto</createdBy>
+<createdTime>2024-04-24 15:50:13 UTC</createdTime>
+<generatorID>DA42990F-BE50-027F-B4B9-B9AEFE875AC8</generatorID>
+<ownerDesignName>RFID Core</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT008</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="LastUpdateDate" id="6E0554FE-8971-14FA-0951-EA882437E03A">
+<createdBy>desarrolloproyecto</createdBy>
+<createdTime>2024-04-24 15:50:13 UTC</createdTime>
+<generatorID>A67F9E37-131D-4286-86C1-39C644E734E3</generatorID>
+<ownerDesignName>RFID Core</ownerDesignName>
+<nullsAllowed>true</nullsAllowed>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT008</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="Metadata" id="91DFAD31-BE51-53CA-68CD-40AC32E63E50">
+<createdBy>desarrolloproyecto</createdBy>
+<createdTime>2024-04-24 15:50:13 UTC</createdTime>
+<generatorID>0A74E5E6-5B1A-7A1C-EFAE-A006F6E5E712</generatorID>
+<ownerDesignName>RFID Core</ownerDesignName>
+<nullsAllowed>true</nullsAllowed>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>1024</dataTypeSize>
+<ownDataTypeParameters>1024,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="IsEnable" id="5E12442A-6B53-C6BF-99B0-2D491C3602EA">
+<createdBy>desarrolloproyecto</createdBy>
+<createdTime>2024-04-24 15:50:13 UTC</createdTime>
+<generatorID>18A84AD5-E3BD-4DA4-CB7F-98D78586A145</generatorID>
+<ownerDesignName>RFID Core</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT034</logicalDatatype>
+<dataTypeSize>1</dataTypeSize>
+<ownDataTypeParameters>1,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+</columns>
+<indexes itemClass="oracle.dbtools.crest.model.design.relational.Index">
+<ind_PK_UK id="EE4E2654-E1AD-07D2-3ED8-FEE2E62BF443" name="Logs_PK">
+<createdBy>desarrolloproyecto</createdBy>
+<createdTime>2024-04-24 15:50:13 UTC</createdTime>
+<generatorID>0C4D3518-A772-BA10-DFEB-2F886168F926</generatorID>
+<ownerDesignName>RFID Core</ownerDesignName>
+<pk>true</pk>
+<indexState>Primary Constraint</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="EDAB570D-753A-D69D-7E72-031B96D32984"/>
+</indexColumnUsage>
+</ind_PK_UK>
+</indexes>
+</Table>

@@ -1,0 +1,7 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<BusinessInfoDesign class="oracle.dbtools.crest.model.businessinfo.BusinessInfoDesign" name="Business Information" id="5CDBD335-7018-92A7-FFE6-C72428A1A87E">
+<createdBy>desarrolloproyecto</createdBy>
+<createdTime>2024-04-12 19:06:57 UTC</createdTime>
+<ownerDesignName>RFID Core</ownerDesignName>
+<shouldBeOpen>false</shouldBeOpen>
+</BusinessInfoDesign>

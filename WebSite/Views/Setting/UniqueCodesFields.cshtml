@@ -1,0 +1,1681 @@
+﻿@model WebSite.Models.VM_FieldSettings
+
+@{
+
+    ViewBag.Title = "Configuración de campos";
+
+    var LstBoolean = new List<SelectListItem>();
+
+    LstBoolean.Add(new SelectListItem { Text = "Si", Value = "true" });
+
+    //Usar if para determinar si usar la carga del valor por defecto o no de la opción NO
+    //LstBoolean.Add(new SelectListItem { Text = "No", Value = "false", Selected=true });
+    LstBoolean.Add(new SelectListItem { Text = "No", Value = "false"});
+ }
+
+<h2 id="PageTitle">@ViewBag.Title </h2>
+
+
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+
+
+<div class="form-horizontal">
+    <hr />
+    @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+    <div class="card-header" data-toggle="collapse" data-target="#String">Texto</div>
+    <div id="String" class="collapse">
+        <div class="row">
+            <div class="form-group  col-md-3">
+                @Html.LabelFor(model => model.FieldString01_Name, htmlAttributes: new { @class = "control-label col-md-12" })
+                <div class="col-md-12">
+                    @Html.EditorFor(model => model.FieldString01_Name, new { htmlAttributes = new { @class = "form-control" } })
+                    @Html.ValidationMessageFor(model => model.FieldString01_Name, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+            <div class="form-group col-md-3">
+                @Html.LabelFor(model => model.FieldString01_IsRequired, htmlAttributes: new { @class = "control-label col-md-12" })
+                <div class="col-md-10">
+                    @Html.DropDownListFor(model => model.FieldString01_IsRequired, LstBoolean, new { @class = "form-control" })
+                    @Html.ValidationMessageFor(model => model.FieldString01_IsRequired, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+            <div class="form-group col-md-3">
+                @Html.LabelFor(model => model.FieldString01_IsVisibleOnGrid, htmlAttributes: new { @class = "control-label col-md-12" })
+                <div class="col-md-10">
+                    @Html.DropDownListFor(model => model.FieldString01_IsVisibleOnGrid, LstBoolean, new { @class = "form-control" })
+                    @Html.ValidationMessageFor(model => model.FieldString01_IsVisibleOnGrid, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+            <div class="form-group col-md-3">
+                @Html.LabelFor(model => model.FieldString01_IsEnable, htmlAttributes: new { @class = "control-label col-md-12" })
+                <div class="col-md-10">
+                    @Html.DropDownListFor(model => model.FieldString01_IsEnable, LstBoolean, new { @class = "form-control" })
+                    @Html.ValidationMessageFor(model => model.FieldString01_IsEnable, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+        </div>
+
+        <div class="row">
+            <div class="form-group col-md-3">
+                @Html.LabelFor(model => model.FieldString02_Name, htmlAttributes: new { @class = "control-label col-md-12" })
+                <div class="col-md-12">
+                    @Html.EditorFor(model => model.FieldString02_Name, new { htmlAttributes = new { @class = "form-control" } })
+                    @Html.ValidationMessageFor(model => model.FieldString02_Name, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+            <div class="form-group col-md-3">
+                @Html.LabelFor(model => model.FieldString02_IsRequired, htmlAttributes: new { @class = "control-label col-md-12" })
+                <div class="col-md-10">
+                    <div class="checkbox">
+                        @Html.DropDownListFor(model => model.FieldString02_IsRequired, LstBoolean, new { @class = "form-control" })
+                        @Html.ValidationMessageFor(model => model.FieldString02_IsRequired, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group col-md-3">
+                @Html.LabelFor(model => model.FieldString02_IsVisibleOnGrid, htmlAttributes: new { @class = "control-label col-md-12" })
+                <div class="col-md-10">
+                    <div class="checkbox">
+                        @Html.DropDownListFor(model => model.FieldString02_IsVisibleOnGrid, LstBoolean, new { @class = "form-control" })
+                        @Html.ValidationMessageFor(model => model.FieldString02_IsVisibleOnGrid, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group col-md-3">
+                @Html.LabelFor(model => model.FieldString02_IsEnable, htmlAttributes: new { @class = "control-label col-md-12" })
+                <div class="col-md-10">
+                    <div class="checkbox">
+                        @Html.DropDownListFor(model => model.FieldString02_IsEnable, LstBoolean, new { @class = "form-control" })
+                        @Html.ValidationMessageFor(model => model.FieldString02_IsEnable, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="form-group col-md-3">
+                @Html.LabelFor(model => model.FieldString03_Name, htmlAttributes: new { @class = "control-label col-md-12" })
+                <div class="col-md-12">
+                    @Html.EditorFor(model => model.FieldString03_Name, new { htmlAttributes = new { @class = "form-control" } })
+                    @Html.ValidationMessageFor(model => model.FieldString03_Name, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+            <div class="form-group col-md-3">
+                @Html.LabelFor(model => model.FieldString03_IsRequired, htmlAttributes: new { @class = "control-label col-md-12" })
+                <div class="col-md-10">
+                    <div class="checkbox">
+                        @Html.DropDownListFor(model => model.FieldString03_IsRequired, LstBoolean, new { @class = "form-control" })
+                        @Html.ValidationMessageFor(model => model.FieldString03_IsRequired, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group col-md-3">
+                @Html.LabelFor(model => model.FieldString03_IsVisibleOnGrid, htmlAttributes: new { @class = "control-label col-md-12" })
+                <div class="col-md-10">
+                    <div class="checkbox">
+                        @Html.DropDownListFor(model => model.FieldString03_IsVisibleOnGrid, LstBoolean, new { @class = "form-control" })
+                        @Html.ValidationMessageFor(model => model.FieldString03_IsVisibleOnGrid, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group col-md-3">
+                @Html.LabelFor(model => model.FieldString03_IsEnable, htmlAttributes: new { @class = "control-label col-md-12" })
+                <div class="col-md-10">
+                    <div class="checkbox">
+                        @Html.DropDownListFor(model => model.FieldString03_IsEnable, LstBoolean, new { @class = "form-control" })
+                        @Html.ValidationMessageFor(model => model.FieldString03_IsEnable, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="row">
+            <div class="form-group col-md-3">
+                @Html.LabelFor(model => model.FieldString04_Name, htmlAttributes: new { @class = "control-label col-md-12" })
+                <div class="col-md-12">
+                    @Html.EditorFor(model => model.FieldString04_Name, new { htmlAttributes = new { @class = "form-control" } })
+                    @Html.ValidationMessageFor(model => model.FieldString04_Name, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+            <div class="form-group col-md-3">
+                @Html.LabelFor(model => model.FieldString04_IsRequired, htmlAttributes: new { @class = "control-label col-md-12" })
+                <div class="col-md-10">
+                    <div class="checkbox">
+                        @Html.DropDownListFor(model => model.FieldString04_IsRequired, LstBoolean, new { @class = "form-control" })
+                        @Html.ValidationMessageFor(model => model.FieldString04_IsRequired, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group col-md-3">
+                @Html.LabelFor(model => model.FieldString04_IsVisibleOnGrid, htmlAttributes: new { @class = "control-label col-md-12" })
+                <div class="col-md-10">
+                    <div class="checkbox">
+                        @Html.DropDownListFor(model => model.FieldString04_IsVisibleOnGrid, LstBoolean, new { @class = "form-control" })
+                        @Html.ValidationMessageFor(model => model.FieldString04_IsVisibleOnGrid, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group col-md-3">
+                @Html.LabelFor(model => model.FieldString04_IsEnable, htmlAttributes: new { @class = "control-label col-md-12" })
+                <div class="col-md-10">
+                    <div class="checkbox">
+                        @Html.DropDownListFor(model => model.FieldString04_IsEnable, LstBoolean, new { @class = "form-control" })
+                        @Html.ValidationMessageFor(model => model.FieldString04_IsEnable, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="row">
+            <div class="form-group col-md-3">
+                @Html.LabelFor(model => model.FieldString05_Name, htmlAttributes: new { @class = "control-label col-md-12" })
+                <div class="col-md-12">
+                    @Html.EditorFor(model => model.FieldString05_Name, new { htmlAttributes = new { @class = "form-control" } })
+                    @Html.ValidationMessageFor(model => model.FieldString05_Name, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+            <div class="form-group col-md-3">
+                @Html.LabelFor(model => model.FieldString05_IsRequired, htmlAttributes: new { @class = "control-label col-md-12" })
+                <div class="col-md-10">
+                    <div class="checkbox">
+                        @Html.DropDownListFor(model => model.FieldString05_IsRequired, LstBoolean, new { @class = "form-control" })
+                        @Html.ValidationMessageFor(model => model.FieldString05_IsRequired, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group col-md-3">
+                @Html.LabelFor(model => model.FieldString05_IsVisibleOnGrid, htmlAttributes: new { @class = "control-label col-md-12" })
+                <div class="col-md-10">
+                    <div class="checkbox">
+                        @Html.DropDownListFor(model => model.FieldString05_IsVisibleOnGrid, LstBoolean, new { @class = "form-control" })
+                        @Html.ValidationMessageFor(model => model.FieldString05_IsVisibleOnGrid, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group col-md-3">
+                @Html.LabelFor(model => model.FieldString05_IsEnable, htmlAttributes: new { @class = "control-label col-md-12" })
+                <div class="col-md-10">
+                    <div class="checkbox">
+                        @Html.DropDownListFor(model => model.FieldString05_IsEnable, LstBoolean, new { @class = "form-control" })
+                        @Html.ValidationMessageFor(model => model.FieldString05_IsEnable, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="row">
+            <div class="form-group col-md-3">
+                @Html.LabelFor(model => model.FieldString06_Name, htmlAttributes: new { @class = "control-label col-md-12" })
+                <div class="col-md-12">
+                    @Html.EditorFor(model => model.FieldString06_Name, new { htmlAttributes = new { @class = "form-control" } })
+                    @Html.ValidationMessageFor(model => model.FieldString06_Name, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+            <div class="form-group col-md-3">
+                @Html.LabelFor(model => model.FieldString06_IsRequired, htmlAttributes: new { @class = "control-label col-md-12" })
+                <div class="col-md-10">
+                    <div class="checkbox">
+                        @Html.DropDownListFor(model => model.FieldString06_IsRequired, LstBoolean, new { @class = "form-control" })
+                        @Html.ValidationMessageFor(model => model.FieldString06_IsRequired, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group col-md-3">
+                @Html.LabelFor(model => model.FieldString06_IsVisibleOnGrid, htmlAttributes: new { @class = "control-label col-md-12" })
+                <div class="col-md-10">
+                    <div class="checkbox">
+                        @Html.DropDownListFor(model => model.FieldString06_IsVisibleOnGrid, LstBoolean, new { @class = "form-control" })
+                        @Html.ValidationMessageFor(model => model.FieldString06_IsVisibleOnGrid, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group col-md-3">
+                @Html.LabelFor(model => model.FieldString06_IsEnable, htmlAttributes: new { @class = "control-label col-md-12" })
+                <div class="col-md-10">
+                    <div class="checkbox">
+                        @Html.DropDownListFor(model => model.FieldString06_IsEnable, LstBoolean, new { @class = "form-control" })
+                        @Html.ValidationMessageFor(model => model.FieldString06_IsEnable, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="row">
+            <div class="form-group col-md-3">
+                @Html.LabelFor(model => model.FieldString07_Name, htmlAttributes: new { @class = "control-label col-md-12" })
+                <div class="col-md-12">
+                    @Html.EditorFor(model => model.FieldString07_Name, new { htmlAttributes = new { @class = "form-control" } })
+                    @Html.ValidationMessageFor(model => model.FieldString07_Name, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+            <div class="form-group col-md-3">
+                @Html.LabelFor(model => model.FieldString07_IsRequired, htmlAttributes: new { @class = "control-label col-md-12" })
+                <div class="col-md-10">
+                    <div class="checkbox">
+                        @Html.DropDownListFor(model => model.FieldString07_IsRequired, LstBoolean, new { @class = "form-control" })
+                        @Html.ValidationMessageFor(model => model.FieldString07_IsRequired, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group col-md-3">
+                @Html.LabelFor(model => model.FieldString07_IsVisibleOnGrid, htmlAttributes: new { @class = "control-label col-md-12" })
+                <div class="col-md-10">
+                    <div class="checkbox">
+                        @Html.DropDownListFor(model => model.FieldString07_IsVisibleOnGrid, LstBoolean, new { @class = "form-control" })
+                        @Html.ValidationMessageFor(model => model.FieldString07_IsVisibleOnGrid, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group col-md-3">
+                @Html.LabelFor(model => model.FieldString07_IsEnable, htmlAttributes: new { @class = "control-label col-md-12" })
+                <div class="col-md-10">
+                    <div class="checkbox">
+                        @Html.DropDownListFor(model => model.FieldString07_IsEnable, LstBoolean, new { @class = "form-control" })
+                        @Html.ValidationMessageFor(model => model.FieldString07_IsEnable, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="row">
+            <div class="form-group col-md-3">
+                @Html.LabelFor(model => model.FieldString08_Name, htmlAttributes: new { @class = "control-label col-md-12" })
+                <div class="col-md-12">
+                    @Html.EditorFor(model => model.FieldString08_Name, new { htmlAttributes = new { @class = "form-control" } })
+                    @Html.ValidationMessageFor(model => model.FieldString08_Name, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+            <div class="form-group col-md-3">
+                @Html.LabelFor(model => model.FieldString08_IsRequired, htmlAttributes: new { @class = "control-label col-md-12" })
+                <div class="col-md-10">
+                    <div class="checkbox">
+                        @Html.DropDownListFor(model => model.FieldString08_IsRequired, LstBoolean, new { @class = "form-control" })
+                        @Html.ValidationMessageFor(model => model.FieldString08_IsRequired, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group col-md-3">
+                @Html.LabelFor(model => model.FieldString08_IsVisibleOnGrid, htmlAttributes: new { @class = "control-label col-md-12" })
+                <div class="col-md-10">
+                    <div class="checkbox">
+                        @Html.DropDownListFor(model => model.FieldString08_IsVisibleOnGrid, LstBoolean, new { @class = "form-control" })
+                        @Html.ValidationMessageFor(model => model.FieldString08_IsVisibleOnGrid, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group col-md-3">
+                @Html.LabelFor(model => model.FieldString08_IsEnable, htmlAttributes: new { @class = "control-label col-md-12" })
+                <div class="col-md-10">
+                    <div class="checkbox">
+                        @Html.DropDownListFor(model => model.FieldString08_IsEnable, LstBoolean, new { @class = "form-control" })
+                        @Html.ValidationMessageFor(model => model.FieldString08_IsEnable, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="row">
+            <div class="form-group col-md-3">
+                @Html.LabelFor(model => model.FieldString09_Name, htmlAttributes: new { @class = "control-label col-md-12" })
+                <div class="col-md-12">
+                    @Html.EditorFor(model => model.FieldString09_Name, new { htmlAttributes = new { @class = "form-control" } })
+                    @Html.ValidationMessageFor(model => model.FieldString09_Name, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+            <div class="form-group col-md-3">
+                @Html.LabelFor(model => model.FieldString09_IsRequired, htmlAttributes: new { @class = "control-label col-md-12" })
+                <div class="col-md-10">
+                    <div class="checkbox">
+                        @Html.DropDownListFor(model => model.FieldString09_IsRequired, LstBoolean, new { @class = "form-control" })
+                        @Html.ValidationMessageFor(model => model.FieldString09_IsRequired, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group col-md-3">
+                @Html.LabelFor(model => model.FieldString09_IsVisibleOnGrid, htmlAttributes: new { @class = "control-label col-md-12" })
+                <div class="col-md-10">
+                    <div class="checkbox">
+                        @Html.DropDownListFor(model => model.FieldString09_IsVisibleOnGrid, LstBoolean, new { @class = "form-control" })
+                        @Html.ValidationMessageFor(model => model.FieldString09_IsVisibleOnGrid, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group col-md-3">
+                @Html.LabelFor(model => model.FieldString09_IsEnable, htmlAttributes: new { @class = "control-label col-md-12" })
+                <div class="col-md-10">
+                    <div class="checkbox">
+                        @Html.DropDownListFor(model => model.FieldString09_IsEnable, LstBoolean, new { @class = "form-control" })
+                        @Html.ValidationMessageFor(model => model.FieldString09_IsEnable, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="row">
+            <div class="form-group col-md-3">
+                @Html.LabelFor(model => model.FieldString10_Name, htmlAttributes: new { @class = "control-label col-md-12" })
+                <div class="col-md-12">
+                    @Html.EditorFor(model => model.FieldString10_Name, new { htmlAttributes = new { @class = "form-control" } })
+                    @Html.ValidationMessageFor(model => model.FieldString10_Name, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+            <div class="form-group col-md-3">
+                @Html.LabelFor(model => model.FieldString10_IsRequired, htmlAttributes: new { @class = "control-label col-md-12" })
+                <div class="col-md-10">
+                    <div class="checkbox">
+                        @Html.DropDownListFor(model => model.FieldString10_IsRequired, LstBoolean, new { @class = "form-control" })
+                        @Html.ValidationMessageFor(model => model.FieldString10_IsRequired, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group col-md-3">
+                @Html.LabelFor(model => model.FieldString10_IsVisibleOnGrid, htmlAttributes: new { @class = "control-label col-md-12" })
+                <div class="col-md-10">
+                    <div class="checkbox">
+                        @Html.DropDownListFor(model => model.FieldString10_IsVisibleOnGrid, LstBoolean, new { @class = "form-control" })
+                        @Html.ValidationMessageFor(model => model.FieldString10_IsVisibleOnGrid, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group col-md-3">
+                @Html.LabelFor(model => model.FieldString10_IsEnable, htmlAttributes: new { @class = "control-label col-md-12" })
+                <div class="col-md-10">
+                    <div class="checkbox">
+                        @Html.DropDownListFor(model => model.FieldString10_IsEnable, LstBoolean, new { @class = "form-control" })
+                        @Html.ValidationMessageFor(model => model.FieldString10_IsEnable, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+            </div>
+
+        </div>
+        @*11*@
+        <div class="row">
+            <div class="form-group col-md-3">
+                @Html.LabelFor(model => model.FieldString11_Name, htmlAttributes: new { @class = "control-label col-md-12" })
+                <div class="col-md-12">
+                    @Html.EditorFor(model => model.FieldString11_Name, new { htmlAttributes = new { @class = "form-control" } })
+                    @Html.ValidationMessageFor(model => model.FieldString11_Name, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+            <div class="form-group col-md-3">
+                @Html.LabelFor(model => model.FieldString11_IsRequired, htmlAttributes: new { @class = "control-label col-md-12" })
+                <div class="col-md-10">
+                    <div class="checkbox">
+                        @Html.DropDownListFor(model => model.FieldString11_IsRequired, LstBoolean, new { @class = "form-control" })
+                        @Html.ValidationMessageFor(model => model.FieldString11_IsRequired, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group col-md-3">
+                @Html.LabelFor(model => model.FieldString11_IsVisibleOnGrid, htmlAttributes: new { @class = "control-label col-md-12" })
+                <div class="col-md-10">
+                    <div class="checkbox">
+                        @Html.DropDownListFor(model => model.FieldString11_IsVisibleOnGrid, LstBoolean, new { @class = "form-control" })
+                        @Html.ValidationMessageFor(model => model.FieldString11_IsVisibleOnGrid, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group col-md-3">
+                @Html.LabelFor(model => model.FieldString11_IsEnable, htmlAttributes: new { @class = "control-label col-md-12" })
+                <div class="col-md-10">
+                    <div class="checkbox">
+                        @Html.DropDownListFor(model => model.FieldString11_IsEnable, LstBoolean, new { @class = "form-control" })
+                        @Html.ValidationMessageFor(model => model.FieldString11_IsEnable, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+            </div>
+
+        </div>
+        @*12*@
+        <div class="row">
+            <div class="form-group col-md-3">
+                @Html.LabelFor(model => model.FieldString12_Name, htmlAttributes: new { @class = "control-label col-md-12" })
+                <div class="col-md-12">
+                    @Html.EditorFor(model => model.FieldString12_Name, new { htmlAttributes = new { @class = "form-control" } })
+                    @Html.ValidationMessageFor(model => model.FieldString12_Name, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+            <div class="form-group col-md-3">
+                @Html.LabelFor(model => model.FieldString12_IsRequired, htmlAttributes: new { @class = "control-label col-md-12" })
+                <div class="col-md-10">
+                    <div class="checkbox">
+                        @Html.DropDownListFor(model => model.FieldString12_IsRequired, LstBoolean, new { @class = "form-control" })
+                        @Html.ValidationMessageFor(model => model.FieldString12_IsRequired, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group col-md-3">
+                @Html.LabelFor(model => model.FieldString12_IsVisibleOnGrid, htmlAttributes: new { @class = "control-label col-md-12" })
+                <div class="col-md-10">
+                    <div class="checkbox">
+                        @Html.DropDownListFor(model => model.FieldString12_IsVisibleOnGrid, LstBoolean, new { @class = "form-control" })
+                        @Html.ValidationMessageFor(model => model.FieldString12_IsVisibleOnGrid, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group col-md-3">
+                @Html.LabelFor(model => model.FieldString12_IsEnable, htmlAttributes: new { @class = "control-label col-md-12" })
+                <div class="col-md-10">
+                    <div class="checkbox">
+                        @Html.DropDownListFor(model => model.FieldString12_IsEnable, LstBoolean, new { @class = "form-control" })
+                        @Html.ValidationMessageFor(model => model.FieldString12_IsEnable, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        @*13*@
+        <div class="row">
+            <div class="form-group col-md-3">
+                @Html.LabelFor(model => model.FieldString13_Name, htmlAttributes: new { @class = "control-label col-md-12" })
+                <div class="col-md-12">
+                    @Html.EditorFor(model => model.FieldString13_Name, new { htmlAttributes = new { @class = "form-control" } })
+                    @Html.ValidationMessageFor(model => model.FieldString13_Name, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+            <div class="form-group col-md-3">
+                @Html.LabelFor(model => model.FieldString13_IsRequired, htmlAttributes: new { @class = "control-label col-md-12" })
+                <div class="col-md-10">
+                    <div class="checkbox">
+                        @Html.DropDownListFor(model => model.FieldString13_IsRequired, LstBoolean, new { @class = "form-control" })
+                        @Html.ValidationMessageFor(model => model.FieldString13_IsRequired, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group col-md-3">
+                @Html.LabelFor(model => model.FieldString13_IsVisibleOnGrid, htmlAttributes: new { @class = "control-label col-md-12" })
+                <div class="col-md-10">
+                    <div class="checkbox">
+                        @Html.DropDownListFor(model => model.FieldString13_IsVisibleOnGrid, LstBoolean, new { @class = "form-control" })
+                        @Html.ValidationMessageFor(model => model.FieldString13_IsVisibleOnGrid, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group col-md-3">
+                @Html.LabelFor(model => model.FieldString13_IsEnable, htmlAttributes: new { @class = "control-label col-md-12" })
+                <div class="col-md-10">
+                    <div class="checkbox">
+                        @Html.DropDownListFor(model => model.FieldString13_IsEnable, LstBoolean, new { @class = "form-control" })
+                        @Html.ValidationMessageFor(model => model.FieldString13_IsEnable, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        @*14*@
+        <div class="row">
+            <div class="form-group col-md-3">
+                @Html.LabelFor(model => model.FieldString14_Name, htmlAttributes: new { @class = "control-label col-md-12" })
+                <div class="col-md-12">
+                    @Html.EditorFor(model => model.FieldString14_Name, new { htmlAttributes = new { @class = "form-control" } })
+                    @Html.ValidationMessageFor(model => model.FieldString14_Name, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+            <div class="form-group col-md-3">
+                @Html.LabelFor(model => model.FieldString14_IsRequired, htmlAttributes: new { @class = "control-label col-md-12" })
+                <div class="col-md-10">
+                    <div class="checkbox">
+                        @Html.DropDownListFor(model => model.FieldString14_IsRequired, LstBoolean, new { @class = "form-control" })
+                        @Html.ValidationMessageFor(model => model.FieldString14_IsRequired, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group col-md-3">
+                @Html.LabelFor(model => model.FieldString14_IsVisibleOnGrid, htmlAttributes: new { @class = "control-label col-md-12" })
+                <div class="col-md-10">
+                    <div class="checkbox">
+                        @Html.DropDownListFor(model => model.FieldString14_IsVisibleOnGrid, LstBoolean, new { @class = "form-control" })
+                        @Html.ValidationMessageFor(model => model.FieldString14_IsVisibleOnGrid, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group col-md-3">
+                @Html.LabelFor(model => model.FieldString14_IsEnable, htmlAttributes: new { @class = "control-label col-md-12" })
+                <div class="col-md-10">
+                    <div class="checkbox">
+                        @Html.DropDownListFor(model => model.FieldString14_IsEnable, LstBoolean, new { @class = "form-control" })
+                        @Html.ValidationMessageFor(model => model.FieldString14_IsEnable, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        @*15*@
+        <div class="row">
+            <div class="form-group col-md-3">
+                @Html.LabelFor(model => model.FieldString15_Name, htmlAttributes: new { @class = "control-label col-md-12" })
+                <div class="col-md-12">
+                    @Html.EditorFor(model => model.FieldString15_Name, new { htmlAttributes = new { @class = "form-control" } })
+                    @Html.ValidationMessageFor(model => model.FieldString15_Name, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+            <div class="form-group col-md-3">
+                @Html.LabelFor(model => model.FieldString15_IsRequired, htmlAttributes: new { @class = "control-label col-md-12" })
+                <div class="col-md-10">
+                    <div class="checkbox">
+                        @Html.DropDownListFor(model => model.FieldString15_IsRequired, LstBoolean, new { @class = "form-control" })
+                        @Html.ValidationMessageFor(model => model.FieldString15_IsRequired, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group col-md-3">
+                @Html.LabelFor(model => model.FieldString15_IsVisibleOnGrid, htmlAttributes: new { @class = "control-label col-md-12" })
+                <div class="col-md-10">
+                    <div class="checkbox">
+                        @Html.DropDownListFor(model => model.FieldString15_IsVisibleOnGrid, LstBoolean, new { @class = "form-control" })
+                        @Html.ValidationMessageFor(model => model.FieldString15_IsVisibleOnGrid, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group col-md-3">
+                @Html.LabelFor(model => model.FieldString15_IsEnable, htmlAttributes: new { @class = "control-label col-md-12" })
+                <div class="col-md-10">
+                    <div class="checkbox">
+                        @Html.DropDownListFor(model => model.FieldString15_IsEnable, LstBoolean, new { @class = "form-control" })
+                        @Html.ValidationMessageFor(model => model.FieldString15_IsEnable, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+            </div>
+
+        </div>
+        @*16*@
+        <div class="row">
+            <div class="form-group col-md-3">
+                @Html.LabelFor(model => model.FieldString16_Name, htmlAttributes: new { @class = "control-label col-md-12" })
+                <div class="col-md-12">
+                    @Html.EditorFor(model => model.FieldString16_Name, new { htmlAttributes = new { @class = "form-control" } })
+                    @Html.ValidationMessageFor(model => model.FieldString16_Name, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+            <div class="form-group col-md-3">
+                @Html.LabelFor(model => model.FieldString16_IsRequired, htmlAttributes: new { @class = "control-label col-md-12" })
+                <div class="col-md-10">
+                    <div class="checkbox">
+                        @Html.DropDownListFor(model => model.FieldString16_IsRequired, LstBoolean, new { @class = "form-control" })
+                        @Html.ValidationMessageFor(model => model.FieldString16_IsRequired, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group col-md-3">
+                @Html.LabelFor(model => model.FieldString16_IsVisibleOnGrid, htmlAttributes: new { @class = "control-label col-md-12" })
+                <div class="col-md-10">
+                    <div class="checkbox">
+                        @Html.DropDownListFor(model => model.FieldString16_IsVisibleOnGrid, LstBoolean, new { @class = "form-control" })
+                        @Html.ValidationMessageFor(model => model.FieldString16_IsVisibleOnGrid, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group col-md-3">
+                @Html.LabelFor(model => model.FieldString16_IsEnable, htmlAttributes: new { @class = "control-label col-md-12" })
+                <div class="col-md-10">
+                    <div class="checkbox">
+                        @Html.DropDownListFor(model => model.FieldString16_IsEnable, LstBoolean, new { @class = "form-control" })
+                        @Html.ValidationMessageFor(model => model.FieldString16_IsEnable, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+            </div>
+
+        </div>
+        @*17*@
+        <div class="row">
+            <div class="form-group col-md-3">
+                @Html.LabelFor(model => model.FieldString17_Name, htmlAttributes: new { @class = "control-label col-md-12" })
+                <div class="col-md-12">
+                    @Html.EditorFor(model => model.FieldString17_Name, new { htmlAttributes = new { @class = "form-control" } })
+                    @Html.ValidationMessageFor(model => model.FieldString17_Name, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+            <div class="form-group col-md-3">
+                @Html.LabelFor(model => model.FieldString17_IsRequired, htmlAttributes: new { @class = "control-label col-md-12" })
+                <div class="col-md-10">
+                    <div class="checkbox">
+                        @Html.DropDownListFor(model => model.FieldString17_IsRequired, LstBoolean, new { @class = "form-control" })
+                        @Html.ValidationMessageFor(model => model.FieldString17_IsRequired, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group col-md-3">
+                @Html.LabelFor(model => model.FieldString17_IsVisibleOnGrid, htmlAttributes: new { @class = "control-label col-md-12" })
+                <div class="col-md-10">
+                    <div class="checkbox">
+                        @Html.DropDownListFor(model => model.FieldString17_IsVisibleOnGrid, LstBoolean, new { @class = "form-control" })
+                        @Html.ValidationMessageFor(model => model.FieldString17_IsVisibleOnGrid, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group col-md-3">
+                @Html.LabelFor(model => model.FieldString17_IsEnable, htmlAttributes: new { @class = "control-label col-md-12" })
+                <div class="col-md-10">
+                    <div class="checkbox">
+                        @Html.DropDownListFor(model => model.FieldString17_IsEnable, LstBoolean, new { @class = "form-control" })
+                        @Html.ValidationMessageFor(model => model.FieldString17_IsEnable, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        @*18*@
+        <div class="row">
+            <div class="form-group col-md-3">
+                @Html.LabelFor(model => model.FieldString18_Name, htmlAttributes: new { @class = "control-label col-md-12" })
+                <div class="col-md-12">
+                    @Html.EditorFor(model => model.FieldString18_Name, new { htmlAttributes = new { @class = "form-control" } })
+                    @Html.ValidationMessageFor(model => model.FieldString18_Name, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+            <div class="form-group col-md-3">
+                @Html.LabelFor(model => model.FieldString18_IsRequired, htmlAttributes: new { @class = "control-label col-md-12" })
+                <div class="col-md-10">
+                    <div class="checkbox">
+                        @Html.DropDownListFor(model => model.FieldString18_IsRequired, LstBoolean, new { @class = "form-control" })
+                        @Html.ValidationMessageFor(model => model.FieldString18_IsRequired, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group col-md-3">
+                @Html.LabelFor(model => model.FieldString18_IsVisibleOnGrid, htmlAttributes: new { @class = "control-label col-md-12" })
+                <div class="col-md-10">
+                    <div class="checkbox">
+                        @Html.DropDownListFor(model => model.FieldString18_IsVisibleOnGrid, LstBoolean, new { @class = "form-control" })
+                        @Html.ValidationMessageFor(model => model.FieldString18_IsVisibleOnGrid, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group col-md-3">
+                @Html.LabelFor(model => model.FieldString18_IsEnable, htmlAttributes: new { @class = "control-label col-md-12" })
+                <div class="col-md-10">
+                    <div class="checkbox">
+                        @Html.DropDownListFor(model => model.FieldString18_IsEnable, LstBoolean, new { @class = "form-control" })
+                        @Html.ValidationMessageFor(model => model.FieldString18_IsEnable, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        @*19*@
+        <div class="row">
+            <div class="form-group col-md-3">
+                @Html.LabelFor(model => model.FieldString19_Name, htmlAttributes: new { @class = "control-label col-md-12" })
+                <div class="col-md-12">
+                    @Html.EditorFor(model => model.FieldString19_Name, new { htmlAttributes = new { @class = "form-control" } })
+                    @Html.ValidationMessageFor(model => model.FieldString19_Name, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+            <div class="form-group col-md-3">
+                @Html.LabelFor(model => model.FieldString19_IsRequired, htmlAttributes: new { @class = "control-label col-md-12" })
+                <div class="col-md-10">
+                    <div class="checkbox">
+                        @Html.DropDownListFor(model => model.FieldString19_IsRequired, LstBoolean, new { @class = "form-control" })
+                        @Html.ValidationMessageFor(model => model.FieldString19_IsRequired, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group col-md-3">
+                @Html.LabelFor(model => model.FieldString19_IsVisibleOnGrid, htmlAttributes: new { @class = "control-label col-md-12" })
+                <div class="col-md-10">
+                    <div class="checkbox">
+                        @Html.DropDownListFor(model => model.FieldString19_IsVisibleOnGrid, LstBoolean, new { @class = "form-control" })
+                        @Html.ValidationMessageFor(model => model.FieldString19_IsVisibleOnGrid, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group col-md-3">
+                @Html.LabelFor(model => model.FieldString19_IsEnable, htmlAttributes: new { @class = "control-label col-md-12" })
+                <div class="col-md-10">
+                    <div class="checkbox">
+                        @Html.DropDownListFor(model => model.FieldString19_IsEnable, LstBoolean, new { @class = "form-control" })
+                        @Html.ValidationMessageFor(model => model.FieldString19_IsEnable, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        @*20*@
+        <div class="row">
+            <div class="form-group col-md-3">
+                @Html.LabelFor(model => model.FieldString20_Name, htmlAttributes: new { @class = "control-label col-md-12" })
+                <div class="col-md-12">
+                    @Html.EditorFor(model => model.FieldString20_Name, new { htmlAttributes = new { @class = "form-control" } })
+                    @Html.ValidationMessageFor(model => model.FieldString20_Name, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+            <div class="form-group col-md-3">
+                @Html.LabelFor(model => model.FieldString20_IsRequired, htmlAttributes: new { @class = "control-label col-md-12" })
+                <div class="col-md-10">
+                    <div class="checkbox">
+                        @Html.DropDownListFor(model => model.FieldString20_IsRequired, LstBoolean, new { @class = "form-control" })
+                        @Html.ValidationMessageFor(model => model.FieldString20_IsRequired, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group col-md-3">
+                @Html.LabelFor(model => model.FieldString20_IsVisibleOnGrid, htmlAttributes: new { @class = "control-label col-md-12" })
+                <div class="col-md-10">
+                    <div class="checkbox">
+                        @Html.DropDownListFor(model => model.FieldString20_IsVisibleOnGrid, LstBoolean, new { @class = "form-control" })
+                        @Html.ValidationMessageFor(model => model.FieldString20_IsVisibleOnGrid, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group col-md-3">
+                @Html.LabelFor(model => model.FieldString20_IsEnable, htmlAttributes: new { @class = "control-label col-md-12" })
+                <div class="col-md-10">
+                    <div class="checkbox">
+                        @Html.DropDownListFor(model => model.FieldString20_IsEnable, LstBoolean, new { @class = "form-control" })
+                        @Html.ValidationMessageFor(model => model.FieldString20_IsEnable, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+
+
+
+    </div>
+    <div class="card-header" data-toggle="collapse" data-target="#Int">Entero</div>
+    <div id="Int" class="collapse">
+        <div class="row">
+            <div class="form-group col-md-3">
+                @Html.LabelFor(model => model.FieldInt01_Name, htmlAttributes: new { @class = "control-label col-md-12" })
+                <div class="col-md-12">
+                    @Html.EditorFor(model => model.FieldInt01_Name, new { htmlAttributes = new { @class = "form-control" } })
+                    @Html.ValidationMessageFor(model => model.FieldInt01_Name, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+            <div class="form-group col-md-3">
+                @Html.LabelFor(model => model.FieldInt01_IsRequired, htmlAttributes: new { @class = "control-label col-md-12" })
+                <div class="col-md-10">
+                    <div class="checkbox">
+                        @Html.DropDownListFor(model => model.FieldInt01_IsRequired, LstBoolean, new { @class = "form-control" })
+                        @Html.ValidationMessageFor(model => model.FieldInt01_IsRequired, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group col-md-3">
+                @Html.LabelFor(model => model.FieldInt01_IsVisibleOnGrid, htmlAttributes: new { @class = "control-label col-md-12" })
+                <div class="col-md-10">
+                    <div class="checkbox">
+                        @Html.DropDownListFor(model => model.FieldInt01_IsVisibleOnGrid, LstBoolean, new { @class = "form-control" })
+                        @Html.ValidationMessageFor(model => model.FieldInt01_IsVisibleOnGrid, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group col-md-3">
+                @Html.LabelFor(model => model.FieldInt01_IsEnable, htmlAttributes: new { @class = "control-label col-md-12" })
+                <div class="col-md-10">
+                    <div class="checkbox">
+                        @Html.DropDownListFor(model => model.FieldInt01_IsEnable, LstBoolean, new { @class = "form-control" })
+                        @Html.ValidationMessageFor(model => model.FieldInt01_IsEnable, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="form-group col-md-3">
+                @Html.LabelFor(model => model.FieldInt02_Name, htmlAttributes: new { @class = "control-label col-md-12" })
+                <div class="col-md-12">
+                    @Html.EditorFor(model => model.FieldInt02_Name, new { htmlAttributes = new { @class = "form-control" } })
+                    @Html.ValidationMessageFor(model => model.FieldInt02_Name, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+            <div class="form-group col-md-3">
+                @Html.LabelFor(model => model.FieldInt02_IsRequired, htmlAttributes: new { @class = "control-label col-md-12" })
+                <div class="col-md-10">
+                    <div class="checkbox">
+                        @Html.DropDownListFor(model => model.FieldInt02_IsRequired, LstBoolean, new { @class = "form-control" })
+                        @Html.ValidationMessageFor(model => model.FieldInt02_IsRequired, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group col-md-3">
+                @Html.LabelFor(model => model.FieldInt02_IsVisibleOnGrid, htmlAttributes: new { @class = "control-label col-md-12" })
+                <div class="col-md-10">
+                    <div class="checkbox">
+                        @Html.DropDownListFor(model => model.FieldInt02_IsVisibleOnGrid, LstBoolean, new { @class = "form-control" })
+                        @Html.ValidationMessageFor(model => model.FieldInt02_IsVisibleOnGrid, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group col-md-3">
+                @Html.LabelFor(model => model.FieldInt02_IsEnable, htmlAttributes: new { @class = "control-label col-md-12" })
+                <div class="col-md-10">
+                    <div class="checkbox">
+                        @Html.DropDownListFor(model => model.FieldInt02_IsEnable, LstBoolean, new { @class = "form-control" })
+                        @Html.ValidationMessageFor(model => model.FieldInt02_IsEnable, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="form-group col-md-3">
+                @Html.LabelFor(model => model.FieldInt03_Name, htmlAttributes: new { @class = "control-label col-md-12" })
+                <div class="col-md-12">
+                    @Html.EditorFor(model => model.FieldInt03_Name, new { htmlAttributes = new { @class = "form-control" } })
+                    @Html.ValidationMessageFor(model => model.FieldInt03_Name, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+            <div class="form-group col-md-3">
+                @Html.LabelFor(model => model.FieldInt03_IsRequired, htmlAttributes: new { @class = "control-label col-md-12" })
+                <div class="col-md-10">
+                    <div class="checkbox">
+                        @Html.DropDownListFor(model => model.FieldInt03_IsRequired, LstBoolean, new { @class = "form-control" })
+                        @Html.ValidationMessageFor(model => model.FieldInt03_IsRequired, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group col-md-3">
+                @Html.LabelFor(model => model.FieldInt03_IsVisibleOnGrid, htmlAttributes: new { @class = "control-label col-md-12" })
+                <div class="col-md-10">
+                    <div class="checkbox">
+                        @Html.DropDownListFor(model => model.FieldInt03_IsVisibleOnGrid, LstBoolean, new { @class = "form-control" })
+                        @Html.ValidationMessageFor(model => model.FieldInt03_IsVisibleOnGrid, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group col-md-3">
+                @Html.LabelFor(model => model.FieldInt03_IsEnable, htmlAttributes: new { @class = "control-label col-md-12" })
+                <div class="col-md-10">
+                    <div class="checkbox">
+                        @Html.DropDownListFor(model => model.FieldInt03_IsEnable, LstBoolean, new { @class = "form-control" })
+                        @Html.ValidationMessageFor(model => model.FieldInt03_IsEnable, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="form-group col-md-3">
+                @Html.LabelFor(model => model.FieldInt04_Name, htmlAttributes: new { @class = "control-label col-md-12" })
+                <div class="col-md-12">
+                    @Html.EditorFor(model => model.FieldInt04_Name, new { htmlAttributes = new { @class = "form-control" } })
+                    @Html.ValidationMessageFor(model => model.FieldInt04_Name, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+            <div class="form-group col-md-3">
+                @Html.LabelFor(model => model.FieldInt04_IsRequired, htmlAttributes: new { @class = "control-label col-md-12" })
+                <div class="col-md-10">
+                    <div class="checkbox">
+                        @Html.DropDownListFor(model => model.FieldInt04_IsRequired, LstBoolean, new { @class = "form-control" })
+                        @Html.ValidationMessageFor(model => model.FieldInt04_IsRequired, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group col-md-3">
+                @Html.LabelFor(model => model.FieldInt04_IsVisibleOnGrid, htmlAttributes: new { @class = "control-label col-md-12" })
+                <div class="col-md-10">
+                    <div class="checkbox">
+                        @Html.DropDownListFor(model => model.FieldInt04_IsVisibleOnGrid, LstBoolean, new { @class = "form-control" })
+                        @Html.ValidationMessageFor(model => model.FieldInt04_IsVisibleOnGrid, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group col-md-3">
+                @Html.LabelFor(model => model.FieldInt04_IsEnable, htmlAttributes: new { @class = "control-label col-md-12" })
+                <div class="col-md-10">
+                    <div class="checkbox">
+                        @Html.DropDownListFor(model => model.FieldInt04_IsEnable, LstBoolean, new { @class = "form-control" })
+                        @Html.ValidationMessageFor(model => model.FieldInt04_IsEnable, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="form-group col-md-3">
+                @Html.LabelFor(model => model.FieldInt05_Name, htmlAttributes: new { @class = "control-label col-md-12" })
+                <div class="col-md-12">
+                    @Html.EditorFor(model => model.FieldInt05_Name, new { htmlAttributes = new { @class = "form-control" } })
+                    @Html.ValidationMessageFor(model => model.FieldInt05_Name, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+            <div class="form-group col-md-3">
+                @Html.LabelFor(model => model.FieldInt05_IsRequired, htmlAttributes: new { @class = "control-label col-md-12" })
+                <div class="col-md-10">
+                    <div class="checkbox">
+                        @Html.DropDownListFor(model => model.FieldInt05_IsRequired, LstBoolean, new { @class = "form-control" })
+                        @Html.ValidationMessageFor(model => model.FieldInt05_IsRequired, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group col-md-3">
+                @Html.LabelFor(model => model.FieldInt05_IsVisibleOnGrid, htmlAttributes: new { @class = "control-label col-md-12" })
+                <div class="col-md-10">
+                    <div class="checkbox">
+                        @Html.DropDownListFor(model => model.FieldInt05_IsVisibleOnGrid, LstBoolean, new { @class = "form-control" })
+                        @Html.ValidationMessageFor(model => model.FieldInt05_IsVisibleOnGrid, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group col-md-3">
+                @Html.LabelFor(model => model.FieldInt05_IsEnable, htmlAttributes: new { @class = "control-label col-md-12" })
+                <div class="col-md-10">
+                    <div class="checkbox">
+                        @Html.DropDownListFor(model => model.FieldInt05_IsEnable, LstBoolean, new { @class = "form-control" })
+                        @Html.ValidationMessageFor(model => model.FieldInt05_IsEnable, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+    <div class="card-header" data-toggle="collapse" data-target="#Decimal">Decimal</div>
+    <div id="Decimal" class="collapse">
+        <div class="row">
+            <div class="form-group col-md-3">
+                @Html.LabelFor(model => model.FieldDecimal01_Name, htmlAttributes: new { @class = "control-label col-md-12" })
+                <div class="col-md-12">
+                    @Html.EditorFor(model => model.FieldDecimal01_Name, new { htmlAttributes = new { @class = "form-control" } })
+                    @Html.ValidationMessageFor(model => model.FieldDecimal01_Name, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+            <div class="form-group col-md-3">
+                @Html.LabelFor(model => model.FieldDecimal01_IsRequired, htmlAttributes: new { @class = "control-label col-md-12" })
+                <div class="col-md-10">
+                    <div class="checkbox">
+                        @Html.DropDownListFor(model => model.FieldDecimal01_IsRequired, LstBoolean, new { @class = "form-control" })
+                        @Html.ValidationMessageFor(model => model.FieldDecimal01_IsRequired, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group col-md-3">
+                @Html.LabelFor(model => model.FieldDecimal01_IsVisibleOnGrid, htmlAttributes: new { @class = "control-label col-md-12" })
+                <div class="col-md-10">
+                    <div class="checkbox">
+                        @Html.DropDownListFor(model => model.FieldDecimal01_IsVisibleOnGrid, LstBoolean, new { @class = "form-control" })
+                        @Html.ValidationMessageFor(model => model.FieldDecimal01_IsVisibleOnGrid, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group col-md-3">
+                @Html.LabelFor(model => model.FieldDecimal01_IsEnable, htmlAttributes: new { @class = "control-label col-md-12" })
+                <div class="col-md-10">
+                    <div class="checkbox">
+                        @Html.DropDownListFor(model => model.FieldDecimal01_IsEnable, LstBoolean, new { @class = "form-control" })
+                        @Html.ValidationMessageFor(model => model.FieldDecimal01_IsEnable, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="row">
+            <div class="form-group col-md-3">
+                @Html.LabelFor(model => model.FieldDecimal02_Name, htmlAttributes: new { @class = "control-label col-md-12" })
+                <div class="col-md-12">
+                    @Html.EditorFor(model => model.FieldDecimal02_Name, new { htmlAttributes = new { @class = "form-control" } })
+                    @Html.ValidationMessageFor(model => model.FieldDecimal02_Name, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+            <div class="form-group col-md-3">
+                @Html.LabelFor(model => model.FieldDecimal02_IsRequired, htmlAttributes: new { @class = "control-label col-md-12" })
+                <div class="col-md-10">
+                    <div class="checkbox">
+                        @Html.DropDownListFor(model => model.FieldDecimal02_IsRequired, LstBoolean, new { @class = "form-control" })
+                        @Html.ValidationMessageFor(model => model.FieldDecimal02_IsRequired, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group col-md-3">
+                @Html.LabelFor(model => model.FieldDecimal02_IsVisibleOnGrid, htmlAttributes: new { @class = "control-label col-md-12" })
+                <div class="col-md-10">
+                    <div class="checkbox">
+                        @Html.DropDownListFor(model => model.FieldDecimal02_IsVisibleOnGrid, LstBoolean, new { @class = "form-control" })
+                        @Html.ValidationMessageFor(model => model.FieldDecimal02_IsVisibleOnGrid, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group col-md-3">
+                @Html.LabelFor(model => model.FieldDecimal02_IsEnable, htmlAttributes: new { @class = "control-label col-md-12" })
+                <div class="col-md-10">
+                    <div class="checkbox">
+                        @Html.DropDownListFor(model => model.FieldDecimal02_IsEnable, LstBoolean, new { @class = "form-control" })
+                        @Html.ValidationMessageFor(model => model.FieldDecimal02_IsEnable, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="form-group col-md-3">
+                @Html.LabelFor(model => model.FieldDecimal03_Name, htmlAttributes: new { @class = "control-label col-md-12" })
+                <div class="col-md-12">
+                    @Html.EditorFor(model => model.FieldDecimal03_Name, new { htmlAttributes = new { @class = "form-control" } })
+                    @Html.ValidationMessageFor(model => model.FieldDecimal03_Name, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+            <div class="form-group col-md-3">
+                @Html.LabelFor(model => model.FieldDecimal03_IsRequired, htmlAttributes: new { @class = "control-label col-md-12" })
+                <div class="col-md-10">
+                    <div class="checkbox">
+                        @Html.DropDownListFor(model => model.FieldDecimal03_IsRequired, LstBoolean, new { @class = "form-control" })
+                        @Html.ValidationMessageFor(model => model.FieldDecimal03_IsRequired, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group col-md-3">
+                @Html.LabelFor(model => model.FieldDecimal03_IsVisibleOnGrid, htmlAttributes: new { @class = "control-label col-md-12" })
+                <div class="col-md-10">
+                    <div class="checkbox">
+                        @Html.DropDownListFor(model => model.FieldDecimal03_IsVisibleOnGrid, LstBoolean, new { @class = "form-control" })
+                        @Html.ValidationMessageFor(model => model.FieldDecimal03_IsVisibleOnGrid, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group col-md-3">
+                @Html.LabelFor(model => model.FieldDecimal03_IsEnable, htmlAttributes: new { @class = "control-label col-md-12" })
+                <div class="col-md-10">
+                    <div class="checkbox">
+                        @Html.DropDownListFor(model => model.FieldDecimal03_IsEnable, LstBoolean, new { @class = "form-control" })
+                        @Html.ValidationMessageFor(model => model.FieldDecimal03_IsEnable, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="form-group col-md-3">
+                @Html.LabelFor(model => model.FieldDecimal04_Name, htmlAttributes: new { @class = "control-label col-md-12" })
+                <div class="col-md-12">
+                    @Html.EditorFor(model => model.FieldDecimal04_Name, new { htmlAttributes = new { @class = "form-control" } })
+                    @Html.ValidationMessageFor(model => model.FieldDecimal04_Name, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+            <div class="form-group col-md-3">
+                @Html.LabelFor(model => model.FieldDecimal04_IsRequired, htmlAttributes: new { @class = "control-label col-md-12" })
+                <div class="col-md-10">
+                    <div class="checkbox">
+                        @Html.DropDownListFor(model => model.FieldDecimal04_IsRequired, LstBoolean, new { @class = "form-control" })
+                        @Html.ValidationMessageFor(model => model.FieldDecimal04_IsRequired, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group col-md-3">
+                @Html.LabelFor(model => model.FieldDecimal04_IsVisibleOnGrid, htmlAttributes: new { @class = "control-label col-md-12" })
+                <div class="col-md-10">
+                    <div class="checkbox">
+                        @Html.DropDownListFor(model => model.FieldDecimal04_IsVisibleOnGrid, LstBoolean, new { @class = "form-control" })
+                        @Html.ValidationMessageFor(model => model.FieldDecimal04_IsVisibleOnGrid, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group col-md-3">
+                @Html.LabelFor(model => model.FieldDecimal04_IsEnable, htmlAttributes: new { @class = "control-label col-md-12" })
+                <div class="col-md-10">
+                    <div class="checkbox">
+                        @Html.DropDownListFor(model => model.FieldDecimal04_IsEnable, LstBoolean, new { @class = "form-control" })
+                        @Html.ValidationMessageFor(model => model.FieldDecimal04_IsEnable, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="form-group col-md-3">
+                @Html.LabelFor(model => model.FieldDecimal05_Name, htmlAttributes: new { @class = "control-label col-md-12" })
+                <div class="col-md-12">
+                    @Html.EditorFor(model => model.FieldDecimal05_Name, new { htmlAttributes = new { @class = "form-control" } })
+                    @Html.ValidationMessageFor(model => model.FieldDecimal05_Name, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+            <div class="form-group col-md-3">
+                @Html.LabelFor(model => model.FieldDecimal05_IsRequired, htmlAttributes: new { @class = "control-label col-md-12" })
+                <div class="col-md-10">
+                    <div class="checkbox">
+                        @Html.DropDownListFor(model => model.FieldDecimal05_IsRequired, LstBoolean, new { @class = "form-control" })
+                        @Html.ValidationMessageFor(model => model.FieldDecimal05_IsRequired, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group col-md-3">
+                @Html.LabelFor(model => model.FieldDecimal05_IsVisibleOnGrid, htmlAttributes: new { @class = "control-label col-md-12" })
+                <div class="col-md-10">
+                    <div class="checkbox">
+                        @Html.DropDownListFor(model => model.FieldDecimal05_IsVisibleOnGrid, LstBoolean, new { @class = "form-control" })
+                        @Html.ValidationMessageFor(model => model.FieldDecimal05_IsVisibleOnGrid, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group col-md-3">
+                @Html.LabelFor(model => model.FieldDecimal05_IsEnable, htmlAttributes: new { @class = "control-label col-md-12" })
+                <div class="col-md-10">
+                    <div class="checkbox">
+                        @Html.DropDownListFor(model => model.FieldDecimal05_IsEnable, LstBoolean, new { @class = "form-control" })
+                        @Html.ValidationMessageFor(model => model.FieldDecimal05_IsEnable, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+    <div class="card-header" data-toggle="collapse" data-target="#Date">Fecha</div>
+    <div id="Date" class="collapse">
+        <div class="row">
+            <div class="form-group col-md-3">
+                @Html.LabelFor(model => model.FieldDateTime01_Name, htmlAttributes: new { @class = "control-label col-md-12" })
+                <div class="col-md-12">
+                    @Html.EditorFor(model => model.FieldDateTime01_Name, new { htmlAttributes = new { @class = "form-control" } })
+                    @Html.ValidationMessageFor(model => model.FieldDateTime01_Name, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+            <div class="form-group col-md-3">
+                @Html.LabelFor(model => model.FieldDateTime01_IsRequired, htmlAttributes: new { @class = "control-label col-md-12" })
+                <div class="col-md-10">
+                    <div class="checkbox">
+                        @Html.DropDownListFor(model => model.FieldDateTime01_IsRequired, LstBoolean, new { @class = "form-control" })
+                        @Html.ValidationMessageFor(model => model.FieldDateTime01_IsRequired, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group col-md-3">
+                @Html.LabelFor(model => model.FieldDateTime01_IsVisibleOnGrid, htmlAttributes: new { @class = "control-label col-md-12" })
+                <div class="col-md-10">
+                    <div class="checkbox">
+                        @Html.DropDownListFor(model => model.FieldDateTime01_IsVisibleOnGrid, LstBoolean, new { @class = "form-control" })
+                        @Html.ValidationMessageFor(model => model.FieldDateTime01_IsVisibleOnGrid, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group col-md-3">
+                @Html.LabelFor(model => model.FieldDateTime01_IsEnable, htmlAttributes: new { @class = "control-label col-md-12" })
+                <div class="col-md-10">
+                    <div class="checkbox">
+                        @Html.DropDownListFor(model => model.FieldDateTime01_IsEnable, LstBoolean, new { @class = "form-control" })
+                        @Html.ValidationMessageFor(model => model.FieldDateTime01_IsEnable, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="row">
+            <div class="form-group col-md-3">
+                @Html.LabelFor(model => model.FieldDateTime02_Name, htmlAttributes: new { @class = "control-label col-md-12" })
+                <div class="col-md-12">
+                    @Html.EditorFor(model => model.FieldDateTime02_Name, new { htmlAttributes = new { @class = "form-control" } })
+                    @Html.ValidationMessageFor(model => model.FieldDateTime02_Name, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+            <div class="form-group col-md-3">
+                @Html.LabelFor(model => model.FieldDateTime02_IsRequired, htmlAttributes: new { @class = "control-label col-md-12" })
+                <div class="col-md-10">
+                    <div class="checkbox">
+                        @Html.DropDownListFor(model => model.FieldDateTime02_IsRequired, LstBoolean, new { @class = "form-control" })
+                        @Html.ValidationMessageFor(model => model.FieldDateTime02_IsRequired, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group col-md-3">
+                @Html.LabelFor(model => model.FieldDateTime02_IsVisibleOnGrid, htmlAttributes: new { @class = "control-label col-md-12" })
+                <div class="col-md-10">
+                    <div class="checkbox">
+                        @Html.DropDownListFor(model => model.FieldDateTime02_IsVisibleOnGrid, LstBoolean, new { @class = "form-control" })
+                        @Html.ValidationMessageFor(model => model.FieldDateTime02_IsVisibleOnGrid, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+            </div>
+            <div class="form-group col-md-3">
+                @Html.LabelFor(model => model.FieldDateTime02_IsEnable, htmlAttributes: new { @class = "control-label col-md-12" })
+                <div class="col-md-10">
+                    <div class="checkbox">
+                        @Html.DropDownListFor(model => model.FieldDateTime02_IsEnable, LstBoolean, new { @class = "form-control" })
+                        @Html.ValidationMessageFor(model => model.FieldDateTime02_IsEnable, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="row">
+            <div class="form-group col-md-3">
+                @Html.LabelFor(model => model.FieldDateTime03_Name, htmlAttributes: new { @class = "control-label col-md-12" })
+                <div class="col-md-12">
+                    @Html.EditorFor(model => model.FieldDateTime03_Name, new { htmlAttributes = new { @class = "form-control" } })
+                    @Html.ValidationMessageFor(model => model.FieldDateTime03_Name, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+            <div class="form-group col-md-3">
+                @Html.LabelFor(model => model.FieldDateTime03_IsRequired, htmlAttributes: new { @class = "control-label col-md-12" })
+                <div class="col-md-10">
+                    <div class="checkbox">
+                        @Html.DropDownListFor(model => model.FieldDateTime03_IsRequired, LstBoolean, new { @class = "form-control" })
+                        @Html.ValidationMessageFor(model => model.FieldDateTime03_IsRequired, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group col-md-3">
+                @Html.LabelFor(model => model.FieldDateTime03_IsVisibleOnGrid, htmlAttributes: new { @class = "control-label col-md-12" })
+                <div class="col-md-10">
+                    <div class="checkbox">
+                        @Html.DropDownListFor(model => model.FieldDateTime03_IsVisibleOnGrid, LstBoolean, new { @class = "form-control" })
+                        @Html.ValidationMessageFor(model => model.FieldDateTime03_IsVisibleOnGrid, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group col-md-3">
+                @Html.LabelFor(model => model.FieldDateTime03_IsEnable, htmlAttributes: new { @class = "control-label col-md-12" })
+                <div class="col-md-10">
+                    <div class="checkbox">
+                        @Html.DropDownListFor(model => model.FieldDateTime03_IsEnable, LstBoolean, new { @class = "form-control" })
+                        @Html.ValidationMessageFor(model => model.FieldDateTime03_IsEnable, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="row">
+            <div class="form-group col-md-3">
+                @Html.LabelFor(model => model.FieldDateTime04_Name, htmlAttributes: new { @class = "control-label col-md-12" })
+                <div class="col-md-12">
+                    @Html.EditorFor(model => model.FieldDateTime04_Name, new { htmlAttributes = new { @class = "form-control" } })
+                    @Html.ValidationMessageFor(model => model.FieldDateTime04_Name, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+            <div class="form-group col-md-3">
+                @Html.LabelFor(model => model.FieldDateTime04_IsRequired, htmlAttributes: new { @class = "control-label col-md-12" })
+                <div class="col-md-10">
+                    <div class="checkbox">
+                        @Html.DropDownListFor(model => model.FieldDateTime04_IsRequired, LstBoolean, new { @class = "form-control" })
+                        @Html.ValidationMessageFor(model => model.FieldDateTime04_IsRequired, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group col-md-3">
+                @Html.LabelFor(model => model.FieldDateTime04_IsVisibleOnGrid, htmlAttributes: new { @class = "control-label col-md-12" })
+                <div class="col-md-10">
+                    <div class="checkbox">
+                        @Html.DropDownListFor(model => model.FieldDateTime04_IsVisibleOnGrid, LstBoolean, new { @class = "form-control" })
+                        @Html.ValidationMessageFor(model => model.FieldDateTime04_IsVisibleOnGrid, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group col-md-3">
+                @Html.LabelFor(model => model.FieldDateTime04_IsEnable, htmlAttributes: new { @class = "control-label col-md-12" })
+                <div class="col-md-10">
+                    <div class="checkbox">
+                        @Html.DropDownListFor(model => model.FieldDateTime04_IsEnable, LstBoolean, new { @class = "form-control" })
+                        @Html.ValidationMessageFor(model => model.FieldDateTime04_IsEnable, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="row">
+            <div class="form-group col-md-3">
+                @Html.LabelFor(model => model.FieldDateTime05_Name, htmlAttributes: new { @class = "control-label col-md-12" })
+                <div class="col-md-12">
+                    @Html.EditorFor(model => model.FieldDateTime05_Name, new { htmlAttributes = new { @class = "form-control" } })
+                    @Html.ValidationMessageFor(model => model.FieldDateTime05_Name, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+            <div class="form-group col-md-3">
+                @Html.LabelFor(model => model.FieldDateTime05_IsRequired, htmlAttributes: new { @class = "control-label col-md-12" })
+                <div class="col-md-10">
+                    <div class="checkbox">
+                        @Html.DropDownListFor(model => model.FieldDateTime05_IsRequired, LstBoolean, new { @class = "form-control" })
+                        @Html.ValidationMessageFor(model => model.FieldDateTime05_IsRequired, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group col-md-3">
+                @Html.LabelFor(model => model.FieldDateTime05_IsVisibleOnGrid, htmlAttributes: new { @class = "control-label col-md-12" })
+                <div class="col-md-10">
+                    <div class="checkbox">
+                        @Html.DropDownListFor(model => model.FieldDateTime05_IsVisibleOnGrid, LstBoolean, new { @class = "form-control" })
+                        @Html.ValidationMessageFor(model => model.FieldDateTime05_IsVisibleOnGrid, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group col-md-3">
+                @Html.LabelFor(model => model.FieldDateTime05_IsEnable, htmlAttributes: new { @class = "control-label col-md-12" })
+                <div class="col-md-10">
+                    <div class="checkbox">
+                        @Html.DropDownListFor(model => model.FieldDateTime05_IsEnable, LstBoolean, new { @class = "form-control" })
+                        @Html.ValidationMessageFor(model => model.FieldDateTime05_IsEnable, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="card-header" data-toggle="collapse" data-target="#Bool">Booleano</div>
+    <div id="Bool" class="collapse">
+        <div class="row">
+            <div class="form-group col-md-3">
+                @Html.LabelFor(model => model.FieldBool01_Name, htmlAttributes: new { @class = "control-label col-md-12" })
+                <div class="col-md-12">
+                    @Html.EditorFor(model => model.FieldBool01_Name, new { htmlAttributes = new { @class = "form-control" } })
+                    @Html.ValidationMessageFor(model => model.FieldBool01_Name, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+            <div class="form-group col-md-3">
+                @Html.LabelFor(model => model.FieldBool01_IsRequired, htmlAttributes: new { @class = "control-label col-md-12" })
+                <div class="col-md-10">
+                    <div class="checkbox">
+                        @Html.DropDownListFor(model => model.FieldBool01_IsRequired, LstBoolean, new { @class = "form-control" })
+                        @Html.ValidationMessageFor(model => model.FieldBool01_IsRequired, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group col-md-3">
+                @Html.LabelFor(model => model.FieldBool01_IsVisibleOnGrid, htmlAttributes: new { @class = "control-label col-md-12" })
+                <div class="col-md-10">
+                    <div class="checkbox">
+                        @Html.DropDownListFor(model => model.FieldBool01_IsVisibleOnGrid, LstBoolean, new { @class = "form-control" })
+                        @Html.ValidationMessageFor(model => model.FieldBool01_IsVisibleOnGrid, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group col-md-3">
+                @Html.LabelFor(model => model.FieldBool01_IsEnable, htmlAttributes: new { @class = "control-label col-md-12" })
+                <div class="col-md-10">
+                    <div class="checkbox">
+                        @Html.DropDownListFor(model => model.FieldBool01_IsEnable, LstBoolean, new { @class = "form-control" })
+                        @Html.ValidationMessageFor(model => model.FieldBool01_IsEnable, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="row">
+            <div class="form-group col-md-3">
+                @Html.LabelFor(model => model.FieldBool02_Name, htmlAttributes: new { @class = "control-label col-md-12" })
+                <div class="col-md-12">
+                    @Html.EditorFor(model => model.FieldBool02_Name, new { htmlAttributes = new { @class = "form-control" } })
+                    @Html.ValidationMessageFor(model => model.FieldBool02_Name, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+            <div class="form-group col-md-3">
+                @Html.LabelFor(model => model.FieldBool02_IsRequired, htmlAttributes: new { @class = "control-label col-md-12" })
+                <div class="col-md-10">
+                    <div class="checkbox">
+                        @Html.DropDownListFor(model => model.FieldBool02_IsRequired, LstBoolean, new { @class = "form-control" })
+                        @Html.ValidationMessageFor(model => model.FieldBool02_IsRequired, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group col-md-3">
+                @Html.LabelFor(model => model.FieldBool02_IsVisibleOnGrid, htmlAttributes: new { @class = "control-label col-md-12" })
+                <div class="col-md-10">
+                    <div class="checkbox">
+                        @Html.DropDownListFor(model => model.FieldBool02_IsVisibleOnGrid, LstBoolean, new { @class = "form-control" })
+                        @Html.ValidationMessageFor(model => model.FieldBool02_IsVisibleOnGrid, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group col-md-3">
+                @Html.LabelFor(model => model.FieldBool02_IsEnable, htmlAttributes: new { @class = "control-label col-md-12" })
+                <div class="col-md-10">
+                    <div class="checkbox">
+                        @Html.DropDownListFor(model => model.FieldBool02_IsEnable, LstBoolean, new { @class = "form-control" })
+                        @Html.ValidationMessageFor(model => model.FieldBool02_IsEnable, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="row">
+            <div class="form-group col-md-3">
+                @Html.LabelFor(model => model.FieldBool03_Name, htmlAttributes: new { @class = "control-label col-md-12" })
+                <div class="col-md-12">
+                    @Html.EditorFor(model => model.FieldBool03_Name, new { htmlAttributes = new { @class = "form-control" } })
+                    @Html.ValidationMessageFor(model => model.FieldBool03_Name, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+            <div class="form-group col-md-3">
+                @Html.LabelFor(model => model.FieldBool03_IsRequired, htmlAttributes: new { @class = "control-label col-md-12" })
+                <div class="col-md-10">
+                    <div class="checkbox">
+                        @Html.DropDownListFor(model => model.FieldBool03_IsRequired, LstBoolean, new { @class = "form-control" })
+                        @Html.ValidationMessageFor(model => model.FieldBool03_IsRequired, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group col-md-3">
+                @Html.LabelFor(model => model.FieldBool03_IsVisibleOnGrid, htmlAttributes: new { @class = "control-label col-md-12" })
+                <div class="col-md-10">
+                    <div class="checkbox">
+                        @Html.DropDownListFor(model => model.FieldBool03_IsVisibleOnGrid, LstBoolean, new { @class = "form-control" })
+                        @Html.ValidationMessageFor(model => model.FieldBool03_IsVisibleOnGrid, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group col-md-3">
+                @Html.LabelFor(model => model.FieldBool03_IsEnable, htmlAttributes: new { @class = "control-label col-md-12" })
+                <div class="col-md-10">
+                    <div class="checkbox">
+                        @Html.DropDownListFor(model => model.FieldBool03_IsEnable, LstBoolean, new { @class = "form-control" })
+                        @Html.ValidationMessageFor(model => model.FieldBool03_IsEnable, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="row">
+            <div class="form-group col-md-3">
+                @Html.LabelFor(model => model.FieldBool04_Name, htmlAttributes: new { @class = "control-label col-md-12" })
+                <div class="col-md-12">
+                    @Html.EditorFor(model => model.FieldBool04_Name, new { htmlAttributes = new { @class = "form-control" } })
+                    @Html.ValidationMessageFor(model => model.FieldBool04_Name, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+            <div class="form-group col-md-3">
+                @Html.LabelFor(model => model.FieldBool04_IsRequired, htmlAttributes: new { @class = "control-label col-md-12" })
+                <div class="col-md-10">
+                    <div class="checkbox">
+                        @Html.DropDownListFor(model => model.FieldBool04_IsRequired, LstBoolean, new { @class = "form-control" })
+                        @Html.ValidationMessageFor(model => model.FieldBool04_IsRequired, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group col-md-3">
+                @Html.LabelFor(model => model.FieldBool04_IsVisibleOnGrid, htmlAttributes: new { @class = "control-label col-md-12" })
+                <div class="col-md-10">
+                    <div class="checkbox">
+                        @Html.DropDownListFor(model => model.FieldBool04_IsVisibleOnGrid, LstBoolean, new { @class = "form-control" })
+                        @Html.ValidationMessageFor(model => model.FieldBool04_IsVisibleOnGrid, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group col-md-3">
+                @Html.LabelFor(model => model.FieldBool04_IsEnable, htmlAttributes: new { @class = "control-label col-md-12" })
+                <div class="col-md-10">
+                    <div class="checkbox">
+                        @Html.DropDownListFor(model => model.FieldBool04_IsEnable, LstBoolean, new { @class = "form-control" })
+                        @Html.ValidationMessageFor(model => model.FieldBool04_IsEnable, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="form-group col-md-3">
+                @Html.LabelFor(model => model.FieldBool05_Name, htmlAttributes: new { @class = "control-label col-md-12" })
+                <div class="col-md-12">
+                    @Html.EditorFor(model => model.FieldBool05_Name, new { htmlAttributes = new { @class = "form-control" } })
+                    @Html.ValidationMessageFor(model => model.FieldBool05_Name, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+            <div class="form-group col-md-3">
+                @Html.LabelFor(model => model.FieldBool05_IsRequired, htmlAttributes: new { @class = "control-label col-md-12" })
+                <div class="col-md-10">
+                    <div class="checkbox">
+                        @Html.DropDownListFor(model => model.FieldBool05_IsRequired, LstBoolean, new { @class = "form-control" })
+                        @Html.ValidationMessageFor(model => model.FieldBool05_IsRequired, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group col-md-3">
+                @Html.LabelFor(model => model.FieldBool05_IsVisibleOnGrid, htmlAttributes: new { @class = "control-label col-md-12" })
+                <div class="col-md-10">
+                    <div class="checkbox">
+                        @Html.DropDownListFor(model => model.FieldBool05_IsVisibleOnGrid, LstBoolean, new { @class = "form-control" })
+                        @Html.ValidationMessageFor(model => model.FieldBool05_IsVisibleOnGrid, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group col-md-3">
+                @Html.LabelFor(model => model.FieldBool05_IsEnable, htmlAttributes: new { @class = "control-label col-md-12" })
+                <div class="col-md-10">
+                    <div class="checkbox">
+                        @Html.DropDownListFor(model => model.FieldBool05_IsEnable, LstBoolean, new { @class = "form-control" })
+                        @Html.ValidationMessageFor(model => model.FieldBool05_IsEnable, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <hr />
+
+        <div class="form-group">
+            <div class="col-md-offset-2 col-md-10">
+                <input type="submit" value="Guardar" class="btn btn-primary" />
+            </div>
+        </div>
+    </div>
+    }
+
+    <div>
+        @Html.ActionLink("Volver al inicio", "Index", "Home")
+    </div>

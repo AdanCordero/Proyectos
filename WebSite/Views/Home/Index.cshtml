@@ -1,0 +1,387 @@
+﻿@*@{
+    ViewBag.Title = "Home Page";
+
+    int RoleAdmin = 0;
+
+    if (User.IsInRole("Admin"))
+    {
+        RoleAdmin = 1;
+    }
+    else
+    {
+        RoleAdmin = 0;
+    }
+}
+
+@if (User.IsInRole("Admin"))
+{
+
+
+
+    <div class="d-flex justify-content-around">
+
+        <div class="col-6 card custom-card">
+            <div class="card-body">
+                <div class="d-flex justify-content-center">
+                    <h5>Equipos</h5>
+                </div>
+                <hr />
+                <table id="dataTable_1" class="display responsive nowrap" style="width:100%">
+                    <thead>
+                        <tr>
+                            <th>Descripción</th>
+                            <th>Modelo</th>
+                            <th>Tags asociados</th>
+                        </tr>
+                    </thead>
+                </table>
+            </div>
+        </div>
+
+
+        <div class="col-6 card custom-card">
+            <div class="card-body">
+                <div class="d-flex justify-content-center">
+                    <h5>Próximas mantenciones</h5>
+                </div>
+                <hr />
+                <table id="dataTable_2" class="display responsive nowrap" style="width:100%">
+                    <thead>
+                        <tr>
+                            <th>Descipción</th>
+                            <th>Modelo</th>
+                            <th>Mantención programada</th>
+                        </tr>
+                    </thead>
+                </table>
+            </div>
+        </div>
+
+    </div>
+
+
+    <div class="d-flex justify-content-center">
+        <div class="p-0 col-12">
+            <div class="p-0 col-sm-12">
+                <div class="card custom-card">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-center">
+                            <h5>Estado de los equipos</h5>
+                        </div>
+                        <hr />
+                        <table id="dataTable_3" class="display responsive nowrap" style="width:100%">
+                            <thead>
+                                <tr>
+                                    <th>Descipción</th>
+                                    <th>Modelo</th>
+                                    <th>Estado</th>
+                                    <th>Última mantención</th>
+                                    <th>Garantía</th>
+                                    <th>Ubicación</th>
+                                    <th>Cliente</th>
+                                </tr>
+                            </thead>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+else
+{
+    <div class="d-flex justify-content-around">
+
+        <div class="p-0 col-6">
+            <div class="p-0 col-sm-12">
+                <div class="card custom-card">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-center">
+                            <h5>Equipos</h5>
+                        </div>
+                        <hr />
+                        <table id="dataTable_4" class="display responsive nowrap" style="width:100%">
+                            <thead>
+                                <tr>
+                                    <th>Descripción</th>
+                                    <th>Modelo</th>
+                                    <th>Tags asociados</th>
+                                </tr>
+                            </thead>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="p-0 col-6">
+            <div class="p-0 col-sm-12">
+                <div class="card custom-card">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-center">
+                            <h5>Próximas mantenciones</h5>
+                        </div>
+                        <hr />
+                        <table id="dataTable_5" class="display responsive nowrap" style="width:100%">
+                            <thead>
+                                <tr>
+                                    <th>Descipción</th>
+                                    <th>Modelo</th>
+                                    <th>Estado</th>
+                                    <th>Mantención Programada</th>
+                                </tr>
+                            </thead>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+}
+
+
+
+
+<script>
+    var dataTable_1;
+    var dataTable_2;
+    var dataTable_3;
+    var dataTable_4;
+    var dataTable_5;
+
+    var roleAdmin = @RoleAdmin;
+
+    if (roleAdmin == 1) {
+        getTagQty();
+        getMaintenances();
+        getProductStates();
+    }
+    else {
+        getTagQtyFiltered();
+        getProductStatesFiltered();
+    }
+
+    function getTagQty() {
+        dataTable_1 = $("#dataTable_1").DataTable({
+            "ajax": {
+                "url": "@Url.Action("GetTagQty", "Home")",
+                "type": "GET",
+                "datatype": "json"
+            },
+            "columns": [
+                { "data": "Description" },
+                { "data": "ProductModel" },
+                { "data": "TagQty" },
+            ],
+            dom: '<"d-flex justify-content-between mb-4"f><"row"ti><"d-flex justify-content-center"p>',
+            order: [2, 'desc'],
+            buttons: [
+                {
+                    text: 'Descargar Reporte',
+                    attr: { class: 'btn btn-success btn-sm' },
+                    action: function (response) {
+                        DownloadReport();
+                    }
+                }
+            ],
+            "language": {
+                 "url": "@Url.Content("~/Content/datatable/idioma/datatable.es-ES.json")"
+            }
+        });
+    }
+
+    function getMaintenances() {
+        dataTable_2 = $("#dataTable_2").DataTable({
+            "ajax": {
+                "url": "@Url.Action("GetMaintenances", "Home")",
+                "type": "GET",
+                "datatype": "json"
+            },
+            "columns": [
+                { "data": "Description" },
+                { "data": "ProductModel" },
+                {
+                    "data": "NextMaintenance",
+                    "render": function (data) {
+                        return FixDate(data);
+                    },
+                    "orderable": true,
+                    "searchable": true,
+                    //"width": "80px" },
+                },
+            ],
+            dom: '<"d-flex justify-content-between mb-4"f><"row"ti><"d-flex justify-content-center"p>',
+            order: [2, 'asc'],
+            buttons: [
+                {
+                    text: 'Descargar Reporte',
+                    attr: { class: 'btn btn-success btn-sm' },
+                    action: function (response) {
+                        DownloadReport();
+                    }
+                }
+            ],
+            "language": {
+                 "url": "@Url.Content("~/Content/datatable/idioma/datatable.es-ES.json")"
+            }
+        });
+    }
+
+    function getProductStates() {
+        dataTable_3 = $("#dataTable_3").DataTable({
+            "ajax": {
+                "url": "@Url.Action("GetProductStates", "Home")",
+                "type": "GET",
+                "datatype": "json"
+            },
+            "columns": [
+                { "data": "Description" },
+                { "data": "ProductModel" },
+                { "data": "State" },
+                {
+                    "data": "LastMaintenanceDate",
+                    "render": function (data) {
+                        return FixDateTime(data);
+                    },
+                    "orderable": true,
+                    "searchable": true,
+                    //"width": "80px" },
+                },
+                { "data": "Warranty" },
+                { "data": "Location" },
+                { "data": "Owner" },
+            ],
+            dom: '<"d-flex justify-content-between mb-4"f><"row"ti><"d-flex justify-content-center"p>',
+            order: [1, 'desc'],
+            buttons: [
+                {
+                    text: 'Descargar Reporte',
+                    attr: { class: 'btn btn-success btn-sm' },
+                    action: function (response) {
+                        DownloadReport();
+                    }
+                }
+            ],
+            "language": {
+                 "url": "@Url.Content("~/Content/datatable/idioma/datatable.es-ES.json")"
+            }
+        });
+    }
+
+    function getTagQtyFiltered() {
+        dataTable_4 = $("#dataTable_4").DataTable({
+            "ajax": {
+                "url": "@Url.Action("GetTagQty", "Home")",
+                "type": "GET",
+                "datatype": "json"
+            },
+            "columns": [
+                { "data": "Description" },
+                { "data": "ProductModel" },
+                { "data": "TagQty" },
+            ],
+            dom: '<"d-flex justify-content-between mb-4"f><"row"ti><"d-flex justify-content-center"p>',
+            order: [2, 'desc'],
+            buttons: [
+                {
+                    text: 'Descargar Reporte',
+                    attr: { class: 'btn btn-success btn-sm' },
+                    action: function (response) {
+                        DownloadReport();
+                    }
+                }
+            ],
+            "language": {
+                 "url": "@Url.Content("~/Content/datatable/idioma/datatable.es-ES.json")"
+            }
+        });
+    }
+
+    function getProductStatesFiltered() {
+        dataTable_3 = $("#dataTable_5").DataTable({
+            "ajax": {
+                "url": "@Url.Action("GetProductStatesFiltered", "Home")",
+                "type": "GET",
+                "datatype": "json"
+            },
+            "columns": [
+                { "data": "Description" },
+                { "data": "ProductModel" },
+                { "data": "State" },
+                {
+                    "data": "NextMaintenance",
+                    "render": function (data) {
+                        return FixDate(data);
+                    },
+                    "orderable": true,
+                    "searchable": true,
+                    //"width": "80px" },
+                },
+            ],
+            dom: '<"d-flex justify-content-between mb-4"f><"row"ti><"d-flex justify-content-center"p>',
+            order: [1, 'desc'],
+            buttons: [
+                {
+                    text: 'Descargar Reporte',
+                    attr: { class: 'btn btn-success btn-sm' },
+                    action: function (response) {
+                        DownloadReport();
+                    }
+                }
+            ],
+            "language": {
+                 "url": "@Url.Content("~/Content/datatable/idioma/datatable.es-ES.json")"
+            }
+        });
+    }
+
+
+
+    function FixDateTime(rawDateTime) {
+        try {
+            console.log(rawDateTime);
+
+            var timeStamp = rawDateTime.match(/\d+/)[0];
+            var fixedDate = new Date(parseInt(timeStamp));
+
+            var day = fixedDate.getDate().toString().padStart(2, '0');
+            var month = (fixedDate.getMonth() + 1).toString().padStart(2, '0');
+            var year = fixedDate.getFullYear();
+            var hour = fixedDate.getHours().toString().padStart(2, '0');
+            var minutes = fixedDate.getMinutes().toString().padStart(2, '0');
+
+            var formatedDate = `${day}-${month}-${year} ${hour}:${minutes}`;
+
+            return formatedDate;
+        }
+        catch (error) {
+            console.log(error);
+            return rawDateTime;
+        }
+    }
+
+    function FixDate(rawDateTime) {
+        try {
+            console.log(rawDateTime);
+
+            var timeStamp = rawDateTime.match(/\d+/)[0];
+            var fixedDate = new Date(parseInt(timeStamp));
+
+            var day = fixedDate.getDate().toString().padStart(2, '0');
+            var month = (fixedDate.getMonth() + 1).toString().padStart(2, '0');
+            var year = fixedDate.getFullYear();
+
+            var formatedDate = `${day}-${month}-${year}`;
+
+            return formatedDate;
+        }
+        catch (error) {
+            console.log(error);
+            return rawDateTime;
+        }
+    }
+
+
+</script>*@

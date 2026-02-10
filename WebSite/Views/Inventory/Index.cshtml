@@ -1,0 +1,77 @@
+﻿@model IEnumerable<WebSite.Models.Inventory.VM_Inventory>
+@{
+    ViewBag.Title = "Inventarios";
+}
+
+<h2 id="PageTitle">@ViewBag.Title</h2>
+<hr />
+
+<div class="col-12 d-flex justify-content-center">
+    <a class="btn btn-primary ExportButton" href="@Url.Action("DownloadInventories", "Inventory")" type="button"><i class="fa fa-download mr-2"></i>Descargar</a>
+</div>
+
+
+
+
+@Styles.Render("~/Content/MvcGrid/mvc-grid.css")
+
+@helper Actions(int Id)
+{
+    <div class="d-flex justify-content-center">
+        <a class="btn btn-sm btn-primary" title="Editar código único" data-toggle="tooltip" data-placement="bottom" href="@Url.Action("EditInventory", new { inventoryId = Id })">
+            <i class="fa fa-pencil-square-o"></i>
+        </a>
+    </div>
+}
+
+@helper ViewDetails(int Id)
+{
+    <div class="d-flex justify-content-center">
+        <a class="btn btn-sm btn-primary" title="Ver detalle" data-toggle="tooltip" data-placement="bottom" href="@Url.Action("InventoryDetail", new { InventoryID = Id })">
+            <i class="fa fa-list"></i>
+        </a>
+    </div>
+}
+
+
+@(Html.Grid(Model).Build(columns =>
+{
+    columns.Add(o => o.ID).Titled("ID");
+    columns.Add(o => o.InventoryName).Titled("Nombre inventario");
+    columns.Add(o => o.LocationName).Titled("Ubicación");
+    columns.Add(o => o.ReadQty).Titled("Total lecturas");
+    columns.Add(o => o.SystemCreationDate).Titled("Fecha inventario");
+    columns.Add().Titled("Detalles").RenderedAs(o => ViewDetails(o.ID));
+
+    if (User.IsInRole("Admin"))
+    {
+        columns.Add().Titled("Editar").RenderedAs(o => Actions(o.ID));
+    }
+})
+    .Empty("Información no encontrada")
+    .Filterable()
+    .Sortable()
+    .Pageable(
+    pager =>
+    {
+        pager.ShowPageSizes = true;
+        //pager.PagesToDisplay = 3;
+        //pager.CurrentPage = 2;
+        pager.RowsPerPage = 10;
+    })
+)
+
+
+
+
+@section Scripts
+{
+    @Scripts.Render("~/Scripts/MvcGrid/mvc-grid.js")
+    <script>
+        [].forEach.call(document.getElementsByClassName('mvc-grid'), function (element) {
+            new MvcGrid(element);
+        });
+    </script>
+
+    @Scripts.Render("~/Scripts/MvcGridLangES/MvcGrid.lang.es.js")
+}

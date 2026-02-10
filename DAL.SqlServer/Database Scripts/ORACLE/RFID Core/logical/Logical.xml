@@ -1,0 +1,7 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<LogicalDesign class="oracle.dbtools.crest.model.design.logical.LogicalDesign" name="Logical" id="046B2281-4AC0-2D4E-49B8-EA25320643DD" mainViewID="3C80B7B8-1829-097D-3EEB-A0E55EB7D764">
+<createdBy>desarrolloproyecto</createdBy>
+<createdTime>2024-04-12 19:06:57 UTC</createdTime>
+<ownerDesignName>RFID Core</ownerDesignName>
+<shouldBeOpen>false</shouldBeOpen>
+</LogicalDesign>

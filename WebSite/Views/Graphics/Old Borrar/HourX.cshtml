@@ -1,0 +1,95 @@
+﻿
+@{
+    ViewBag.Title = "Acumulado por hora";
+}
+
+<h2>@ViewBag.Title</h2>
+
+<script src="~/Scripts/Chart.js"></script>
+<script src="~/Scripts/dk-utils.js"></script>
+<div class="row col-md-12">
+    <div class="col-md-9">
+        <canvas id="myChart"></canvas>
+    </div>
+    <div class="col-md-3">
+        <label class="control-label" for="StartDate">Fecha de inicio</label>
+        <input id="StartDate" type="date" data-date-format="dd-mm-yyyy" class="form-control datepicker-space">
+        <label class="control-label" for="StartDate">Fecha de término</label>
+        <input id="EndDate" type="date" data-date-format="dd-mm-yyyy" class="form-control">
+        <button id="ChartBtn1" type="button" class="btn btn-secondary top-control-space">Aceptar</button>
+    </div>
+    </div>
+<script>
+    $(document).ready(function () {
+        $("#StartDate").val(GetDate());
+        $("#EndDate").val(GetDate());
+    });
+
+
+    $("#ChartBtn1").click(function () {
+
+        GetGraphData($("#StartDate").val(), $("#EndDate").val())
+    });
+
+
+    function GetGraphData(StartDate, EndDate)
+    {
+        $.ajax({
+            type: "POST",
+            dataType: "JSON",
+            async: true,
+            url: "@Url.Action("GetDataByHour", "Graphics")",
+            data: JSON.parse('{ "StartDate":"' + StartDate + '", "EndDate":"' + EndDate + '"}'),
+            success: function (data) {
+                configMyChart.data.labels = data.Labels;
+                configMyChart.data.datasets = [{
+                label: 'Lecturas',
+                data: data.Data,
+                //backgroundColor: window.chartColors.red,
+                //borderColor: window.chartColors.red,
+                borderColor: 'rgb(255, 99, 132)',
+                backgroundColor: 'rgb(201, 203, 207)',
+                borderWidth: 1,
+                fill: false,
+            }]
+                myChart.update();
+            },
+            error: function (error)
+            {
+                alert("Error");
+            }
+        });
+
+    }
+
+    var ctx = document.getElementById("myChart");
+    var configMyChart = {
+        type: 'line',
+        data: {
+            //labels: @Html.Raw(Json.Encode(ViewBag.Labels)),
+            datasets: [{
+                label: 'Lecturas',
+                //data: @Html.Raw(Json.Encode(ViewBag.Data)),
+                //backgroundColor: window.chartColors.red,
+                //borderColor: window.chartColors.red,
+                borderColor: 'rgb(255, 99, 132)',
+                backgroundColor: 'rgb(201, 203, 207)',
+                borderWidth: 1,
+                fill: false,
+            }]
+        },
+        options: {
+            scales: {
+                yAxes: [{
+                    ticks: {
+                        beginAtZero: true
+                    }
+                }]
+            }
+        }
+    };
+
+    var myChart = new Chart(ctx, configMyChart);
+
+</script>
+

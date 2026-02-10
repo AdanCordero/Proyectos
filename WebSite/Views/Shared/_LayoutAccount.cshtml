@@ -1,0 +1,61 @@
+﻿@{
+    var alerts = TempData.ContainsKey(WebSite.Models.Login.LoginAlert.AlertKey)
+        ? (List<WebSite.Models.Login.LoginAlert>)TempData[WebSite.Models.Login.LoginAlert.AlertKey]
+        : new List<WebSite.Models.Login.LoginAlert>();
+}
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewBag.Title</title>
+
+    @Scripts.Render("~/bundles/modernizr")
+    @Scripts.Render("~/bundles/jquery")
+    @Scripts.Render("~/bundles/bootstrap")
+    @Styles.Render("~/Content/css")
+    @Styles.Render("~/Content/Fontawesome/font-awesome.css")
+    @Styles.Render("~/Content/Fontawesome/font-awesome.min.css")
+
+    <link rel="stylesheet" href="~/Content/Account.css">
+    <link rel="stylesheet" href="~/Content/Site.css">
+
+</head>
+
+<body>
+
+
+
+
+    <div id="content">
+
+        <div id="mainContent" class="container">
+            <main role="main" class="pb-3">
+
+                @foreach (var alert in alerts)
+                {
+                    <div class="alert alert-danger alert-custom" role="alert">
+                        <p class="mb-1">@alert.Message</p>
+                        
+                        @if (!string.IsNullOrEmpty(alert.Debug))
+                        {
+                            <pre class="alert-pre border bg-light p-2">@alert.Debug</pre>
+                        }
+                    </div>
+                }
+
+                @RenderBody()
+
+            </main>
+        </div>
+
+    </div>
+
+
+    @*<script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>*@
+
+</body>
+</html>

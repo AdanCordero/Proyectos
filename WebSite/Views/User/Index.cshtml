@@ -1,0 +1,553 @@
+﻿@{
+    ViewBag.Title = "Usuarios";
+}
+
+@Html.AntiForgeryToken()
+
+<br />
+<h2 class="mt-5">@ViewBag.Title</h2>
+<hr />
+
+
+
+
+<div class="row m-4">
+    <div class="col-sm-12">
+        <div class="card">
+            <div class="card-body">
+                <table id="UserTable" class="display responsive nowrap" style="width:100%">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>UserName</th>
+                            <th>Rol</th>
+                            <th>Nombre</th>
+                            <th>Apellido</th>
+                            @*<th>Razón Social</th>*@
+                            <th>Correo</th>
+                            <th>Fecha de Creación</th>
+                            <th>Habilitado</th>
+                            <th>Editar</th>
+                        </tr>
+                    </thead>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+<!-- Modal Create -->
+<div class="modal fade" id="FormModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLabel"></h5>
+                <hr />
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close" onclick="cerrarModal()">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-sm-12">
+                        <input id="InputUserID" type="number" name="ID" readonly hidden />
+
+                        <input id="PhoneNumber" type="text" name="PhoneNumber" style="display:none" autocomplete="off" />
+
+                        <div class="form-group">
+                            <label for="UserName">UserName:</label>
+                            <input type="text" class="form-control" id="UserName">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="RoleList">Rol:</label>
+                            <select id="RoleList" class="form-control" autocomplete="off">
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="FirstName">Nombre:</label>
+                            <input type="text" class="form-control" id="FirstName">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="LastName">Apellido:</label>
+                            <input type="text" class="form-control" id="LastName">
+                        </div>
+
+                        <div class="form-group" hidden>
+                            <label for="CustomerList">Razón Social:</label>
+                            <select id="CustomerList" class="form-control" autocomplete="off">
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="Email">Correo:</label>
+                            <input type="text" class="form-control" id="Email">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="Password">Contraseña:</label>
+                            <input type="password" class="form-control" id="Password">
+                        </div>
+
+                        <br />
+                        <div class="form-group d-flex justify-content-center">
+                            <div class="col">
+                                <input class="form-check-input" type="checkbox" value="" id="EnableCheck">
+                                <label class="form-check-label" for="EnableCheck">
+                                    Habilitado
+                                </label>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+            <div class="modal-footer d-flex justify-content-between">
+                <button type="button" class="btn btn-danger" onclick="cerrarModal()" data-dismiss="modal">Cerrar</button>
+                <button id="ModalMainButton" type="button" class="btn btn-primary" onclick="">Guardar</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+@section scripts
+{
+
+    <script>
+        var UserTable;
+        var btnMainModal = document.getElementById('ModalMainButton');
+        var RoleListFilled = false;
+        var CustomerListFilled = false;
+        
+
+
+
+        $(document).ready(function () {
+            UserTable = $("#UserTable").DataTable({
+                "ajax": {
+                    "url": "@Url.Action("GetUsers", "User")",
+                    "type": "GET",
+                    "datatype": "json"
+                },
+                "columns": [
+                    { "data": "ID" },
+                    { "data": "UserName" },
+                    { "data": "RolName" },
+                    { "data": "FirstName" },
+                    { "data": "LastName" },
+                    //{ "data": "BusinessName" },
+                    { "data": "Email" },
+                    { "data": "SystemCreationDate" },
+                    {
+                        "data": "IsEnable",
+                        "render": function (data) {
+                            //console.log(data);
+                            if (data == "1") {
+                                return "<svg class='active-light' height='1em' viewBox='0 0 512 512'><path fill='#00bf03' d='M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512zm0-352a96 96 0 1 1 0 192 96 96 0 1 1 0-192z'/></svg>"
+                            }
+                            else {
+                                return "<svg class='active-light' height='1em' viewBox='0 0 512 512'><path fill='#bf0000' d='M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512zm0-352a96 96 0 1 1 0 192 96 96 0 1 1 0-192z'/></svg>"
+                            }
+                        },
+                        "orderable": false,
+                        "searchable": false,
+                        //"width": "80px"
+                    },
+                    {
+                        "data": "ID",
+                        "render": function (data) {
+                            return "<button class='btn btn-primary btn-sm grid-btn' type='button' onclick='editModal(" + data + ")'><i class='fa fa-pencil-square-o'></i></button>"
+                        },
+                        "orderable": false,
+                        "searchable": false,
+                        //"width": "80px"
+                    },
+                ],
+                dom: '<"d-flex justify-content-between mb-4"fB><"row"ti><"d-flex justify-content-center"p>',
+                buttons: [
+                    {
+                        text: 'Agregar Usuario',
+                        attr: { class: 'btn btn-success btn-sm' },
+                        action: function (response) {
+                            abrirModal();
+                        }
+                    }
+                ],
+                "language": {
+                     "url": "@Url.Content("~/Content/datatable/idioma/datatable.es-ES.json")"
+                }
+            });
+        });
+
+        @*getUsers();
+
+        function getUsers() {
+            jQuery.ajax({
+                url: "@Url.Action("GetUsers", "User")",
+                type: "GET",
+                dataType: "json",
+                contentType: "application/json; charset=utf-8",
+                success: function (data) {
+                    console.log(data)
+                }
+            });
+        }*@
+
+
+        function abrirModal() {
+            ClearFields();
+            GetRoles();
+            GetCustomers();
+            var title = document.getElementById('exampleModalLabel');
+
+            title.textContent = "Crear Usuario";
+            btnMainModal.textContent = "Crear";
+            btnMainModal.removeEventListener("click", Crear);
+            btnMainModal.removeEventListener("click", Edit);
+            btnMainModal.addEventListener("click", Crear);
+
+            $('#FormModal').modal('show');
+        }
+
+
+        function cerrarModal() {
+            ClearRoles();
+            ClearFields();
+
+            btnMainModal.removeEventListener("click", Crear);
+            btnMainModal.removeEventListener("click", Edit);
+
+            $('#FormModal').modal('hide');
+        }
+
+
+        function ClearFields() {
+            var id = document.querySelector("#InputUserID");
+            var userName = document.querySelector("#UserName");
+            var role = document.querySelector("#RoleList");
+            var firstName = document.querySelector("#FirstName");
+            var lastName = document.querySelector("#LastName");
+            //var customer = document.querySelector("#CustomerList");
+            var email = document.querySelector("#Email");
+            var password = document.querySelector("#Password");
+            var isEnable = document.querySelector("#EnableCheck");
+
+            id.value = "";
+            userName.value = "";
+            role.value = 0;
+            firstName.value = "";
+            lastName.value = "";
+            //customer.value = "";
+            email.value = "";
+            password.value = "";
+            isEnable.checked = true;
+        }
+
+
+        function editModal($ID) {
+            ClearFields();
+            GetRoles();
+            GetCustomers();
+            var title = document.getElementById('exampleModalLabel');
+            title.textContent = "Editar Usuario";
+
+
+
+            if ($ID != 0) {
+                jQuery.ajax({
+                    url: "@Url.Action("getUser", "User")" + "?ID=" + $ID,
+                    type: "GET",
+                    dataType: "json",
+                    contentType: "application/json; charset=utf-8",
+                    success: function (data) {
+                        console.log(data)
+
+                        if (data != null) {
+
+                            var enableCheck = document.getElementById('EnableCheck');
+
+                            $("#InputUserID").val(data.ID);
+                            $("#UserName").val(data.UserName);
+                            $("#FirstName").val(data.FirstName);
+                            $("#LastName").val(data.LastName);
+                            $("#CustomerList").val(data.BusinessName);
+                            $("#Email").val(data.Email);
+
+                            var role = document.getElementById('RoleList');
+                            var customer = document.getElementById('CustomerList');
+
+                            role.value = data.Role_Id;
+                            customer.value = data.BusinessName;
+
+                            if (data.IsEnable == "1") {
+                                enableCheck.checked = true;
+                            }
+                            else {
+                                enableCheck.checked = false;
+                            }
+                        }
+                        else {
+                            $("#description").val("NULL");
+                            enableCheck.checked = false;
+                        }
+                    }
+                });
+            }
+            else {
+                $("#description").val("NULL");
+                enableCheck.checked = false;
+            }
+
+            btnMainModal.textContent = "Guardar";
+            btnMainModal.removeEventListener("click", Crear);
+            btnMainModal.removeEventListener("click", Edit);
+            btnMainModal.addEventListener("click", Edit);
+
+            $('#FormModal').modal('show');
+        }
+
+
+        function Crear() {
+
+            if (!validateCooldown()) {
+                return;
+            }
+
+            var userName = document.querySelector("#UserName");
+            var role = document.querySelector("#RoleList");
+            var firstName = document.querySelector("#FirstName");
+            var lastName = document.querySelector("#LastName");
+            //var businessName = document.querySelector("#CustomerList");
+            var email = document.querySelector("#Email");
+            var password = document.querySelector("#Password");
+            var isEnable = document.querySelector("#EnableCheck");
+
+            var phoneNumber = document.querySelector("#PhoneNumber");
+
+            var value_1 = userName.value;
+            var value_2 = role.value;
+            var value_3 = firstName.value;
+            var value_4 = lastName.value;
+            //var value_5 = businessName.value;
+            var value_6 = email.value;
+            var value_7 = password.value;
+            var value_8 = true;
+
+            var value_9 = phoneNumber.value;
+
+            if (isEnable.checked) {
+                value_8 = true;
+            }
+            else {
+                value_8 = false;
+            }
+
+
+            jQuery.ajax({
+                url: "@Url.Action("CreateUser", "User")",
+                type: "GET",
+                data: {
+                    UserName: value_1,
+                    RoleID: value_2,
+                    FirstName: value_3,
+                    LastName: value_4,
+                    //Customer: value_5,
+                    Email: value_6,
+                    Password: value_7,
+                    IsEnable: value_8,
+                    PhoneNumber: value_9
+                },
+                dataType: "json",
+                contentType: "application/json; charset=utf-8",
+                success: function (data) {
+
+                    console.log(data);
+
+                    if (data) {
+                        alert("Usuario creado correctamente.");
+                    } else {
+                        alert("Ups.. Ocurrió un error al crear el usuario.");
+                    }
+
+                    cerrarModal();
+                    UserTable.ajax.reload();
+                },
+                error: function (error) {
+                    console.log(error)
+                },
+                beforeSend: function () {
+                }
+            });
+        }
+
+
+        function Edit() {
+
+            var id = document.querySelector("#InputUserID");
+            var userName = document.querySelector("#UserName");
+            var role = document.querySelector("#RoleList");
+            var firstName = document.querySelector("#FirstName");
+            var lastName = document.querySelector("#LastName");
+            var businessName = document.querySelector("#CustomerList");
+            var email = document.querySelector("#Email");
+            var password = document.querySelector("#Password");
+            var check = document.querySelector("#EnableCheck");
+
+            var isEnable = false;
+
+            if (check.checked) {
+                isEnable = true;
+            }
+            else {
+                isEnable = false;
+            }
+
+
+            jQuery.ajax({
+                url: "@Url.Action("UpdateUser", "User")",
+                type: "GET",
+                data: {
+                    id: id.value,
+                    userName: userName.value,
+                    roleID: role.value,
+                    firstName: firstName.value,
+                    lastName: lastName.value,
+                    Customer: businessName.value,
+                    email: email.value,
+                    password: password.value,
+                    isEnable: isEnable
+                },
+                dataType: "json",
+                contentType: "application/json; charset=utf-8",
+                success: function (data) {
+
+                    //console.log(data);
+
+                    if (data) {
+                        alert("Se han guardado los cambios correctamente.");
+                    } else {
+                        alert("Ups.. Ocurrió un error al guardar los cambios.");
+                    }
+
+                    cerrarModal();
+                    UserTable.ajax.reload();
+                },
+                error: function (error) {
+                    console.log(error)
+                },
+                beforeSend: function () {
+                }
+            });
+        }
+
+
+
+
+        function GetRoles() {
+            jQuery.ajax({
+                url: "@Url.Action("GetRoles", "User")",
+                type: "GET",
+                dataType: "json",
+                contentType: "application/json; charset=utf-8",
+                success: function (data) {
+                    console.log(data)
+                    if (data != null) {
+
+                        if (!RoleListFilled) {
+                            $.each(data, function (index, item) {
+                                //console.log("results: " + data[index]);
+
+                                var list = data[index];
+
+                                $('#RoleList').append('<option value="null" disabled selected>Seleccione un Rol</option>');
+
+                                for (var i = 0; i < list.length; i++) {
+                                    $('#RoleList').append('<option value="' + list[i].ID + '">' + list[i].Name + '</option>');
+                                }
+
+                                RoleListFilled = true;
+                            });
+                        }
+                    }
+                }
+            });
+        }
+
+
+        function ClearRoles() {
+            $("#RoleList").empty()
+            RoleListFilled = false;
+        }
+
+
+        function GetCustomers() {
+            jQuery.ajax({
+                url: "@Url.Action("GetCustomers", "User")",
+                type: "GET",
+                dataType: "json",
+                contentType: "application/json; charset=utf-8",
+                success: function (data) {
+                    console.log(data)
+                    if (data != null) {
+
+                        if (!CustomerListFilled) {
+                            $.each(data, function (index, item) {
+                                //console.log("results: " + data[index]);
+
+                                var list = data[index];
+
+                                $('#CustomerList').append('<option value="null" disabled selected>Seleccione un valor</option>');
+
+                                for (var i = 0; i < list.length; i++) {
+                                    $('#CustomerList').append('<option value="' + list[i].Name + '">' + list[i].Name + '</option>');
+                                }
+
+                                CustomerListFilled = true;
+                            });
+                        }
+                    }
+                }
+            });
+        }
+
+
+        function ClearLocations() {
+            $("#CustomerList").empty()
+            CustomerListFilled = false;
+        }
+
+
+        let lastSend = 0;
+
+        function validateCooldown() {
+
+            const now = Date.now();
+
+            // 10 sec
+            if (now - lastSend < 10000) {
+                alert("Espera un poco antes de enviar nuevamente la solicitud.");
+
+                return false;
+            }
+
+            lastSend = now;
+            return true;
+        }
+
+
+
+
+
+    </script>
+
+}

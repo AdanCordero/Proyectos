@@ -1,0 +1,256 @@
+﻿@{
+    ViewBag.Title = "Ubicaciones";
+}
+
+@Html.AntiForgeryToken()
+
+<br />
+<h2 class="mt-5">@ViewBag.Title</h2>
+<hr />
+
+
+
+
+<div class="row m-4">
+    <div class="col-sm-12">
+        <div class="card">
+            <div class="card-body">
+                <table id="DataTable" class="display responsive nowrap" style="width:100%">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Ubicación</th>
+                            <th>Editar</th>
+                        </tr>
+                    </thead>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+<!-- Modal Create -->
+<div class="modal fade" id="FormModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLabel"></h5>
+                <hr />
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close" onclick="cerrarModal()">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-sm-12">
+                        <input id="InputID" type="number" name="ID" readonly hidden />
+
+                        <div class="form-group">
+                            <label for="InputLocationName">Ubicación:</label>
+                            <input type="text" class="form-control" id="InputLocationName">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="modal-footer d-flex justify-content-between">
+                <button type="button" class="btn btn-danger" onclick="cerrarModal()" data-dismiss="modal">Cerrar</button>
+                <button id="ModalMainButton" type="button" class="btn btn-primary" onclick="">Guardar</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+@section scripts
+{
+    <script>
+        var DataTable;
+        var btnMainModal = document.getElementById('ModalMainButton');
+
+
+        $(document).ready(function () {
+            DataTable = $("#DataTable").DataTable({
+                "ajax": {
+                    "url": "@Url.Action("GetLocations", "Location")",
+                    "type": "GET",
+                    "datatype": "json"
+                },
+                "columns": [
+                    { "data": "ID" },
+                    { "data": "LocationName" },
+                    {
+                        "data": "ID",
+                        "render": function (data) {
+                            return "<button class='btn btn-primary btn-sm grid-btn' type='button' onclick='editModal(" + data + ")'><i class='fa fa-pencil-square-o'></i></button>"
+                        },
+                        "orderable": false,
+                        "searchable": false,
+                        //"width": "80px"
+                    },
+                ],
+                dom: '<"d-flex justify-content-between mb-4"fB><"row"ti><"d-flex justify-content-center"p>',
+                buttons: [
+                    {
+                        text: 'Agregar ubicación',
+                        attr: { class: 'btn btn-success btn-sm' },
+                        action: function (response) {
+                            abrirModal();
+                        }
+                    }
+                ],
+                "language": {
+                     "url": "@Url.Content("~/Content/datatable/idioma/datatable.es-ES.json")"
+                }
+            });
+        });
+
+
+        function abrirModal() {
+            ClearFields();
+
+            var title = document.getElementById('exampleModalLabel');
+
+            title.textContent = "Crear ubicación";
+            btnMainModal.textContent = "Crear";
+            btnMainModal.removeEventListener("click", Crear);
+            btnMainModal.removeEventListener("click", Edit);
+            btnMainModal.addEventListener("click", Crear);
+
+            $('#FormModal').modal('show');
+        }
+
+
+        function cerrarModal() {
+            ClearFields();
+
+            btnMainModal.removeEventListener("click", Crear);
+            btnMainModal.removeEventListener("click", Edit);
+
+            $('#FormModal').modal('hide');
+        }
+
+
+        function ClearFields() {
+            var id = document.querySelector("#InputID");
+            var location = document.querySelector("#InputLocationName");
+            id.value = "";
+            location.value = "";
+        }
+
+
+        function editModal($ID) {
+            ClearFields();
+            var title = document.getElementById('exampleModalLabel');
+            title.textContent = "Editar Ubicación";
+
+            if ($ID != 0) {
+                jQuery.ajax({
+                    url: "@Url.Action("GetLocation", "Location")" + "?ID=" + $ID,
+                    type: "GET",
+                    dataType: "json",
+                    contentType: "application/json; charset=utf-8",
+                    success: function (data) {
+                        console.log(data)
+
+                        if (data != null) {
+                            $("#InputID").val(data.ID);
+                            $("#InputLocationName").val(data.LocationName);
+                        }
+                        else {
+                            console.log("null value");
+                        }
+                    }
+                });
+            }
+            else {
+                console.log("null value");
+            }
+
+            btnMainModal.textContent = "Guardar";
+            btnMainModal.removeEventListener("click", Crear);
+            btnMainModal.removeEventListener("click", Edit);
+            btnMainModal.addEventListener("click", Edit);
+
+            $('#FormModal').modal('show');
+        }
+
+
+        function Crear() {
+
+            var locationName = document.querySelector("#InputLocationName");
+
+            var value_1 = locationName.value;
+
+            jQuery.ajax({
+                url: "@Url.Action("CreateLocation", "Location")",
+                type: "GET",
+                data: {
+                    locationName: value_1,
+                },
+                dataType: "json",
+                contentType: "application/json; charset=utf-8",
+                success: function (data) {
+
+                    console.log(data);
+
+                    if (data) {
+                        alert("Ubicación creada correctamente.");
+                    } else {
+                        alert("Ups.. Ocurrió un error al crear la ubicación.");
+                    }
+
+                    cerrarModal();
+                    DataTable.ajax.reload();
+                },
+                error: function (error) {
+                    console.log(error)
+                },
+                beforeSend: function () {
+                }
+            });
+        }
+
+
+        function Edit() {
+
+            var locationID = document.querySelector("#InputID");
+            var locationName = document.querySelector("#InputLocationName");
+
+            jQuery.ajax({
+                url: "@Url.Action("UpdateLocation", "Location")",
+                type: "GET",
+                data: {
+                    locationID: locationID.value,
+                    locationName: locationName.value,
+                },
+                dataType: "json",
+                contentType: "application/json; charset=utf-8",
+                success: function (data) {
+
+                    //console.log(data);
+
+                    if (data) {
+                        alert("Se han guardado los cambios correctamente.");
+                    } else {
+                        alert("Ups.. Ocurrió un error al guardar los cambios.");
+                    }
+
+                    cerrarModal();
+                    DataTable.ajax.reload();
+                },
+                error: function (error) {
+                    console.log(error)
+                },
+                beforeSend: function () {
+                }
+            });
+        }
+    </script>
+}

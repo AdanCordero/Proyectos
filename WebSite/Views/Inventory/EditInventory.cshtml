@@ -1,0 +1,52 @@
+﻿@model WebSite.Models.Inventory.VM_InventoryEdit
+
+@{
+    ViewBag.Title = "Editar inventario";
+}
+
+<h2>@ViewBag.Title</h2>
+
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+
+<div class="form-horizontal">
+    <hr />
+
+    @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+    @Html.HiddenFor(model => model.ID)
+
+    <div class="form-group">
+        @Html.LabelFor(model => model.InventoryName, htmlAttributes: new { @class = "control-label col-md-2" })
+
+        <div class="col-md-10">
+            @Html.EditorFor(model => model.InventoryName, new { htmlAttributes = new { @class = "form-control" } })
+            @Html.ValidationMessageFor(model => model.InventoryName, "", new { @class = "text-danger" })
+        </div>
+    </div>
+
+    <div class="form-group">
+        @Html.LabelFor(model => model.LocationID, htmlAttributes: new { @class = "control-label col-md-2" })
+        <div class="col-md-10">
+            @Html.DropDownListFor(model => model.LocationID,
+                new SelectList(Model.locationList, "ID", "LocationName"),
+                //"-- Seleccione una opción --",
+                new { @class = "form-control" })
+            @Html.ValidationMessageFor(model => model.LocationID, "", new { @class = "text-danger" })
+        </div>
+    </div>
+
+    <div class="form-group d-flex justify-content-between col-md-3">
+        <div class="col-md-offset-2 col-md-10">
+            <input class="btn btn-primary" type="submit" value="Guardar" />
+        </div>
+
+        @if (User.IsInRole("Admin"))
+        {
+            <div class="col-md-offset-2 col-md-10">
+                <a class="btn btn-danger" type="button" value="Eliminar" href="@Url.Action("Delete", new { Id = Model.ID })">Eliminar</a>
+            </div>
+        }
+    </div>
+</div>
+}

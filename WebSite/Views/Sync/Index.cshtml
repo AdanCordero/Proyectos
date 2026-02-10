@@ -1,0 +1,162 @@
+﻿
+@{
+    ViewBag.Title = "Sincronizar datos";
+}
+
+<h2 id="PageTitle">@ViewBag.Title</h2>
+<hr />
+
+<div class="row">
+    <div class="col-md-8 LoadDiv">
+
+
+
+        @using (Html.BeginForm("SubirEnrolado", "Sync", FormMethod.Post, new { enctype = "multipart/form-data" }))
+        {
+            @Html.AntiForgeryToken()
+            <h4>Importar Productos</h4>
+            <div class="sync-div row d-flex justify-content-start col-md-7">
+
+                <div class="d-flex justify-content-start">
+                    <div class="d-flex justify-content-start">
+                        <input id="Enrollment_fileInput" class="form-control" type="file" name="files" required="required" accept=".csv" style="padding: 5px;" />
+                    </div>
+                </div>
+
+                <div class="d-flex justify-content-start mt-4">
+                    <div class="d-flex justify-content-start">
+                        <input id="Enrollment_button" class="btn btn-primary" type="submit" value="Importar" />
+                    </div>
+                </div>
+
+            </div>
+        }
+
+        <br />
+        <hr />
+        <br />
+
+        <div class="col-md-12 plantillaCSV">
+            <p style="margin-bottom: 0px; font-size: 0.9rem; color: dimgray;">*sólo se permiten archivos .csv separados por punto y coma con el siguiente formato</p>
+            <table class="table table-bordered table-responsive-sm table-striped table-sm">
+                <tr>
+                    <th>Part Number</th>
+                    <th>ID Proveedor</th>
+                    <th>ID Categoría</th>
+                    <th>Material</th>
+                    <th>Descripción</th>
+                    <th>Modelo</th>
+                </tr>
+                <tr>
+                    <td>PN-345222</td>
+                    <td>1</td>
+                    <td>2</td>
+                    <td>MATERIAL 1</td>
+                    <td>G-R BOMBA AUTOCEBANTE O2K3-B</td>
+                    <td>O2K3-B</td>
+                </tr>
+            </table>
+            <a href="@Url.Action("TemplateEnrollment")" title="Descargar Plantilla" class="btn btn-primary btn-sm">Descargar Plantilla</a>
+        </div>
+
+        @*@using (@Html.BeginForm("subir", "Sync", FormMethod.Post, new { enctype = "multipart/form-data" }))
+        {
+            @Html.AntiForgeryToken()
+
+            <h4>Importar Inventario</h4>
+            <div class="sync-div row d-flex justify-content-start col-md-7">
+
+                <div class="d-flex justify-content-start">
+                    <div class="d-flex justify-content-start">
+                        <input id="Inventory_fileInput" class="form-control" type="file" name="files" required="required" accept=".csv" style="padding: 5px;" />
+                    </div>
+                </div>
+
+                <div class="d-flex justify-content-start mt-4">
+                    <div class="d-flex justify-content-start">
+                        <input id="Inventory_button" class="btn btn-primary" type="submit" value="Importar" />
+                    </div>
+                </div>
+
+            </div>
+        }*@
+
+        @*<br />
+        <hr />
+        <br />
+
+        @using (@Html.BeginForm("OverrideEPC", "Sync", FormMethod.Post, new { enctype = "multipart/form-data" }))
+        {
+            @Html.AntiForgeryToken()
+
+            <h4>Sobreescribir EPCs</h4>
+            <div class="sync-div row d-flex justify-content-start col-md-7">
+
+                <div class="d-flex justify-content-start">
+                    <div class="d-flex justify-content-start">
+                        <input id="OverrideEPC_fileInput" class="form-control" type="file" name="files" required="required" accept=".csv" style="padding: 5px;" />
+                    </div>
+                </div>
+
+                <div class="d-flex justify-content-start mt-4">
+                    <div class="d-flex justify-content-start">
+                        <input id="OverrideEPC_button" class="btn btn-primary" type="submit" value="Sobreescribir" />
+                    </div>
+                </div>
+
+            </div>
+        }
+
+        <br />
+        <br />
+        <br />
+        <a href="@Url.Action("downloadFile")" title="Descargar CSV" class="btn btn-primary"><span class="fa fa-cloud-download mr-2"></span>Descargar maestro PDA</a>*@
+    </div>
+
+</div>
+
+
+<div class="loader loader-hidden"></div>
+
+
+<script>
+
+    const submitButton_1 = document.getElementById("Enrollment_button");
+    //const submitButton_2 = document.getElementById("Inventory_button");
+    //const submitButton_3 = document.getElementById("OverrideEPC_button");
+    const loader = document.querySelector(".loader");
+
+    submitButton_1.addEventListener('click', initLoader_Enrollment);
+    //submitButton_2.addEventListener('click', initLoader_Inventory);
+    //submitButton_3.addEventListener('click', initLoader_OverrideEPC);
+
+    function initLoader_Enrollment() {
+        console.log("asd");
+        var fileInput = document.getElementById("Enrollment_fileInput");
+
+        if (fileInput.files.length > 0) {
+            console.log("qwe");
+            loader.classList.remove("loader-hidden");
+        }
+    }
+
+    //function initLoader_Inventory() {
+
+    //    var fileInput = document.getElementById("OverrideEPC_fileInput");
+
+    //    if (fileInput.files.length > 0) {
+    //        loader.classList.remove("loader-hidden");
+    //    }
+    //}
+
+    //function initLoader_OverrideEPC() {
+
+    //    var fileInput = document.getElementById("OverrideEPC_fileInput");
+
+    //    if (fileInput.files.length > 0) {
+    //        loader.classList.remove("loader-hidden");
+    //    }
+    //}
+
+
+</script>

@@ -1,0 +1,74 @@
+﻿@using Reports.Models.File
+@{
+    ViewBag.Title = "Resultados de la Modificación";
+    List<VM_OverrideEPC> avoidedEPCsList = ViewBag.AvoidedEPCsList;
+}
+
+
+<h2 id="PageTitle">@ViewBag.Title</h2>
+<hr />
+
+
+@Styles.Render("~/Content/MvcGrid/mvc-grid.css")
+
+
+<div class="col-12 d-flex justify-content-center">
+</div>
+<br />
+
+
+<div class="d-flex justify-content-between">
+    <div class="col-md-4 d-flex justify-content-center">
+        <h5>Total de EPC modificados: <strong style="color: #00ad16;">@ViewBag.UpdatedEPCs</strong></h5>
+    </div>
+
+    <div class="col-md-4 d-flex justify-content-center">
+        <a type="button" class="btn btn-primary ExportButton mb-0 mt-0" href="@Url.Action("DownloadAvoidedEPCs", "Sync")"><i class="fa fa-download mr-2"></i>Descargar Reporte</a>
+    </div>
+
+    <div class="col-md-4 d-flex justify-content-center">
+        <h5>Total de EPC no Modificados: <strong style="color: #ff0000;">@ViewBag.AvoidedEPCs</strong></h5>
+    </div>
+</div>
+
+<br />
+
+<h7>Lista de EPC que no fueron modificados</h7>
+@(Html.Grid(avoidedEPCsList).Build(columns =>
+{
+    columns.Add(x => x.EPC).Titled("EPC");
+    columns.Add(x => x.ProductID).Titled("ID de producto");
+})
+
+                    .Empty("Sin información")
+                    .Filterable()
+                    .Sortable()
+                    .Pageable(
+                    pager =>
+                    {
+                        pager.ShowPageSizes = false;
+                        //pager.PagesToDisplay = 3;
+                        //pager.CurrentPage = 2;
+                        pager.RowsPerPage = 20;
+                    })//.AppendCss("CustomMvcGrid.css")
+)
+
+
+
+
+
+
+
+
+
+@section Scripts
+{
+    @Scripts.Render("~/Scripts/MvcGrid/mvc-grid.js")
+    <script>
+        [].forEach.call(document.getElementsByClassName('mvc-grid'), function (element) {
+            new MvcGrid(element);
+        });
+    </script>
+
+    @Scripts.Render("~/Scripts/MvcGridLangES/MvcGrid.lang.es.js")
+}

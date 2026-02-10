@@ -1,0 +1,95 @@
+﻿@model IEnumerable<Reports.Models.UserIndexViewModel>
+@{
+
+    ViewBag.Title = "Usuarios";
+
+}
+
+<h2 id="PageTitle">@ViewBag.Title</h2>
+<hr />
+<a href="@Url.Action("CreateUser", "Account")" title="Crear usuario" class="btn btn-primary ExportButton"><span class="oi oi-plus mr-2"></span> Crear usuario</a>
+
+@Styles.Render("~/Content/MvcGrid/mvc-grid.css")
+
+
+
+@(Html.Grid(Model).Build(columns =>
+    {
+
+        columns.Add(o => o.User_Name).Titled("Usuario");
+        columns.Add(o => o.User_FullName).Titled("Nombre");
+
+        if (User.IsInRole("Admin"))
+        {
+            columns.Add(o => o.Role_Alias).Titled("Rol").WithFilterOptions(new[]
+            {
+    new SelectListItem(),
+    new SelectListItem { Value = "Administrador", Text = "Administrador" },
+    new SelectListItem { Value = "Administrador del proceso", Text = "Administrador del proceso" },
+    new SelectListItem { Value = "Operador", Text = "Operador" }
+            });
+        }
+        else
+        {
+            columns.Add(o => o.Role_Alias).Titled("Rol").WithFilterOptions(new[]
+            {
+    new SelectListItem(),
+    new SelectListItem { Value = "Administrador del proceso", Text = "Administrador del proceso" },
+    new SelectListItem { Value = "Operador", Text = "Operador" }
+            });
+        }
+
+
+
+        columns.Add(o => o.User_IsEnable).Titled("Habilitado").RenderedAs(o => Enabled(o.User_IsEnable));
+        columns.Add().Titled("Acciones").RenderedAs(o => Actions(o.User_Id));
+
+
+    })
+        .Empty("Información no encontrada")
+        .Filterable()
+        .Sortable()
+        .Pageable(
+        pager =>
+        {
+            pager.ShowPageSizes = true;
+//pager.PagesToDisplay = 3;
+//pager.CurrentPage = 2;
+pager.RowsPerPage = 10;
+        })
+)
+
+@helper Enabled(bool Enabled)
+{
+
+    if (Enabled)
+    {
+        <text>✔</text>
+    }
+    else
+    {
+        <text>✘</text>
+    }
+}
+
+@helper Actions(string User_Id)
+{
+    <a class="link-icon" title="Editar usuario" data-toggle="tooltip" data-placement="bottom" href="@Url.Action("EditUser", "Manage", new { User_Id = User_Id})">
+        <span class="oi oi-pencil"></span>
+    </a>
+
+}
+
+
+
+@section Scripts
+{
+    @Scripts.Render("~/Scripts/MvcGrid/mvc-grid.js")
+    <script>
+        [].forEach.call(document.getElementsByClassName('mvc-grid'), function (element) {
+            new MvcGrid(element);
+        });
+    </script>
+
+    @Scripts.Render("~/Scripts/MvcGridLangES/MvcGrid.lang.es.js")
+}

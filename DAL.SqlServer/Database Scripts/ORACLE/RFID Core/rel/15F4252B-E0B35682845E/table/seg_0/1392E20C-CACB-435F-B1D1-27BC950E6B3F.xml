@@ -1,0 +1,50 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Table class="oracle.dbtools.crest.model.design.relational.Table" directorySegmentName="seg_0" id="1392E20C-CACB-435F-B1D1-27BC950E6B3F" name="Roles">
+<createdBy>desarrolloproyecto</createdBy>
+<createdTime>2024-04-24 15:50:13 UTC</createdTime>
+<generatorID>EAB4DA11-E1B0-CEC3-D57A-0177BC7774C2</generatorID>
+<ownerDesignName>RFID Core</ownerDesignName>
+<allowColumnReorder>false</allowColumnReorder>
+<existDependencyGenerateInDDl>true</existDependencyGenerateInDDl>
+<parsed>true</parsed>
+<columns itemClass="oracle.dbtools.crest.model.design.relational.Column">
+<Column name="Id" id="83F8D807-EFC2-61AE-3CA3-2A42E7CB90AE">
+<createdBy>desarrolloproyecto</createdBy>
+<createdTime>2024-04-24 15:50:13 UTC</createdTime>
+<generatorID>B5E7E0DB-78C0-7812-96B8-CA4E6F7222D0</generatorID>
+<ownerDesignName>RFID Core</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT011</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="Name" id="9A3DD94A-8AAE-2CEC-5E6A-838BC8D46E1C">
+<createdBy>desarrolloproyecto</createdBy>
+<createdTime>2024-04-24 15:50:13 UTC</createdTime>
+<generatorID>05B3F636-27E6-1D3F-2B14-1FD85A7DE7C1</generatorID>
+<ownerDesignName>RFID Core</ownerDesignName>
+<nullsAllowed>true</nullsAllowed>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>1024</dataTypeSize>
+<ownDataTypeParameters>1024,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+</columns>
+<indexes itemClass="oracle.dbtools.crest.model.design.relational.Index">
+<ind_PK_UK id="7D6F5C52-E695-89FA-A575-E6E81F1C3EED" name="Roles_PK">
+<createdBy>desarrolloproyecto</createdBy>
+<createdTime>2024-04-24 15:50:13 UTC</createdTime>
+<generatorID>ECC97AA9-2BD9-4E78-8065-44BD7376F6D8</generatorID>
+<ownerDesignName>RFID Core</ownerDesignName>
+<pk>true</pk>
+<indexState>Primary Constraint</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="83F8D807-EFC2-61AE-3CA3-2A42E7CB90AE"/>
+</indexColumnUsage>
+</ind_PK_UK>
+</indexes>
+</Table>

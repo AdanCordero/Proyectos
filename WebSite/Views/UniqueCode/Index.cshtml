@@ -1,0 +1,171 @@
+﻿@model IEnumerable<VM_UniqueCodeIndex>
+@using WebSite.Models
+@*@using Shared*@
+
+@{
+    ViewBag.Title = "Códigos RFID";
+    List<VM_Field> Fields = ViewBag.Fields;
+
+
+}
+<h2 id="PageTitle">@ViewBag.Title</h2>
+<hr />
+
+<div class="col-12 d-flex justify-content-center">
+    <a class="btn btn-primary ExportButton" href="@Url.Action("DownloadXlsx", "UniqueCode")" type="button"><i class="fa fa-download mr-2"></i>Descargar</a>
+</div>
+
+
+
+@Styles.Render("~/Content/MvcGrid/mvc-grid.css")
+
+
+
+@helper Actions(int Id)
+{
+    <div class="d-flex justify-content-center">
+        <a class="btn btn-sm btn-primary" title="Editar código único" data-toggle="tooltip" data-placement="bottom" href="@Url.Action("Edit", new { Id = Id })">
+            <i class="fa fa-pencil-square-o"></i>
+        </a>
+    </div>
+}
+
+
+@(Html.Grid(Model).Build(columns =>
+{
+    columns.Add(o => o.EPC).Titled("EPC");
+    columns.Add(o => o.CurrentLocation).Titled("Ubicación Actual");
+
+    foreach (VM_Field F in Fields.Where(p => p.Id.Contains("String")).ToList())
+    {
+        if (F.Id == "FieldString01") columns.Add(o => o.FieldString01).Titled(F.Name);
+        else if (F.Id == "FieldString02") columns.Add(o => o.FieldString02).Titled(F.Name);
+        else if (F.Id == "FieldString03") columns.Add(o => o.FieldString03).Titled(F.Name);
+        else if (F.Id == "FieldString04") columns.Add(o => o.FieldString04).Titled(F.Name);
+        else if (F.Id == "FieldString05") columns.Add(o => o.FieldString05).Titled(F.Name);
+        else if (F.Id == "FieldString06") columns.Add(o => o.FieldString06).Titled(F.Name);
+        else if (F.Id == "FieldString07") columns.Add(o => o.FieldString07).Titled(F.Name);
+        else if (F.Id == "FieldString08") columns.Add(o => o.FieldString08).Titled(F.Name);
+        else if (F.Id == "FieldString09") columns.Add(o => o.FieldString09).Titled(F.Name);
+        else if (F.Id == "FieldString10") columns.Add(o => o.FieldString10).Titled(F.Name);
+        else if (F.Id == "FieldString11") columns.Add(o => o.FieldString11).Titled(F.Name);
+        else if (F.Id == "FieldString12") columns.Add(o => o.FieldString12).Titled(F.Name);
+        else if (F.Id == "FieldString13") columns.Add(o => o.FieldString13).Titled(F.Name);
+        else if (F.Id == "FieldString14") columns.Add(o => o.FieldString14).Titled(F.Name);
+        else if (F.Id == "FieldString15") columns.Add(o => o.FieldString15).Titled(F.Name);
+        else if (F.Id == "FieldString16") columns.Add(o => o.FieldString16).Titled(F.Name);
+        else if (F.Id == "FieldString17") columns.Add(o => o.FieldString17).Titled(F.Name);
+        else if (F.Id == "FieldString18") columns.Add(o => o.FieldString18).Titled(F.Name);
+        else if (F.Id == "FieldString19") columns.Add(o => o.FieldString19).Titled(F.Name);
+        else if (F.Id == "FieldString20") columns.Add(o => o.FieldString20).Titled(F.Name);
+    }
+
+    foreach (VM_Field F in Fields.Where(p => p.Id.Contains("Int")).ToList())
+    {
+        if (F.Id == "FieldInt01") columns.Add(o => o.FieldInt01).Titled(F.Name);
+        else if (F.Id == "FieldInt02") columns.Add(o => o.FieldInt02).Titled(F.Name);
+        else if (F.Id == "FieldInt03") columns.Add(o => o.FieldInt03).Titled(F.Name);
+        else if (F.Id == "FieldInt04") columns.Add(o => o.FieldInt04).Titled(F.Name);
+        else if (F.Id == "FieldInt05") columns.Add(o => o.FieldInt05).Titled(F.Name);
+    }
+
+    foreach (VM_Field F in Fields.Where(p => p.Id.Contains("Decimal")).ToList())
+    {
+        if (F.Id == "FieldDecimal01") columns.Add(o => o.FieldDecimal01).Titled(F.Name);
+        else if (F.Id == "FieldDecimal02") columns.Add(o => o.FieldDecimal02).Titled(F.Name);
+        else if (F.Id == "FieldDecimal03") columns.Add(o => o.FieldDecimal03).Titled(F.Name);
+        else if (F.Id == "FieldDecimal04") columns.Add(o => o.FieldDecimal04).Titled(F.Name);
+        else if (F.Id == "FieldDecimal05") columns.Add(o => o.FieldDecimal05).Titled(F.Name);
+    }
+
+    foreach (VM_Field F in Fields.Where(p => p.Id.Contains("DateTime")).ToList())
+    {
+        if (F.Id == "FieldDateTime01") columns.Add(o => o.FieldDateTime01).Titled(F.Name);
+        else if (F.Id == "FieldDateTime02") columns.Add(o => o.FieldDateTime02).Titled(F.Name);
+        else if (F.Id == "FieldDateTime03") columns.Add(o => o.FieldDateTime03).Titled(F.Name);
+        else if (F.Id == "FieldDateTime04") columns.Add(o => o.FieldDateTime04).Titled(F.Name);
+        else if (F.Id == "FieldDateTime05") columns.Add(o => o.FieldDateTime05).Titled(F.Name);
+    }
+
+    foreach (VM_Field F in Fields.Where(p => p.Id.Contains("Bool")).ToList())
+    {
+        if (F.Id == "FieldBool01") columns.Add(o => o.FieldBool01).Titled(F.Name);
+        else if (F.Id == "FieldBool02") columns.Add(o => o.FieldBool02).Titled(F.Name);
+        else if (F.Id == "FieldBool03") columns.Add(o => o.FieldBool03).Titled(F.Name);
+        else if (F.Id == "FieldBool04") columns.Add(o => o.FieldBool04).Titled(F.Name);
+        else if (F.Id == "FieldBool05") columns.Add(o => o.FieldBool05).Titled(F.Name);
+    }
+
+    if (User.IsInRole("Admin"))
+    {
+        columns.Add().Titled("Editar").RenderedAs(o => Actions(o.Id));
+    }
+})
+                .Empty("Información no encontrada")
+                .Filterable()
+                .Sortable()
+                .Pageable(
+                pager =>
+                {
+                    pager.ShowPageSizes = true;
+                    //pager.PagesToDisplay = 3;
+                    //pager.CurrentPage = 2;
+                    pager.RowsPerPage = 10;
+                })
+)
+
+
+
+
+@*<h4 class="col-12 d-flex justify-content-center mb-0 mt-5">Descargar códigos únicos</h4>
+
+@using (Html.BeginForm("Filtered_CSV", "UniqueCode", FormMethod.Post))
+{
+    @Html.AntiForgeryToken()
+
+    <div class="form-group container row col-12 p-2 ml-0 mt-3 justify-content-between align-items-end" style="border: 2px outset dimgray; border-radius: 8px;">
+
+        <div class="col-6 row justify-content-around align-items-center">
+            <label class="control-label" for="location">Seleccione una ubicación</label>
+            <select class="form-control" id="location" name="location" aria-label="Default select example">
+                <option value="Armario 1" selected>Armario 1</option>
+                <option value="Armario 2">Armario 2</option>
+                <option value="Armario 3">Armario 3</option>
+            </select>
+
+        </div>
+
+        <div class="col-6 row justify-content-around align-items-center">
+            <div class="col-6 row d-flex justify-content-center">
+                <input style="max-height:65%;" type="submit" value="CSV Filtrado" class="btn btn-primary" id="filter">
+            </div>
+
+            <div style="border-left: 1px solid black; height: 8vh;"></div>
+
+            <div class="col-6 row d-flex justify-content-center">
+                <a style="max-height:65%;" type="button" class="btn btn-primary" href="@Url.Action("CSV", "UniqueCode")">CSV Completo</a>
+            </div>
+        </div>
+
+    </div>
+
+}*@
+
+
+
+
+
+
+
+
+@section Scripts
+{
+    @Scripts.Render("~/Scripts/MvcGrid/mvc-grid.js")
+    <script>
+        [].forEach.call(document.getElementsByClassName('mvc-grid'), function (element) {
+            new MvcGrid(element);
+        });
+    </script>
+
+    @Scripts.Render("~/Scripts/MvcGridLangES/MvcGrid.lang.es.js")
+}

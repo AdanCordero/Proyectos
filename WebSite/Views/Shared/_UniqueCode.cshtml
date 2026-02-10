@@ -1,0 +1,331 @@
+﻿@model WebSite.Models.VM_UniqueCode
+@using WebSite.Models
+@{
+    List<VM_Field> Fields = (List<VM_Field>)ViewBag.Fields;
+    string Action = (string)ViewBag.Action;
+
+
+    var LstBoolean = new List<SelectListItem>();
+    LstBoolean.Add(new SelectListItem { Text = "Si", Value = "true" });
+    LstBoolean.Add(new SelectListItem { Text = "No", Value = "false", Selected = true });
+
+
+}
+@helper PaintBox(List<VM_Field> Fields, string DefaultTypeName)
+{
+    int Count = Fields.Count();
+
+    int i = 0;
+
+    var LstBoolean = new List<SelectListItem>();
+    if (DefaultTypeName == "Booleano")
+    {
+        LstBoolean.Add(new SelectListItem { Text = "Si", Value = "true" });
+        LstBoolean.Add(new SelectListItem { Text = "No", Value = "false" });
+    }
+
+    foreach (VM_Field F in Fields)
+    {
+        if ((i % 3) == 0)
+        {
+            @Html.Raw("<div class='row'>");
+        }
+
+        <div class="form-group  col-md-4">
+            @Html.Label(F.Name, htmlAttributes: new { @class = "control-label col-md-12" })
+            <div class="col-md-12">
+                @if (DefaultTypeName == "Booleano")
+                {
+                    @Html.DropDownList(F.Id, LstBoolean, new { @class = "form-control" })
+                }
+                else
+                {
+                    @Html.Editor(F.Id, new { htmlAttributes = new { @class = "form-control" } })
+                }
+                @Html.ValidationMessage(F.Id, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        i++;
+        if (i % 3 == 0 || i == Count)
+        {
+            @Html.Raw("</div>");
+        }
+    }
+}
+@*<link href="~/Content/jquery.autocomplete.css" rel="stylesheet" />*@
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+
+<div class="form-horizontal">
+    <h4>Código único</h4>
+    <hr />
+    @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+    @if (Action == "Edit")
+    {
+        @Html.HiddenFor(model => model.Id)
+    }
+
+  
+
+    <div class="row">
+        <div class="form-group  col-md-4">
+            @Html.LabelFor(model => model.EPC, htmlAttributes: new { @class = "control-label col-md-12" })
+            <div class="col-md-12">
+                @Html.EditorFor(model => model.EPC, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(model => model.EPC, "", new { @class = "text-danger" })
+            </div>
+        </div>
+    </div>
+
+    @if (Action == "CreateMultiple")
+    {
+        <div class="row">
+            <div class="form-group  col-md-4">
+                @Html.LabelFor(model => model.NewEPCs, htmlAttributes: new { @class = "control-label col-md-12" })
+                <div class="col-md-12">
+                    @Html.EditorFor(model => model.NewEPCs, new { htmlAttributes = new { @class = "form-control" } })
+                    @Html.ValidationMessageFor(model => model.NewEPCs, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+
+            <div class="form-group  col-md-4">
+                @Html.LabelFor(model => model.FillZero, htmlAttributes: new { @class = "control-label col-md-12" })
+                <div class="col-md-12">
+                    @Html.EditorFor(model => model.FillZero, new { htmlAttributes = new { @class = "form-control" } })
+                    @Html.ValidationMessageFor(model => model.FillZero, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+            <div class="form-group  col-md-4 ">
+                @Html.LabelFor(m => m.DecimalIncrement, new { @class = "control-label col-md-12" })
+                <div class="col-md-12">
+                    @Html.DropDownListFor(model => model.DecimalIncrement, LstBoolean, new { @class = "form-control" })
+                    @Html.ValidationMessageFor(model => model.DecimalIncrement, "", new { @class = "text-danger" })
+                </div>
+            </div>
+        </div>
+
+    }
+    @*else
+        {
+            <div class="row">
+                <div class="form-group  col-md-4">
+                    @Html.LabelFor(model => model.EPC, htmlAttributes: new { @class = "control-label col-md-12" })
+                    <div class="col-md-12">
+                        @Html.EditorFor(model => model.EPC, new { htmlAttributes = new { @class = "form-control" } })
+                        @Html.ValidationMessageFor(model => model.EPC, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+
+                <div class="form-group  col-md-4">
+                    @Html.LabelFor(model => model.Product_Name, htmlAttributes: new { @class = "control-label col-md-12" })
+                    <div class="col-md-12">
+                        @Html.EditorFor(model => model.Product_Name, new { htmlAttributes = new { @class = "form-control" } })
+
+                        @Html.ValidationMessageFor(model => model.Product_Name, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+            </div>
+        }*@
+
+
+    @* CREACIÓN DE CAMPOS DE MANERA DINÁMICA *@
+    <hr />
+    @PaintBox(Fields.Where(p => p.Type == "System.String").ToList(), "Texto")
+    <br />
+    @PaintBox(Fields.Where(p => p.Type == "System.Nullable`1[System.Int32]").ToList(), "Entero")
+    <br />
+    @PaintBox(Fields.Where(p => p.Type == "System.Nullable`1[System.Decimal]").ToList(), "Decimal")
+    <br />
+    @PaintBox(Fields.Where(p => p.Type == "System.Nullable`1[System.DateTime]").ToList(), "Fecha")
+    <br />
+    @PaintBox(Fields.Where(p => p.Type == "System.Nullable`1[System.Boolean]").ToList(), "Booleano")
+    <hr />
+
+    <div class="row">
+        <div class="form-group col-md-4">
+            @Html.LabelFor(model => model.isEnabled, htmlAttributes: new { @class = "control-label col-md-12" })
+            <div class="col-md-12">
+                @Html.DropDownListFor(model => model.isEnabled, LstBoolean, new { @class = "form-control" })
+                @Html.ValidationMessageFor(model => model.isEnabled, "", new { @class = "text-danger" })
+            </div>
+        </div>
+        <div class="form-group col-md-4">
+            @Html.LabelFor(model => model.CurrentLocation, htmlAttributes: new { @class = "control-label col-md-12" })
+            <div class="col-md-12">
+                @Html.EditorFor(model => model.CurrentLocation, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(model => model.CurrentLocation, "", new { @class = "text-danger" })
+            </div>
+        </div>
+    </div>
+
+    <br />
+    <div class="form-group d-flex justify-content-between col-md-3">
+        <div class="col-md-offset-2 col-md-10">
+            <input class="btn btn-primary" type="submit" value="Guardar" />
+        </div>
+
+        @if (Action == "Edit")
+        {
+            if (User.IsInRole("Admin"))
+            {
+                <div class="col-md-offset-2 col-md-10">
+                    <button class="btn btn-danger" type="button" value="Eliminar" onclick="OpenModal()">Eliminar</button>
+                </div>
+            }
+        }
+
+    </div>
+
+</div>
+}
+
+<div>
+    @Html.ActionLink("Volver a la lista", "Index")
+</div>
+
+
+<div class="modal fade" id="FormModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLabel">Alerta</h5>
+                <hr />
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close" onclick="CloseModal()">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-sm-12">
+
+                        <input id="InputID" type="number" name="ID" value="@Model.Id" readonly hidden />
+
+                        <h6 class="text-center">Esta acción eliminará el Tag RFID y todas las mantenciones asociadas a este Tag.</h6>
+
+                    </div>
+                </div>
+            </div>
+
+            <div class="modal-footer d-flex justify-content-between">
+                <button type="button" class="btn btn-secondary" onclick="CloseModal()" data-dismiss="modal">Cerrar</button>
+                <button id="ModalMainButton" type="button" class="btn btn-danger" onclick="Delete()">Eliminar</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<script src="~/Scripts/jquery-ui.js"></script>
+<link href="~/Content/jquery-ui.css" rel="stylesheet" />
+
+
+<script>
+    $(document).ready(function () {
+
+        $("#Product_Name").on('input', function () {
+            $('#Product_Id').val('');
+            //Selectec_ProductId = '';
+        });
+
+
+        jQuery("#Product_Name").autocomplete({
+            source: function (request, response) {
+                $.ajax({
+                    url: "/UniqueCode/Search",
+                    type: "POST",
+                    dataType: "json",
+                    data: { Prefix: request.term },
+                    async: true,
+                    success: function (data) {
+                        response($.map(data, function (v, i) {
+                            //$('#Product_Id').val(item.Id);
+                            return { label: v.Name, value: v.Id };
+                        }))
+                        //response(data);
+                    },
+                    error: function (err) {
+                        //console.log("AJAX error in request: " + JSON.stringify(err, null, 2));
+                    }
+                })
+            },
+            select: function (event, ui) {
+                $('#Product_Name').val(ui.item.label);
+                $('#Product_Id').val(ui.item.value);
+                return false;
+            },
+            focus: function (event, ui) {
+                $('#Product_Name').val(ui.item.label);
+                $('#Product_Id').val(ui.item.value);
+                return false;
+            },
+            //close: function (event, ui)
+            //{
+            //    alert("hola");
+            //    //$("#Product_Name").val(ui.item.value);
+            //    //return { label: ui.item.Name, value: ui.item.Id };
+            //},
+            //autoFocus: true,
+            messages: {
+                noResults: "", function(resultsCount) { }
+            }
+        });
+
+        $("form").keypress(function (e) {
+            if (e.which == 13) {
+                return false;
+            }
+        });
+
+    });
+
+
+
+    function OpenModal() {
+        $('#FormModal').modal('show');
+    }
+
+    function CloseModal() {
+        $('#FormModal').modal('hide');
+    }
+
+    function Delete() {
+        try {
+            var ID = document.querySelector("#InputID");
+
+            jQuery.ajax({
+                url: "@Url.Action("Delete", "UniqueCode")" + "?Id=" + ID.value,
+                type: "GET",
+                dataType: "json",
+                contentType: "application/json; charset=utf-8",
+                success: function (data) {
+
+                    CloseModal();
+
+                    if (data) {
+                        alert("Se ha eliminado el Tag correctamente.");
+                        window.location.href = "@Url.Action("Index", "UniqueCode")";
+                    } else {
+                        console.log(data);
+                        alert("Ups.. Ocurrió un error al eliminar el Tag.");
+                    }
+                },
+                error: function (error) {
+                    console.log(error);
+                    alert("Error: " + error);
+                },
+                beforeSend: function () {
+                }
+            });
+        }
+        catch (error) {
+            console.log(error);
+        }
+    }
+
+
+</script>
