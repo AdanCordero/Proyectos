@@ -1,0 +1,17 @@
+Escritorio Remoto
+
+IP: 10.0.0.75
+User: demarka@santaelena.biz
+Pass: Dmk*.2026
+
+
+VPN
+
+User: dmarka
+Pass: Dmk*.2026
+
+
+SQL Server
+
+User: sa
+Pass: Rfid*SE.26_dk
