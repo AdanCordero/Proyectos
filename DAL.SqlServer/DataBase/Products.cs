@@ -23,7 +23,7 @@ namespace DAL.SqlServer.DataBase
         public string ID { get; set; }
         public string Name { get; set; }
         public string Unit_ID { get; set; }
-        public System.DateTime LastUpdateDate { get; set; }
+        public Nullable<System.DateTime> LastUpdateDate { get; set; }
         public System.DateTime SystemCreationDate { get; set; }
         public bool IsEnable { get; set; }
     

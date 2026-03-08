@@ -31,12 +31,13 @@ namespace DAL.SqlServer.DataBase
         public virtual DbSet<Products> Products { get; set; }
         public virtual DbSet<Roles> Roles { get; set; }
         public virtual DbSet<Settings> Settings { get; set; }
-        public virtual DbSet<UniqueCodes> UniqueCodes { get; set; }
         public virtual DbSet<Users> Users { get; set; }
         public virtual DbSet<Inventories> Inventories { get; set; }
         public virtual DbSet<InventoryDetails> InventoryDetails { get; set; }
         public virtual DbSet<Locations> Locations { get; set; }
         public virtual DbSet<TransferDetails> TransferDetails { get; set; }
         public virtual DbSet<Transfers> Transfers { get; set; }
+        public virtual DbSet<Providers> Providers { get; set; }
+        public virtual DbSet<UniqueCodes> UniqueCodes { get; set; }
     }
 }

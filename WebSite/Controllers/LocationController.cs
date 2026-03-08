@@ -32,7 +32,7 @@ namespace WebSite.Controllers
                 {
                     locations = db.Locations.Select(s => new VM_Location
                     {
-                        ID = s.ID,
+                        ID = int.Parse(s.ID),
                         LocationName = s.LocationName
                     }).OrderBy(o => o.ID).ToList();
                 }
@@ -56,10 +56,10 @@ namespace WebSite.Controllers
                 using (EntityDataContext db = new EntityDataContext())
                 {
                     location = db.Locations
-                        .Where(w => w.ID == ID)
+                        .Where(w => w.ID == ID.ToString())
                         .Select(s => new VM_Location
                         {
-                            ID = s.ID,
+                            ID = int.Parse(s.ID),
                             LocationName = s.LocationName
                         }).FirstOrDefault();
                 }
@@ -108,7 +108,7 @@ namespace WebSite.Controllers
                 using (EntityDataContext db = new EntityDataContext())
                 {
                     location = db.Locations
-                        .Where(w => w.ID == locationID)
+                        .Where(w => w.ID == locationID.ToString())
                         .FirstOrDefault();
 
                     location.LocationName = locationName;

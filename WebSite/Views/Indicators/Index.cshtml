@@ -1,0 +1,359 @@
+﻿@{
+    ViewBag.Title = "Indicadores";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    .indicators-header {
+        padding: 24px 0 8px 0;
+    }
+
+    .indicators-header h2 {
+        font-size: 1.6rem;
+        font-weight: 600;
+        color: #2d3748;
+        margin-bottom: 4px;
+    }
+
+    .indicators-header p {
+        color: #718096;
+        font-size: 0.95rem;
+    }
+
+    .card-indicator {
+        background: #fff;
+        border-radius: 14px;
+        box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+        padding: 28px 28px 20px 28px;
+        margin-bottom: 28px;
+    }
+
+    .card-indicator .card-title {
+        font-size: 1.05rem;
+        font-weight: 600;
+        color: #2d3748;
+        margin-bottom: 4px;
+    }
+
+    .card-indicator .card-subtitle {
+        font-size: 0.85rem;
+        color: #a0aec0;
+        margin-bottom: 20px;
+    }
+
+    .chart-container {
+        position: relative;
+        height: 340px;
+        width: 100%;
+    }
+
+    .date-filter-row {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 20px;
+        flex-wrap: wrap;
+    }
+
+    .date-filter-row label {
+        font-size: 0.9rem;
+        color: #4a5568;
+        font-weight: 500;
+        margin: 0;
+    }
+
+    .date-filter-row input[type="date"] {
+        border: 1px solid #e2e8f0;
+        border-radius: 8px;
+        padding: 7px 12px;
+        font-size: 0.9rem;
+        color: #2d3748;
+        outline: none;
+        transition: border 0.2s;
+    }
+
+    .date-filter-row input[type="date"]:focus {
+        border-color: #667eea;
+    }
+
+    .btn-filter {
+        background: #2d3748;
+        color: #fff;
+        border: none;
+        border-radius: 8px;
+        padding: 7px 20px;
+        font-size: 0.9rem;
+        cursor: pointer;
+        transition: background 0.2s;
+    }
+
+    .btn-filter:hover {
+        background: #4a5568;
+    }
+
+    .total-badge {
+        background: #ebf4ff;
+        color: #3182ce;
+        border-radius: 20px;
+        padding: 4px 14px;
+        font-size: 0.85rem;
+        font-weight: 600;
+        margin-left: auto;
+    }
+
+    .loading-overlay {
+        display: none;
+        position: absolute;
+        top: 0; left: 0; right: 0; bottom: 0;
+        background: rgba(255,255,255,0.8);
+        border-radius: 10px;
+        align-items: center;
+        justify-content: center;
+        z-index: 10;
+        font-size: 0.9rem;
+        color: #718096;
+    }
+
+    .loading-overlay.active {
+        display: flex;
+    }
+
+    .no-data-msg {
+        display: none;
+        text-align: center;
+        color: #a0aec0;
+        padding: 60px 0;
+        font-size: 0.95rem;
+    }
+</style>
+
+<div class="container-fluid">
+    <div class="indicators-header">
+        <h2>Indicadores</h2>
+        <p>Visualizaci&oacute;n de datos almacenados en el sistema RFID</p>
+    </div>
+
+    <div class="row">
+
+        @* Gráfico 1: Productos por Ubicaci&oacute;n *@
+        <div class="col-lg-5 col-md-12">
+            <div class="card-indicator">
+                <div class="card-title">Productos por Ubicaci&oacute;n</div>
+                <div class="card-subtitle">Distribuci&oacute;n actual de productos seg&uacute;n su ubicaci&oacute;n registrada</div>
+                <div style="position:relative;">
+                    <div class="loading-overlay" id="loadingPie">Cargando datos...</div>
+                    <div class="chart-container">
+                        <canvas id="pieChart"></canvas>
+                    </div>
+                    <div class="no-data-msg" id="noDataPie">No hay datos de ubicaci&oacute;n disponibles.</div>
+                </div>
+            </div>
+        </div>
+
+        @* Gráfico 2: Productos recibidos por fecha *@
+        <div class="col-lg-7 col-md-12">
+            <div class="card-indicator">
+                <div class="card-title">Productos Recibidos por Fecha</div>
+                <div class="card-subtitle">Cantidad de productos registrados a partir de una fecha seleccionada</div>
+
+                <div class="date-filter-row">
+                    <label for="fromDate">Desde:</label>
+                    <input type="date" id="fromDate" />
+                    <button class="btn-filter" onclick="loadBarChart()">Consultar</button>
+                    <span class="total-badge" id="totalBadge" style="display:none;">Total: 0</span>
+                </div>
+
+                <div style="position:relative;">
+                    <div class="loading-overlay" id="loadingBar">Cargando datos...</div>
+                    <div class="chart-container">
+                        <canvas id="barChart"></canvas>
+                    </div>
+                    <div class="no-data-msg" id="noDataBar">Selecciona una fecha y presiona Consultar.</div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+@section Scripts {
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<script>
+    // ─── Paleta de colores ───────────────────────────────────────────────────
+    const COLORS = [
+        '#4e79a7','#f28e2b','#e15759','#76b7b2','#59a14f',
+        '#edc948','#b07aa1','#ff9da7','#9c755f','#bab0ac',
+        '#667eea','#f6ad55','#68d391','#fc8181','#63b3ed'
+    ];
+
+    let pieChartInstance = null;
+    let barChartInstance = null;
+
+    // ─── GRÁFICO 1: Torta - Productos por Ubicaci&oacute;n ──────────────────────────
+    function loadPieChart() {
+        document.getElementById('loadingPie').classList.add('active');
+        document.getElementById('noDataPie').style.display = 'none';
+
+        $.ajax({
+            url: '@Url.Action("GetProductsByLocation", "Indicators")',
+            type: 'GET',
+            success: function (response) {
+                document.getElementById('loadingPie').classList.remove('active');
+
+                if (!response.success || !response.data || response.data.length === 0) {
+                    document.getElementById('noDataPie').style.display = 'block';
+                    return;
+                }
+
+                const labels = response.data.map(d => d.Location || 'Sin ubicación');
+                const values = response.data.map(d => d.Count);
+                const colors = labels.map((_, i) => COLORS[i % COLORS.length]);
+
+                if (pieChartInstance) pieChartInstance.destroy();
+
+                const ctx = document.getElementById('pieChart').getContext('2d');
+                pieChartInstance = new Chart(ctx, {
+                    type: 'doughnut',
+                    data: {
+                        labels: labels,
+                        datasets: [{
+                            data: values,
+                            backgroundColor: colors,
+                            borderWidth: 2,
+                            borderColor: '#fff',
+                            hoverOffset: 8
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: {
+                                position: 'bottom',
+                                labels: {
+                                    padding: 14,
+                                    font: { size: 12 },
+                                    usePointStyle: true
+                                }
+                            },
+                            tooltip: {
+                                callbacks: {
+                                    label: function(ctx) {
+                                        const total = ctx.dataset.data.reduce((a, b) => a + b, 0);
+                                        const pct = ((ctx.parsed / total) * 100).toFixed(1);
+                                        return ` ${ctx.label}: ${ctx.parsed} productos (${pct}%)`;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                });
+            },
+            error: function () {
+                document.getElementById('loadingPie').classList.remove('active');
+                document.getElementById('noDataPie').style.display = 'block';
+                document.getElementById('noDataPie').textContent = 'Error al cargar los datos.';
+            }
+        });
+    }
+
+    // ─── GRÁFICO 2: Barras - Productos recibidos por fecha ───────────────────
+    function loadBarChart() {
+        const fromDate = document.getElementById('fromDate').value;
+
+        if (!fromDate) {
+            alert('Por favor selecciona una fecha de inicio.');
+            return;
+        }
+
+        document.getElementById('loadingBar').classList.add('active');
+        document.getElementById('noDataBar').style.display = 'none';
+        document.getElementById('totalBadge').style.display = 'none';
+
+        $.ajax({
+            url: '@Url.Action("GetProductsAfterDate", "Indicators")',
+            type: 'GET',
+            data: { fromDate: fromDate },
+            success: function (response) {
+                document.getElementById('loadingBar').classList.remove('active');
+
+                if (!response.success || !response.data || response.data.length === 0) {
+                    document.getElementById('noDataBar').style.display = 'block';
+                    document.getElementById('noDataBar').textContent = 'No hay productos registrados desde esa fecha.';
+                    return;
+                }
+
+                const labels = response.data.map(d => d.Date);
+                const values = response.data.map(d => d.Count);
+
+                document.getElementById('totalBadge').style.display = 'inline-block';
+                document.getElementById('totalBadge').textContent = 'Total: ' + response.total + ' productos';
+
+                if (barChartInstance) barChartInstance.destroy();
+
+                const ctx = document.getElementById('barChart').getContext('2d');
+                barChartInstance = new Chart(ctx, {
+                    type: 'bar',
+                    data: {
+                        labels: labels,
+                        datasets: [{
+                            label: 'Productos recibidos',
+                            data: values,
+                            backgroundColor: '#4e79a7',
+                            borderRadius: 6,
+                            borderSkipped: false,
+                            hoverBackgroundColor: '#667eea'
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: { display: false },
+                            tooltip: {
+                                callbacks: {
+                                    label: function(ctx) {
+                                        return ` ${ctx.parsed.y} productos`;
+                                    }
+                                }
+                            }
+                        },
+                        scales: {
+                            x: {
+                                grid: { display: false },
+                                ticks: { font: { size: 11 } }
+                            },
+                            y: {
+                                beginAtZero: true,
+                                grid: { color: '#f0f0f0' },
+                                ticks: {
+                                    stepSize: 1,
+                                    font: { size: 11 }
+                                }
+                            }
+                        }
+                    }
+                });
+            },
+            error: function () {
+                document.getElementById('loadingBar').classList.remove('active');
+                document.getElementById('noDataBar').style.display = 'block';
+                document.getElementById('noDataBar').textContent = 'Error al cargar los datos.';
+            }
+        });
+    }
+
+    // ─── Inicialización ──────────────────────────────────────────────────────
+    $(document).ready(function () {
+        // Establecer fecha por defecto: hace 30 días
+        var d = new Date();
+        d.setDate(d.getDate() - 30);
+        document.getElementById('fromDate').value = d.toISOString().split('T')[0];
+
+        loadPieChart();
+
+        // Cargar gráfico de barras con fecha por defecto
+        loadBarChart();
+    });
+</script>
+}

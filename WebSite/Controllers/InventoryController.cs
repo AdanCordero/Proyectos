@@ -76,7 +76,7 @@ namespace WebSite.Controllers
                         {
                             ID = s.ID,
                             InventoryName = s.InventoryName,
-                            LocationID = s.Location_Id
+                            LocationID = int.Parse(s.Location_Id)
                         }).FirstOrDefault());
 
                     inventory.locationList = await Task.Run(() => db.Locations.ToList());
@@ -107,7 +107,7 @@ namespace WebSite.Controllers
                     Inventories inventory = await Task.Run(() => db.Inventories.Where(w => w.ID == model.ID).FirstOrDefault());
 
                     inventory.InventoryName = model.InventoryName;
-                    inventory.Location_Id = model.LocationID;
+                    inventory.Location_Id = model.LocationID.ToString();
 
                     await db.SaveChangesAsync();
                 }

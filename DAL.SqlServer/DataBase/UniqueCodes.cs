@@ -24,6 +24,7 @@ namespace DAL.SqlServer.DataBase
     
         public int ID { get; set; }
         public string Product_ID { get; set; }
+        public int Provider_ID { get; set; }
         public string EPC { get; set; }
         public string CurrentLocation { get; set; }
         public string FieldString01 { get; set; }
@@ -73,9 +74,10 @@ namespace DAL.SqlServer.DataBase
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<DispatchDetails> DispatchDetails { get; set; }
-        public virtual Products Products { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<InventoryDetails> InventoryDetails { get; set; }
+        public virtual Products Products { get; set; }
+        public virtual Providers Providers { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<TransferDetails> TransferDetails { get; set; }
     }

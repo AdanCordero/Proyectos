@@ -6,6 +6,7 @@ using System.Web.Http;
 using System.Web.Mvc;
 using System.Web.Optimization;
 using System.Web.Routing;
+using Shared;
 
 namespace WebAPI
 {
@@ -18,6 +19,17 @@ namespace WebAPI
             FilterConfig.RegisterGlobalFilters(GlobalFilters.Filters);
             RouteConfig.RegisterRoutes(RouteTable.Routes);
             BundleConfig.RegisterBundles(BundleTable.Bundles);
+
+
+            try
+            {
+                SyncMaestros.JobScheduler.Start();
+            }
+            catch (Exception Ex)
+            {
+                Logger.LogException(System.Reflection.MethodBase.GetCurrentMethod().Name, Ex);
+                Logger.Log(System.Reflection.MethodBase.GetCurrentMethod().Name, Ex.Message);
+            }
         }
     }
 }

@@ -24,6 +24,8 @@ IF OBJECT_ID('Settings', 'U') IS NOT NULL DROP TABLE Settings;
 IF OBJECT_ID('Locations', 'U') IS NOT NULL DROP TABLE Locations;
 
 IF OBJECT_ID('Products', 'U') IS NOT NULL DROP TABLE Products;
+
+IF OBJECT_ID('Providers', 'U') IS NOT NULL DROP TABLE Providers;
 GO
 
 
@@ -36,7 +38,7 @@ CREATE TABLE Products (
     ID                      VARCHAR(256) NOT NULL PRIMARY KEY,
     [Name]                  VARCHAR(MAX) NOT NULL,
     Unit_ID 			    VARCHAR(256) NULL,
-    LastUpdateDate          DATETIME NOT NULL,
+    LastUpdateDate          DATETIME NULL,
     SystemCreationDate      DATETIME NOT NULL,
     IsEnable                BIT NOT NULL
 );
@@ -67,7 +69,8 @@ GO
 
 CREATE TABLE UniqueCodes (
     ID                   INT IDENTITY(1,1) NOT NULL PRIMARY KEY,
-    Product_ID           VARCHAR(256),
+    Product_ID           VARCHAR(256) NOT NULL,
+    Provider_ID          INT NOT NULL,
     EPC                  VARCHAR(MAX) NOT NULL,
     CurrentLocation      VARCHAR(MAX),
     FieldString01        VARCHAR(MAX),
@@ -120,7 +123,21 @@ GO
 
 CREATE TABLE Locations (
     ID                  VARCHAR(256) NOT NULL PRIMARY KEY,
-    LocationName        VARCHAR(256) NULL
+    LocationName        VARCHAR(256) NULL,
+    LastUpdateDate      DATETIME NULL,
+    SystemCreationDate  DATETIME NOT NULL
+);
+GO
+
+
+CREATE TABLE Providers (
+    ID                  INT PRIMARY KEY IDENTITY (1,1) NOT NULL,
+    Code                VARCHAR(256) NOT NULL,
+    RUT                 VARCHAR(256) NOT NULL,
+    Name                VARCHAR(256) NULL,
+    Company             VARCHAR(256) NULL,
+    LastUpdateDate      DATETIME NULL,
+    SystemCreationDate  DATETIME NOT NULL
 );
 GO
 
@@ -237,6 +254,10 @@ ALTER TABLE InventoryDetails
 ALTER TABLE UniqueCodes
     ADD CONSTRAINT FK_UniqueCodes_Products
     FOREIGN KEY (Product_ID) REFERENCES Products(ID);
+
+ALTER TABLE UniqueCodes
+    ADD CONSTRAINT FK_UniqueCodes_Providers
+    FOREIGN KEY (Provider_ID) REFERENCES Providers(ID);
 
 ALTER TABLE DispatchDetails
     ADD CONSTRAINT FK_DispatchDetails_Dispatches

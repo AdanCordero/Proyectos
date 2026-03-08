@@ -45,6 +45,8 @@
           </Key>
           <Property Name="ID" Type="varchar" MaxLength="256" Nullable="false" />
           <Property Name="LocationName" Type="varchar" MaxLength="256" />
+          <Property Name="LastUpdateDate" Type="datetime" />
+          <Property Name="SystemCreationDate" Type="datetime" Nullable="false" />
         </EntityType>
         <EntityType Name="Logs">
           <Key>
@@ -75,9 +77,21 @@
           <Property Name="ID" Type="varchar" MaxLength="256" Nullable="false" />
           <Property Name="Name" Type="varchar(max)" Nullable="false" />
           <Property Name="Unit_ID" Type="varchar" MaxLength="256" />
-          <Property Name="LastUpdateDate" Type="datetime" Nullable="false" />
+          <Property Name="LastUpdateDate" Type="datetime" />
           <Property Name="SystemCreationDate" Type="datetime" Nullable="false" />
           <Property Name="IsEnable" Type="bit" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Providers">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Code" Type="varchar" MaxLength="256" Nullable="false" />
+          <Property Name="RUT" Type="varchar" MaxLength="256" Nullable="false" />
+          <Property Name="Name" Type="varchar" MaxLength="256" />
+          <Property Name="Company" Type="varchar" MaxLength="256" />
+          <Property Name="LastUpdateDate" Type="datetime" />
+          <Property Name="SystemCreationDate" Type="datetime" Nullable="false" />
         </EntityType>
         <EntityType Name="Roles">
           <Key>
@@ -122,7 +136,8 @@
             <PropertyRef Name="ID" />
           </Key>
           <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
-          <Property Name="Product_ID" Type="varchar" MaxLength="256" />
+          <Property Name="Product_ID" Type="varchar" MaxLength="256" Nullable="false" />
+          <Property Name="Provider_ID" Type="int" Nullable="false" />
           <Property Name="EPC" Type="varchar(max)" Nullable="false" />
           <Property Name="CurrentLocation" Type="varchar(max)" />
           <Property Name="FieldString01" Type="varchar(max)" />
@@ -235,7 +250,7 @@
           </ReferentialConstraint>
         </Association>
         <Association Name="FK_UniqueCodes_Products">
-          <End Role="Products" Type="Self.Products" Multiplicity="0..1" />
+          <End Role="Products" Type="Self.Products" Multiplicity="1" />
           <End Role="UniqueCodes" Type="Self.UniqueCodes" Multiplicity="*" />
           <ReferentialConstraint>
             <Principal Role="Products">
@@ -243,6 +258,18 @@
             </Principal>
             <Dependent Role="UniqueCodes">
               <PropertyRef Name="Product_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_UniqueCodes_Providers">
+          <End Role="Providers" Type="Self.Providers" Multiplicity="1" />
+          <End Role="UniqueCodes" Type="Self.UniqueCodes" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Providers">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="UniqueCodes">
+              <PropertyRef Name="Provider_ID" />
             </Dependent>
           </ReferentialConstraint>
         </Association>
@@ -302,6 +329,7 @@
           <EntitySet Name="Locations" EntityType="Self.Locations" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Logs" EntityType="Self.Logs" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Products" EntityType="Self.Products" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Providers" EntityType="Self.Providers" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Roles" EntityType="Self.Roles" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Settings" EntityType="Self.Settings" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="TransferDetails" EntityType="Self.TransferDetails" Schema="dbo" store:Type="Tables" />
@@ -326,6 +354,10 @@
           </AssociationSet>
           <AssociationSet Name="FK_UniqueCodes_Products" Association="Self.FK_UniqueCodes_Products">
             <End Role="Products" EntitySet="Products" />
+            <End Role="UniqueCodes" EntitySet="UniqueCodes" />
+          </AssociationSet>
+          <AssociationSet Name="FK_UniqueCodes_Providers" Association="Self.FK_UniqueCodes_Providers">
+            <End Role="Providers" EntitySet="Providers" />
             <End Role="UniqueCodes" EntitySet="UniqueCodes" />
           </AssociationSet>
           <AssociationSet Name="Inventories_fk" Association="Self.Inventories_fk">
@@ -356,19 +388,10 @@
           <EntitySet Name="Products" EntityType="RFID_Core_Model.Products" />
           <EntitySet Name="Roles" EntityType="RFID_Core_Model.Roles" />
           <EntitySet Name="Settings" EntityType="RFID_Core_Model.Settings" />
-          <EntitySet Name="UniqueCodes" EntityType="RFID_Core_Model.UniqueCodes" />
           <EntitySet Name="Users" EntityType="RFID_Core_Model.Users" />
           <AssociationSet Name="FK_DispatchDetails_Dispatches" Association="RFID_Core_Model.FK_DispatchDetails_Dispatches">
             <End Role="Dispatches" EntitySet="Dispatches" />
             <End Role="DispatchDetails" EntitySet="DispatchDetails" />
-          </AssociationSet>
-          <AssociationSet Name="FK_DispatchDetails_UniqueCodes" Association="RFID_Core_Model.FK_DispatchDetails_UniqueCodes">
-            <End Role="UniqueCodes" EntitySet="UniqueCodes" />
-            <End Role="DispatchDetails" EntitySet="DispatchDetails" />
-          </AssociationSet>
-          <AssociationSet Name="FK_UniqueCodes_Products" Association="RFID_Core_Model.FK_UniqueCodes_Products">
-            <End Role="Products" EntitySet="Products" />
-            <End Role="UniqueCodes" EntitySet="UniqueCodes" />
           </AssociationSet>
           <AssociationSet Name="Roles_fk" Association="RFID_Core_Model.Roles_fk">
             <End Role="Roles" EntitySet="Roles" />
@@ -387,19 +410,33 @@
             <End Role="Locations" EntitySet="Locations" />
             <End Role="Inventories" EntitySet="Inventories" />
           </AssociationSet>
+          <AssociationSet Name="FK_TransferDetails_Transfers" Association="RFID_Core_Model.FK_TransferDetails_Transfers">
+            <End Role="Transfers" EntitySet="Transfers" />
+            <End Role="TransferDetails" EntitySet="TransferDetails" />
+          </AssociationSet>
+          <EntitySet Name="Providers" EntityType="RFID_Core_Model.Providers" />
+          <EntitySet Name="UniqueCodes" EntityType="RFID_Core_Model.UniqueCodes" />
+          <AssociationSet Name="FK_DispatchDetails_UniqueCodes" Association="RFID_Core_Model.FK_DispatchDetails_UniqueCodes">
+            <End Role="UniqueCodes" EntitySet="UniqueCodes" />
+            <End Role="DispatchDetails" EntitySet="DispatchDetails" />
+          </AssociationSet>
           <AssociationSet Name="UniqueCodes_fk" Association="RFID_Core_Model.UniqueCodes_fk">
             <End Role="UniqueCodes" EntitySet="UniqueCodes" />
             <End Role="InventoryDetails" EntitySet="InventoryDetails" />
           </AssociationSet>
-          <AssociationSet Name="FK_TransferDetails_Transfers" Association="RFID_Core_Model.FK_TransferDetails_Transfers">
-            <End Role="Transfers" EntitySet="Transfers" />
-            <End Role="TransferDetails" EntitySet="TransferDetails" />
+          <AssociationSet Name="FK_UniqueCodes_Products" Association="RFID_Core_Model.FK_UniqueCodes_Products">
+            <End Role="Products" EntitySet="Products" />
+            <End Role="UniqueCodes" EntitySet="UniqueCodes" />
+          </AssociationSet>
+          <AssociationSet Name="FK_UniqueCodes_Providers" Association="RFID_Core_Model.FK_UniqueCodes_Providers">
+            <End Role="Providers" EntitySet="Providers" />
+            <End Role="UniqueCodes" EntitySet="UniqueCodes" />
           </AssociationSet>
           <AssociationSet Name="FK_TransferDetails_UniqueCodes" Association="RFID_Core_Model.FK_TransferDetails_UniqueCodes">
             <End Role="UniqueCodes" EntitySet="UniqueCodes" />
             <End Role="TransferDetails" EntitySet="TransferDetails" />
           </AssociationSet>
-        </EntityContainer>
+          </EntityContainer>
         <EntityType Name="DispatchDetails">
           <Key>
             <PropertyRef Name="ID" />
@@ -449,7 +486,7 @@
           <Property Name="ID" Type="String" Nullable="false" MaxLength="256" FixedLength="false" Unicode="false" />
           <Property Name="Name" Type="String" Nullable="false" MaxLength="Max" FixedLength="false" Unicode="false" />
           <Property Name="Unit_ID" Type="String" MaxLength="256" FixedLength="false" Unicode="false" />
-          <Property Name="LastUpdateDate" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="LastUpdateDate" Type="DateTime" Precision="3" />
           <Property Name="SystemCreationDate" Type="DateTime" Nullable="false" Precision="3" />
           <Property Name="IsEnable" Type="Boolean" Nullable="false" />
           <NavigationProperty Name="UniqueCodes" Relationship="RFID_Core_Model.FK_UniqueCodes_Products" FromRole="Products" ToRole="UniqueCodes" />
@@ -475,12 +512,155 @@
           <Property Name="Metadata" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
           <Property Name="IsEnable" Type="Boolean" Nullable="false" />
         </EntityType>
+        <EntityType Name="Users">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Role_ID" Type="Int32" Nullable="false" />
+          <Property Name="UserName" Type="String" Nullable="false" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="FirstName" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="LastName" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="BusinessName" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="Email" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="PasswordHash" Type="String" Nullable="false" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="Salt" Type="String" Nullable="false" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="SystemCreationDate" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="IsEnable" Type="Boolean" Nullable="false" />
+          <NavigationProperty Name="Roles" Relationship="RFID_Core_Model.Roles_fk" FromRole="Users" ToRole="Roles" />
+        </EntityType>
+        <Association Name="FK_DispatchDetails_Dispatches">
+          <End Type="RFID_Core_Model.Dispatches" Role="Dispatches" Multiplicity="1" />
+          <End Type="RFID_Core_Model.DispatchDetails" Role="DispatchDetails" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Dispatches">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="DispatchDetails">
+              <PropertyRef Name="Dispatch_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="Roles_fk">
+          <End Type="RFID_Core_Model.Roles" Role="Roles" Multiplicity="1" />
+          <End Type="RFID_Core_Model.Users" Role="Users" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Roles">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Users">
+              <PropertyRef Name="Role_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="Inventories">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Location_Id" Type="String" Nullable="false" MaxLength="256" FixedLength="false" Unicode="false" />
+          <Property Name="InventoryName" Type="String" MaxLength="256" FixedLength="false" Unicode="false" />
+          <Property Name="SystemCreationDate" Type="DateTime" Nullable="false" Precision="3" />
+          <NavigationProperty Name="InventoryDetails" Relationship="RFID_Core_Model.Inventories_fk" FromRole="Inventories" ToRole="InventoryDetails" />
+          <NavigationProperty Name="Locations" Relationship="RFID_Core_Model.Locations_fk" FromRole="Inventories" ToRole="Locations" />
+        </EntityType>
+        <EntityType Name="InventoryDetails">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Inventory_Id" Type="Int32" Nullable="false" />
+          <Property Name="UniqueCode_Id" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="Inventories" Relationship="RFID_Core_Model.Inventories_fk" FromRole="InventoryDetails" ToRole="Inventories" />
+          <NavigationProperty Name="UniqueCodes" Relationship="RFID_Core_Model.UniqueCodes_fk" FromRole="InventoryDetails" ToRole="UniqueCodes" />
+        </EntityType>
+        <EntityType Name="Locations">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="String" Nullable="false" MaxLength="256" FixedLength="false" Unicode="false" />
+          <Property Name="LocationName" Type="String" MaxLength="256" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="Inventories" Relationship="RFID_Core_Model.Locations_fk" FromRole="Locations" ToRole="Inventories" />
+          <Property Name="LastUpdateDate" Type="DateTime" Precision="3" />
+          <Property Name="SystemCreationDate" Type="DateTime" Nullable="false" Precision="3" />
+        </EntityType>
+        <EntityType Name="TransferDetails">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Transfer_ID" Type="Int32" Nullable="false" />
+          <Property Name="UniqueCode_ID" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="Transfers" Relationship="RFID_Core_Model.FK_TransferDetails_Transfers" FromRole="TransferDetails" ToRole="Transfers" />
+          <NavigationProperty Name="UniqueCodes" Relationship="RFID_Core_Model.FK_TransferDetails_UniqueCodes" FromRole="TransferDetails" ToRole="UniqueCodes" />
+        </EntityType>
+        <EntityType Name="Transfers">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="TransferName" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="PreviousLocation" Type="String" MaxLength="256" FixedLength="false" Unicode="false" />
+          <Property Name="NewLocation" Type="String" MaxLength="256" FixedLength="false" Unicode="false" />
+          <Property Name="SystemCreationDate" Type="DateTime" Nullable="false" Precision="3" />
+          <NavigationProperty Name="TransferDetails" Relationship="RFID_Core_Model.FK_TransferDetails_Transfers" FromRole="Transfers" ToRole="TransferDetails" />
+        </EntityType>
+        <Association Name="Inventories_fk">
+          <End Type="RFID_Core_Model.Inventories" Role="Inventories" Multiplicity="1" />
+          <End Type="RFID_Core_Model.InventoryDetails" Role="InventoryDetails" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Inventories">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="InventoryDetails">
+              <PropertyRef Name="Inventory_Id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="Locations_fk">
+          <End Type="RFID_Core_Model.Locations" Role="Locations" Multiplicity="1" />
+          <End Type="RFID_Core_Model.Inventories" Role="Inventories" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Locations">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Inventories">
+              <PropertyRef Name="Location_Id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TransferDetails_Transfers">
+          <End Type="RFID_Core_Model.Transfers" Role="Transfers" Multiplicity="1" />
+          <End Type="RFID_Core_Model.TransferDetails" Role="TransferDetails" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Transfers">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="TransferDetails">
+              <PropertyRef Name="Transfer_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="Providers">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Code" Type="String" Nullable="false" MaxLength="256" FixedLength="false" Unicode="false" />
+          <Property Name="RUT" Type="String" Nullable="false" MaxLength="256" FixedLength="false" Unicode="false" />
+          <Property Name="Name" Type="String" MaxLength="256" FixedLength="false" Unicode="false" />
+          <Property Name="Company" Type="String" MaxLength="256" FixedLength="false" Unicode="false" />
+          <Property Name="LastUpdateDate" Type="DateTime" Precision="3" />
+          <Property Name="SystemCreationDate" Type="DateTime" Nullable="false" Precision="3" />
+          <NavigationProperty Name="UniqueCodes" Relationship="RFID_Core_Model.FK_UniqueCodes_Providers" FromRole="Providers" ToRole="UniqueCodes" />
+        </EntityType>
         <EntityType Name="UniqueCodes">
           <Key>
             <PropertyRef Name="ID" />
           </Key>
           <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
-          <Property Name="Product_ID" Type="String" MaxLength="256" FixedLength="false" Unicode="false" />
+          <Property Name="Product_ID" Type="String" Nullable="false" MaxLength="256" FixedLength="false" Unicode="false" />
+          <Property Name="Provider_ID" Type="Int32" Nullable="false" />
           <Property Name="EPC" Type="String" Nullable="false" MaxLength="Max" FixedLength="false" Unicode="false" />
           <Property Name="CurrentLocation" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
           <Property Name="FieldString01" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
@@ -528,39 +708,11 @@
           <Property Name="Metadata" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
           <Property Name="IsEnable" Type="Boolean" Nullable="false" />
           <NavigationProperty Name="DispatchDetails" Relationship="RFID_Core_Model.FK_DispatchDetails_UniqueCodes" FromRole="UniqueCodes" ToRole="DispatchDetails" />
-          <NavigationProperty Name="Products" Relationship="RFID_Core_Model.FK_UniqueCodes_Products" FromRole="UniqueCodes" ToRole="Products" />
           <NavigationProperty Name="InventoryDetails" Relationship="RFID_Core_Model.UniqueCodes_fk" FromRole="UniqueCodes" ToRole="InventoryDetails" />
+          <NavigationProperty Name="Products" Relationship="RFID_Core_Model.FK_UniqueCodes_Products" FromRole="UniqueCodes" ToRole="Products" />
+          <NavigationProperty Name="Providers" Relationship="RFID_Core_Model.FK_UniqueCodes_Providers" FromRole="UniqueCodes" ToRole="Providers" />
           <NavigationProperty Name="TransferDetails" Relationship="RFID_Core_Model.FK_TransferDetails_UniqueCodes" FromRole="UniqueCodes" ToRole="TransferDetails" />
         </EntityType>
-        <EntityType Name="Users">
-          <Key>
-            <PropertyRef Name="ID" />
-          </Key>
-          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
-          <Property Name="Role_ID" Type="Int32" Nullable="false" />
-          <Property Name="UserName" Type="String" Nullable="false" MaxLength="Max" FixedLength="false" Unicode="false" />
-          <Property Name="FirstName" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
-          <Property Name="LastName" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
-          <Property Name="BusinessName" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
-          <Property Name="Email" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
-          <Property Name="PasswordHash" Type="String" Nullable="false" MaxLength="Max" FixedLength="false" Unicode="false" />
-          <Property Name="Salt" Type="String" Nullable="false" MaxLength="Max" FixedLength="false" Unicode="false" />
-          <Property Name="SystemCreationDate" Type="DateTime" Nullable="false" Precision="3" />
-          <Property Name="IsEnable" Type="Boolean" Nullable="false" />
-          <NavigationProperty Name="Roles" Relationship="RFID_Core_Model.Roles_fk" FromRole="Users" ToRole="Roles" />
-        </EntityType>
-        <Association Name="FK_DispatchDetails_Dispatches">
-          <End Type="RFID_Core_Model.Dispatches" Role="Dispatches" Multiplicity="1" />
-          <End Type="RFID_Core_Model.DispatchDetails" Role="DispatchDetails" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="Dispatches">
-              <PropertyRef Name="ID" />
-            </Principal>
-            <Dependent Role="DispatchDetails">
-              <PropertyRef Name="Dispatch_ID" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
         <Association Name="FK_DispatchDetails_UniqueCodes">
           <End Type="RFID_Core_Model.UniqueCodes" Role="UniqueCodes" Multiplicity="1" />
           <End Type="RFID_Core_Model.DispatchDetails" Role="DispatchDetails" Multiplicity="*" />
@@ -570,104 +722,6 @@
             </Principal>
             <Dependent Role="DispatchDetails">
               <PropertyRef Name="UniqueCode_ID" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK_UniqueCodes_Products">
-          <End Type="RFID_Core_Model.Products" Role="Products" Multiplicity="0..1" />
-          <End Type="RFID_Core_Model.UniqueCodes" Role="UniqueCodes" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="Products">
-              <PropertyRef Name="ID" />
-            </Principal>
-            <Dependent Role="UniqueCodes">
-              <PropertyRef Name="Product_ID" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="Roles_fk">
-          <End Type="RFID_Core_Model.Roles" Role="Roles" Multiplicity="1" />
-          <End Type="RFID_Core_Model.Users" Role="Users" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="Roles">
-              <PropertyRef Name="ID" />
-            </Principal>
-            <Dependent Role="Users">
-              <PropertyRef Name="Role_ID" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <EntityType Name="Inventories">
-          <Key>
-            <PropertyRef Name="ID" />
-          </Key>
-          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
-          <Property Name="Location_Id" Type="String" Nullable="false" MaxLength="256" FixedLength="false" Unicode="false" />
-          <Property Name="InventoryName" Type="String" MaxLength="256" FixedLength="false" Unicode="false" />
-          <Property Name="SystemCreationDate" Type="DateTime" Nullable="false" Precision="3" />
-          <NavigationProperty Name="InventoryDetails" Relationship="RFID_Core_Model.Inventories_fk" FromRole="Inventories" ToRole="InventoryDetails" />
-          <NavigationProperty Name="Locations" Relationship="RFID_Core_Model.Locations_fk" FromRole="Inventories" ToRole="Locations" />
-        </EntityType>
-        <EntityType Name="InventoryDetails">
-          <Key>
-            <PropertyRef Name="ID" />
-          </Key>
-          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
-          <Property Name="Inventory_Id" Type="Int32" Nullable="false" />
-          <Property Name="UniqueCode_Id" Type="Int32" Nullable="false" />
-          <NavigationProperty Name="Inventories" Relationship="RFID_Core_Model.Inventories_fk" FromRole="InventoryDetails" ToRole="Inventories" />
-          <NavigationProperty Name="UniqueCodes" Relationship="RFID_Core_Model.UniqueCodes_fk" FromRole="InventoryDetails" ToRole="UniqueCodes" />
-        </EntityType>
-        <EntityType Name="Locations">
-          <Key>
-            <PropertyRef Name="ID" />
-          </Key>
-          <Property Name="ID" Type="String" Nullable="false" MaxLength="256" FixedLength="false" Unicode="false" />
-          <Property Name="LocationName" Type="String" MaxLength="256" FixedLength="false" Unicode="false" />
-          <NavigationProperty Name="Inventories" Relationship="RFID_Core_Model.Locations_fk" FromRole="Locations" ToRole="Inventories" />
-        </EntityType>
-        <EntityType Name="TransferDetails">
-          <Key>
-            <PropertyRef Name="ID" />
-          </Key>
-          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
-          <Property Name="Transfer_ID" Type="Int32" Nullable="false" />
-          <Property Name="UniqueCode_ID" Type="Int32" Nullable="false" />
-          <NavigationProperty Name="Transfers" Relationship="RFID_Core_Model.FK_TransferDetails_Transfers" FromRole="TransferDetails" ToRole="Transfers" />
-          <NavigationProperty Name="UniqueCodes" Relationship="RFID_Core_Model.FK_TransferDetails_UniqueCodes" FromRole="TransferDetails" ToRole="UniqueCodes" />
-        </EntityType>
-        <EntityType Name="Transfers">
-          <Key>
-            <PropertyRef Name="ID" />
-          </Key>
-          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
-          <Property Name="TransferName" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
-          <Property Name="PreviousLocation" Type="String" MaxLength="256" FixedLength="false" Unicode="false" />
-          <Property Name="NewLocation" Type="String" MaxLength="256" FixedLength="false" Unicode="false" />
-          <Property Name="SystemCreationDate" Type="DateTime" Nullable="false" Precision="3" />
-          <NavigationProperty Name="TransferDetails" Relationship="RFID_Core_Model.FK_TransferDetails_Transfers" FromRole="Transfers" ToRole="TransferDetails" />
-        </EntityType>
-        <Association Name="Inventories_fk">
-          <End Type="RFID_Core_Model.Inventories" Role="Inventories" Multiplicity="1" />
-          <End Type="RFID_Core_Model.InventoryDetails" Role="InventoryDetails" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="Inventories">
-              <PropertyRef Name="ID" />
-            </Principal>
-            <Dependent Role="InventoryDetails">
-              <PropertyRef Name="Inventory_Id" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="Locations_fk">
-          <End Type="RFID_Core_Model.Locations" Role="Locations" Multiplicity="1" />
-          <End Type="RFID_Core_Model.Inventories" Role="Inventories" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="Locations">
-              <PropertyRef Name="ID" />
-            </Principal>
-            <Dependent Role="Inventories">
-              <PropertyRef Name="Location_Id" />
             </Dependent>
           </ReferentialConstraint>
         </Association>
@@ -683,15 +737,27 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Association Name="FK_TransferDetails_Transfers">
-          <End Type="RFID_Core_Model.Transfers" Role="Transfers" Multiplicity="1" />
-          <End Type="RFID_Core_Model.TransferDetails" Role="TransferDetails" Multiplicity="*" />
+        <Association Name="FK_UniqueCodes_Products">
+          <End Type="RFID_Core_Model.Products" Role="Products" Multiplicity="1" />
+          <End Type="RFID_Core_Model.UniqueCodes" Role="UniqueCodes" Multiplicity="*" />
           <ReferentialConstraint>
-            <Principal Role="Transfers">
+            <Principal Role="Products">
               <PropertyRef Name="ID" />
             </Principal>
-            <Dependent Role="TransferDetails">
-              <PropertyRef Name="Transfer_ID" />
+            <Dependent Role="UniqueCodes">
+              <PropertyRef Name="Product_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_UniqueCodes_Providers">
+          <End Type="RFID_Core_Model.Providers" Role="Providers" Multiplicity="1" />
+          <End Type="RFID_Core_Model.UniqueCodes" Role="UniqueCodes" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Providers">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="UniqueCodes">
+              <PropertyRef Name="Provider_ID" />
             </Dependent>
           </ReferentialConstraint>
         </Association>
@@ -789,6 +855,85 @@
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
+          <EntitySetMapping Name="Users">
+            <EntityTypeMapping TypeName="RFID_Core_Model.Users">
+              <MappingFragment StoreEntitySet="Users">
+                <ScalarProperty Name="IsEnable" ColumnName="IsEnable" />
+                <ScalarProperty Name="SystemCreationDate" ColumnName="SystemCreationDate" />
+                <ScalarProperty Name="Salt" ColumnName="Salt" />
+                <ScalarProperty Name="PasswordHash" ColumnName="PasswordHash" />
+                <ScalarProperty Name="Email" ColumnName="Email" />
+                <ScalarProperty Name="BusinessName" ColumnName="BusinessName" />
+                <ScalarProperty Name="LastName" ColumnName="LastName" />
+                <ScalarProperty Name="FirstName" ColumnName="FirstName" />
+                <ScalarProperty Name="UserName" ColumnName="UserName" />
+                <ScalarProperty Name="Role_ID" ColumnName="Role_ID" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Inventories">
+            <EntityTypeMapping TypeName="RFID_Core_Model.Inventories">
+              <MappingFragment StoreEntitySet="Inventories">
+                <ScalarProperty Name="SystemCreationDate" ColumnName="SystemCreationDate" />
+                <ScalarProperty Name="InventoryName" ColumnName="InventoryName" />
+                <ScalarProperty Name="Location_Id" ColumnName="Location_Id" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="InventoryDetails">
+            <EntityTypeMapping TypeName="RFID_Core_Model.InventoryDetails">
+              <MappingFragment StoreEntitySet="InventoryDetails">
+                <ScalarProperty Name="UniqueCode_Id" ColumnName="UniqueCode_Id" />
+                <ScalarProperty Name="Inventory_Id" ColumnName="Inventory_Id" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Locations">
+            <EntityTypeMapping TypeName="RFID_Core_Model.Locations">
+              <MappingFragment StoreEntitySet="Locations">
+                <ScalarProperty Name="SystemCreationDate" ColumnName="SystemCreationDate" />
+                <ScalarProperty Name="LastUpdateDate" ColumnName="LastUpdateDate" />
+                <ScalarProperty Name="LocationName" ColumnName="LocationName" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="TransferDetails">
+            <EntityTypeMapping TypeName="RFID_Core_Model.TransferDetails">
+              <MappingFragment StoreEntitySet="TransferDetails">
+                <ScalarProperty Name="UniqueCode_ID" ColumnName="UniqueCode_ID" />
+                <ScalarProperty Name="Transfer_ID" ColumnName="Transfer_ID" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Transfers">
+            <EntityTypeMapping TypeName="RFID_Core_Model.Transfers">
+              <MappingFragment StoreEntitySet="Transfers">
+                <ScalarProperty Name="SystemCreationDate" ColumnName="SystemCreationDate" />
+                <ScalarProperty Name="NewLocation" ColumnName="NewLocation" />
+                <ScalarProperty Name="PreviousLocation" ColumnName="PreviousLocation" />
+                <ScalarProperty Name="TransferName" ColumnName="TransferName" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Providers">
+            <EntityTypeMapping TypeName="RFID_Core_Model.Providers">
+              <MappingFragment StoreEntitySet="Providers">
+                <ScalarProperty Name="SystemCreationDate" ColumnName="SystemCreationDate" />
+                <ScalarProperty Name="LastUpdateDate" ColumnName="LastUpdateDate" />
+                <ScalarProperty Name="Company" ColumnName="Company" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+                <ScalarProperty Name="RUT" ColumnName="RUT" />
+                <ScalarProperty Name="Code" ColumnName="Code" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
           <EntitySetMapping Name="UniqueCodes">
             <EntityTypeMapping TypeName="RFID_Core_Model.UniqueCodes">
               <MappingFragment StoreEntitySet="UniqueCodes">
@@ -838,71 +983,8 @@
                 <ScalarProperty Name="FieldString01" ColumnName="FieldString01" />
                 <ScalarProperty Name="CurrentLocation" ColumnName="CurrentLocation" />
                 <ScalarProperty Name="EPC" ColumnName="EPC" />
+                <ScalarProperty Name="Provider_ID" ColumnName="Provider_ID" />
                 <ScalarProperty Name="Product_ID" ColumnName="Product_ID" />
-                <ScalarProperty Name="ID" ColumnName="ID" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
-          <EntitySetMapping Name="Users">
-            <EntityTypeMapping TypeName="RFID_Core_Model.Users">
-              <MappingFragment StoreEntitySet="Users">
-                <ScalarProperty Name="IsEnable" ColumnName="IsEnable" />
-                <ScalarProperty Name="SystemCreationDate" ColumnName="SystemCreationDate" />
-                <ScalarProperty Name="Salt" ColumnName="Salt" />
-                <ScalarProperty Name="PasswordHash" ColumnName="PasswordHash" />
-                <ScalarProperty Name="Email" ColumnName="Email" />
-                <ScalarProperty Name="BusinessName" ColumnName="BusinessName" />
-                <ScalarProperty Name="LastName" ColumnName="LastName" />
-                <ScalarProperty Name="FirstName" ColumnName="FirstName" />
-                <ScalarProperty Name="UserName" ColumnName="UserName" />
-                <ScalarProperty Name="Role_ID" ColumnName="Role_ID" />
-                <ScalarProperty Name="ID" ColumnName="ID" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
-          <EntitySetMapping Name="Inventories">
-            <EntityTypeMapping TypeName="RFID_Core_Model.Inventories">
-              <MappingFragment StoreEntitySet="Inventories">
-                <ScalarProperty Name="SystemCreationDate" ColumnName="SystemCreationDate" />
-                <ScalarProperty Name="InventoryName" ColumnName="InventoryName" />
-                <ScalarProperty Name="Location_Id" ColumnName="Location_Id" />
-                <ScalarProperty Name="ID" ColumnName="ID" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
-          <EntitySetMapping Name="InventoryDetails">
-            <EntityTypeMapping TypeName="RFID_Core_Model.InventoryDetails">
-              <MappingFragment StoreEntitySet="InventoryDetails">
-                <ScalarProperty Name="UniqueCode_Id" ColumnName="UniqueCode_Id" />
-                <ScalarProperty Name="Inventory_Id" ColumnName="Inventory_Id" />
-                <ScalarProperty Name="ID" ColumnName="ID" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
-          <EntitySetMapping Name="Locations">
-            <EntityTypeMapping TypeName="RFID_Core_Model.Locations">
-              <MappingFragment StoreEntitySet="Locations">
-                <ScalarProperty Name="LocationName" ColumnName="LocationName" />
-                <ScalarProperty Name="ID" ColumnName="ID" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
-          <EntitySetMapping Name="TransferDetails">
-            <EntityTypeMapping TypeName="RFID_Core_Model.TransferDetails">
-              <MappingFragment StoreEntitySet="TransferDetails">
-                <ScalarProperty Name="UniqueCode_ID" ColumnName="UniqueCode_ID" />
-                <ScalarProperty Name="Transfer_ID" ColumnName="Transfer_ID" />
-                <ScalarProperty Name="ID" ColumnName="ID" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
-          <EntitySetMapping Name="Transfers">
-            <EntityTypeMapping TypeName="RFID_Core_Model.Transfers">
-              <MappingFragment StoreEntitySet="Transfers">
-                <ScalarProperty Name="SystemCreationDate" ColumnName="SystemCreationDate" />
-                <ScalarProperty Name="NewLocation" ColumnName="NewLocation" />
-                <ScalarProperty Name="PreviousLocation" ColumnName="PreviousLocation" />
-                <ScalarProperty Name="TransferName" ColumnName="TransferName" />
                 <ScalarProperty Name="ID" ColumnName="ID" />
               </MappingFragment>
             </EntityTypeMapping>

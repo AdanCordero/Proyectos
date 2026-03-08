@@ -46,8 +46,18 @@ namespace WebSite.Controllers
 
                 LoginVerification loginVerification = UserVerification(model);
 
+                Console.WriteLine($"=== DEBUG LOGIN ===");
+                Console.WriteLine($"Usuario ingresado: '{model.UserName}'");
+                Console.WriteLine($"Contraseña ingresada: '{model.password}'");
+                Console.WriteLine($"Verificado: {loginVerification.verificated}");
+                Console.WriteLine($"Mensaje: {loginVerification.validationMessage}");
+                Console.WriteLine($"===================");
+
                 if (loginVerification.verificated)
                 {
+
+
+
                     User user = loginVerification.user;
 
                     var identity = new ClaimsIdentity(DefaultAuthenticationTypes.ApplicationCookie);

@@ -4,18 +4,15 @@
   <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
     <!-- Diagram content (shape and connector positions) -->
     <edmx:Diagrams>
-      <Diagram DiagramId="be77934c9edf4791aba84fe1b5adf189" Name="Diagram1" ZoomLevel="69">
+      <Diagram DiagramId="be77934c9edf4791aba84fe1b5adf189" Name="Diagram1" ZoomLevel="47">
         <EntityTypeShape EntityType="RFID_Core_Model.DispatchDetails" Width="1.5" PointX="3.125" PointY="3.25" />
         <EntityTypeShape EntityType="RFID_Core_Model.Dispatches" Width="1.5" PointX="5.75" PointY="3.25" />
         <EntityTypeShape EntityType="RFID_Core_Model.Logs" Width="1.5" PointX="8.375" PointY="3.25" />
         <EntityTypeShape EntityType="RFID_Core_Model.Products" Width="1.5" PointX="3.125" PointY="8.5" />
         <EntityTypeShape EntityType="RFID_Core_Model.Roles" Width="1.5" PointX="8.375" PointY="8.5" />
         <EntityTypeShape EntityType="RFID_Core_Model.Settings" Width="1.5" PointX="8.375" PointY="11.125" />
-        <EntityTypeShape EntityType="RFID_Core_Model.UniqueCodes" Width="1.5" PointX="0.5" PointY="0.5" />
         <EntityTypeShape EntityType="RFID_Core_Model.Users" Width="1.5" PointX="5.75" PointY="8.5" />
         <AssociationConnector Association="RFID_Core_Model.FK_DispatchDetails_Dispatches" />
-        <AssociationConnector Association="RFID_Core_Model.FK_DispatchDetails_UniqueCodes" />
-        <AssociationConnector Association="RFID_Core_Model.FK_UniqueCodes_Products" />
         <AssociationConnector Association="RFID_Core_Model.Roles_fk" />
         <EntityTypeShape EntityType="RFID_Core_Model.Inventories" Width="1.5" PointX="5.75" PointY="0.5" />
         <EntityTypeShape EntityType="RFID_Core_Model.InventoryDetails" Width="1.5" PointX="3.125" PointY="0.5" />
@@ -24,8 +21,13 @@
         <EntityTypeShape EntityType="RFID_Core_Model.Transfers" Width="1.5" PointX="5.75" PointY="5.75" />
         <AssociationConnector Association="RFID_Core_Model.Inventories_fk" />
         <AssociationConnector Association="RFID_Core_Model.Locations_fk" />
-        <AssociationConnector Association="RFID_Core_Model.UniqueCodes_fk" />
         <AssociationConnector Association="RFID_Core_Model.FK_TransferDetails_Transfers" />
+        <EntityTypeShape EntityType="RFID_Core_Model.Providers" Width="1.5" PointX="3.125" PointY="11.625" />
+        <EntityTypeShape EntityType="RFID_Core_Model.UniqueCodes" Width="1.5" PointX="0.5" PointY="0.5" />
+        <AssociationConnector Association="RFID_Core_Model.FK_DispatchDetails_UniqueCodes" />
+        <AssociationConnector Association="RFID_Core_Model.UniqueCodes_fk" />
+        <AssociationConnector Association="RFID_Core_Model.FK_UniqueCodes_Products" />
+        <AssociationConnector Association="RFID_Core_Model.FK_UniqueCodes_Providers" />
         <AssociationConnector Association="RFID_Core_Model.FK_TransferDetails_UniqueCodes" />
       </Diagram>
     </edmx:Diagrams>

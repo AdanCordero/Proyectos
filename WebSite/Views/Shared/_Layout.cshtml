@@ -169,6 +169,9 @@
                                 @Html.ActionLink("Inventarios", "Index", "Inventory")
                             </li>
 
+                            <li>
+                                @Html.ActionLink("Indicadores", "Index", "Indicators")
+                            </li>
 
                             @if (User.IsInRole("Admin"))
                             {
@@ -234,16 +237,6 @@
 
         </div>
 
-
-
-
-
-        <!------------------------------------------------------------------------------>
-
-
-
-
-
     }
     else
     {
@@ -274,22 +267,9 @@
 
         function displayWindowSize() {
             myWidth = window.innerWidth;
-            //myHeight = window.innerHeight;
-
-            //console.log(myWidth + "x" + myHeight)
 
             $("#sidebar").addClass("disabled-sidebar");
             $("#Logo").removeClass("hidden");
-
-            //if (myWidth <= 1080) {
-            //    $("#sidebar").addClass("disabled-sidebar");
-            //    $("#Logo").removeClass("hidden");
-            //}
-
-            //else {
-            //    $("#Logo").addClass("hidden");
-            //    $("#sidebar").removeClass("disabled-sidebar");
-            //}
         };
 
         /* NAVBAR SCROLL */
@@ -299,10 +279,8 @@
         window.onscroll = function () {
             let currentScrollPos = window.pageYOffset;
             if (initScrollPos > currentScrollPos) {
-                // Mostrar navbar
                 navbar.style.top = "0"; 
             } else {
-                // Ocultar navbar (ajusta según altura)
                 navbar.style.top = "-75px"; 
             }
             initScrollPos = currentScrollPos;

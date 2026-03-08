@@ -11,20 +11,7 @@ namespace WebAPI.Models.Enrollment
     public class DTO_EnrolledTags
     {
         public string EPC { get; set; }
-        public string SerialNumber { get; set; }
-        public string Warranty { get; set; }
-        public string OC { get; set; }
-        public string Customer { get; set; }
-
-        [JsonConverter(typeof(CustomDateTimeConverter))]
-        public DateTime? DispatchDate { get; set; }
-
-        [JsonConverter(typeof(CustomDateTimeConverter))]
-        public DateTime? StarUpDate { get; set; }
-
-        [JsonConverter(typeof(CustomDateTimeConverter))]
-        public DateTime? ScheduledMaintenance { get; set; }
-        public string PartNumber { get; set; }
+        public string Product_ID { get; set; }
     }
 
 

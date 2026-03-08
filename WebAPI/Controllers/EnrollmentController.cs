@@ -43,13 +43,8 @@ namespace WebAPI.Controllers
                                 UniqueCodes UC = new UniqueCodes();
 
                                 UC.EPC = tag.EPC;
-                                UC.FieldString01 = tag.SerialNumber;
-                                UC.FieldString02 = tag.Warranty;
-                                UC.FieldString03 = tag.OC;
-                                UC.FieldString04 = tag.Customer;
-                                UC.FieldDateTime01 = tag.DispatchDate;
-                                UC.FieldDateTime02 = tag.StarUpDate;
-                                UC.FieldDateTime03 = tag.ScheduledMaintenance;
+                                UC.Product_ID = tag.Product_ID;
+                                UC.CurrentLocation = "RECEPCIÓN";
                                 UC.SystemCreationDate = datetimeNow;
                                 UC.IsEnable = true;
 
@@ -62,7 +57,6 @@ namespace WebAPI.Controllers
                             {
                                 row_ID++;
                             }
-
                         }
 
                         db.SaveChanges();

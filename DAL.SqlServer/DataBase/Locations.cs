@@ -22,6 +22,8 @@ namespace DAL.SqlServer.DataBase
     
         public string ID { get; set; }
         public string LocationName { get; set; }
+        public Nullable<System.DateTime> LastUpdateDate { get; set; }
+        public System.DateTime SystemCreationDate { get; set; }
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<Inventories> Inventories { get; set; }
